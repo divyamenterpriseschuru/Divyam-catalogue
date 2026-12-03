@@ -1,0 +1,8 @@
+*.xlsx
+*.xls
+*.csv
+Hero_Stock.xlsx
+10 pcs for web.xlsx
+parts_cache.json
+__pycache__/
+Setup_Git.bat
