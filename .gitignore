@@ -6,3 +6,10 @@ Hero_Stock.xlsx
 parts_cache.json
 __pycache__/
 Setup_Git.bat
+*.log
+*.bak
+test_report.txt
+part_aliases.json
+TVS_Stock.xlsx
+Honda_Stock.xlsx
+*.pyc

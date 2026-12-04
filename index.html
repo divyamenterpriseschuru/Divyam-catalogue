@@ -1,0 +1,2187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <meta name="theme-color" content="#b91c1c" />
+  <meta name="description" content="Divyam Enterprises, Churu — Hero, TVS & Honda Genuine Spare Parts Digital E-Catalogue with Hindi/English Switch, Smart Garage Fuzzy AI Search & WhatsApp Ordering." />
+  <title>Divyam Enterprises Churu — Genuine Spare Parts E-Catalogue</title>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Inter (English) + Noto Sans Devanagari (Crisp Hindi) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'Noto Sans Devanagari', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#fef2f2',
+              100: '#fee2e2',
+              500: '#ef4444',
+              600: '#dc2626',
+              700: '#b91c1c',
+              800: '#991b1b',
+              900: '#7f1d1d',
+            },
+            wa: {
+              500: '#22c55e',
+              600: '#16a34a',
+              700: '#15803d',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    html {
+      scroll-behavior: smooth;
+      -webkit-tap-highlight-color: transparent;
+    }
+    body {
+      font-family: 'Inter', 'Noto Sans Devanagari', system-ui, sans-serif;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    @keyframes micPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.55); }
+      50% { box-shadow: 0 0 0 12px rgba(220, 38, 38, 0); }
+    }
+    .mic-listening {
+      animation: micPulse 1.3s infinite;
+    }
+  </style>
+</head>
+<body class="bg-slate-100 text-slate-900 min-h-screen pb-24 md:pb-10 antialiased">
+
+  <!-- ======================================================================= -->
+  <!-- TOP STICKY HEADER: Shop Branding, Last Updated, Hindi/EN Switch, Share  -->
+  <!-- ======================================================================= -->
+  <header class="sticky top-0 z-40 bg-slate-900 text-white shadow-lg border-b border-slate-800">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2.5">
+      <div class="flex items-center justify-between gap-2">
+        <!-- Shop Identity -->
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-gradient-to-br from-brand-600 to-brand-800 flex items-center justify-center shadow-md shrink-0 border border-brand-500/40">
+            <span class="font-extrabold text-lg sm:text-xl tracking-tight text-white">DE</span>
+          </div>
+          <div class="min-w-0">
+            <div class="flex items-center gap-1.5 flex-wrap">
+              <h1 class="text-sm sm:text-lg font-extrabold tracking-tight truncate">DIVYAM ENTERPRISES</h1>
+              <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-brand-600/90 text-white uppercase tracking-wider">Genuine Parts</span>
+            </div>
+            <p class="text-[11px] sm:text-xs text-slate-300 flex items-center gap-1.5 truncate">
+              <span data-i18n="location">Churu, Rajasthan</span>
+              <span class="text-slate-600">•</span>
+              <span id="lastUpdatedBadge" class="text-emerald-300 font-medium truncate">Updated: Today</span>
+            </p>
+          </div>
+        </div>
+
+        <!-- Header Actions: Language Switch + Desktop Parchi + Share -->
+        <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+          <button
+            id="langToggleBtn"
+            type="button"
+            onclick="toggleLanguage()"
+            class="flex items-center gap-1 px-2.5 sm:px-3.5 py-2 rounded-xl bg-white text-slate-900 hover:bg-amber-50 font-bold text-xs sm:text-sm shadow transition active:scale-95 border-2 border-amber-400"
+            title="Switch Language (English / हिंदी)"
+          >
+            <span id="langToggleLabel">हिंदी</span>
+          </button>
+
+          <button
+            type="button"
+            onclick="openParchiDrawer()"
+            class="hidden md:flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-semibold text-sm border border-slate-700 transition active:scale-95 relative"
+          >
+            <span>📋</span>
+            <span data-i18n="mechanicList">Mechanic List</span>
+            <span id="desktopListBadge" class="ml-1 px-2 py-0.5 rounded-full text-xs font-extrabold bg-brand-600 text-white">0</span>
+          </button>
+
+          <button
+            type="button"
+            onclick="shareCatalogue()"
+            class="flex items-center gap-1 px-2.5 sm:px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-100 font-semibold text-xs sm:text-sm border border-slate-700 transition active:scale-95"
+            title="Share Catalogue"
+          >
+            <span>📤</span>
+            <span class="hidden sm:inline" data-i18n="share">Share</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ======================================================================= -->
+  <!-- MAIN CONTENT CONTAINER                                                  -->
+  <!-- ======================================================================= -->
+  <main class="max-w-7xl mx-auto px-3 sm:px-6 pt-3 sm:pt-5 space-y-3.5">
+
+    <!-- UPGRADED SMART AI DEMO BANNER -->
+    <div id="demoNoticeBanner" class="bg-emerald-50 border border-emerald-300 rounded-2xl px-3.5 py-2.5 flex items-start sm:items-center justify-between gap-2 text-xs sm:text-sm text-emerald-950 shadow-sm">
+      <div class="flex items-start sm:items-center gap-2">
+        <span class="text-base shrink-0">🧠</span>
+        <p class="font-medium leading-snug">
+          <strong class="font-bold">Smart Fuzzy + Phonetic Garage AI (v2) Active:</strong> अब उल्टे-सीधे नाम टेस्ट करें — जैसे <strong>chain set</strong>, <strong>chen set</strong>, <strong>garari set</strong>, <strong>brek ledar</strong>, <strong>splndr klch</strong>, <strong>hawa filter</strong> या <strong>goli</strong>!
+        </p>
+      </div>
+      <button type="button" onclick="document.getElementById('demoNoticeBanner').classList.add('hidden')" class="text-emerald-700 hover:text-emerald-950 font-bold px-2 py-0.5 rounded-lg shrink-0">✕</button>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- UNIVERSAL SMART FUZZY + PHONETIC SEARCH + VOICE MIC AI                -->
+    <!-- ===================================================================== -->
+    <section class="bg-white rounded-2xl shadow-md border border-slate-200 p-3 sm:p-4 space-y-3">
+      <div class="flex items-stretch gap-2">
+        <div class="relative flex-1">
+          <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-lg pointer-events-none">🔍</span>
+          <input
+            id="searchInput"
+            type="text"
+            autocomplete="off"
+            spellcheck="false"
+            placeholder="Type/Speak anything: chain set, garari set, brek ledar, splndr klch, 20K710S..."
+            class="w-full pl-10 pr-11 py-3.5 rounded-xl bg-slate-50 border-2 border-slate-300 focus:border-brand-600 focus:bg-white focus:outline-none text-sm sm:text-base font-semibold text-slate-900 placeholder:text-slate-400 placeholder:font-normal transition"
+          />
+          <button
+            id="clearSearchBtn"
+            type="button"
+            onclick="clearSearchInput()"
+            class="hidden absolute right-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-lg bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold flex items-center justify-center transition active:scale-90"
+            aria-label="Clear search"
+          >
+            ✕
+          </button>
+        </div>
+
+        <button
+          id="voiceMicBtn"
+          type="button"
+          onclick="startVoiceSearch()"
+          class="px-3.5 sm:px-5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-sm sm:text-base flex items-center justify-center gap-1.5 shadow-md transition active:scale-95 shrink-0"
+          title="Speak Part Name in Hindi / Local Garage Language"
+        >
+          <span class="text-xl">🎙️</span>
+          <span class="hidden sm:inline" data-i18n="speakBtn">Speak</span>
+        </button>
+      </div>
+
+      <!-- Smart AI Insight Bar -->
+      <div id="aiInsightBar" class="hidden rounded-xl bg-indigo-50 border border-indigo-200 px-3 py-2 text-xs sm:text-sm text-indigo-900 flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2 min-w-0">
+          <span class="text-base shrink-0">🤖</span>
+          <span id="aiInsightText" class="font-medium truncate"></span>
+        </div>
+        <button type="button" onclick="clearSearchInput()" class="text-indigo-700 hover:underline font-bold text-xs shrink-0" data-i18n="clear">Clear</button>
+      </div>
+
+      <!-- 1-Touch Quick Chips (Including Messy Mechanic Terms!) -->
+      <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5">
+        <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400 shrink-0" data-i18n="quickChips">Quick:</span>
+        <button type="button" onclick="applyQuickSearch('chain set')" class="shrink-0 px-3 py-1.5 rounded-full bg-slate-100 hover:bg-brand-50 hover:text-brand-700 border border-slate-200 text-xs font-bold text-slate-700 transition active:scale-95">⛓️ chain set</button>
+        <button type="button" onclick="applyQuickSearch('garari set')" class="shrink-0 px-3 py-1.5 rounded-full bg-slate-100 hover:bg-brand-50 hover:text-brand-700 border border-slate-200 text-xs font-bold text-slate-700 transition active:scale-95">⚙️ garari set</button>
+        <button type="button" onclick="applyQuickSearch('splndr klch')" class="shrink-0 px-3 py-1.5 rounded-full bg-slate-100 hover:bg-brand-50 hover:text-brand-700 border border-slate-200 text-xs font-bold text-slate-700 transition active:scale-95">🔧 splndr klch</button>
+        <button type="button" onclick="applyQuickSearch('brek ledar')" class="shrink-0 px-3 py-1.5 rounded-full bg-slate-100 hover:bg-brand-50 hover:text-brand-700 border border-slate-200 text-xs font-bold text-slate-700 transition active:scale-95">🛑 brek ledar</button>
+        <button type="button" onclick="applyQuickSearch('hawa filter')" class="shrink-0 px-3 py-1.5 rounded-full bg-slate-100 hover:bg-brand-50 hover:text-brand-700 border border-slate-200 text-xs font-bold text-slate-700 transition active:scale-95">💨 hawa filter</button>
+        <button type="button" onclick="applyQuickSearch('valv rabar')" class="shrink-0 px-3 py-1.5 rounded-full bg-slate-100 hover:bg-brand-50 hover:text-brand-700 border border-slate-200 text-xs font-bold text-slate-700 transition active:scale-95">🛢️ valv rabar</button>
+        <button type="button" onclick="applyQuickSearch('goli')" class="shrink-0 px-3 py-1.5 rounded-full bg-slate-100 hover:bg-brand-50 hover:text-brand-700 border border-slate-200 text-xs font-bold text-slate-700 transition active:scale-95">⚪ goli / gulli</button>
+        <button type="button" onclick="applyQuickSearch('22311-107-000')" class="shrink-0 px-3 py-1.5 rounded-full bg-amber-50 hover:bg-amber-100 border border-amber-300 text-xs font-bold text-amber-800 transition active:scale-95">🔁 Old No. Test</button>
+      </div>
+
+      <!-- Recent Searches & Saved Bike Bar -->
+      <div id="personalBar" class="hidden flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100">
+        <div id="savedBikeContainer" class="hidden flex items-center gap-1.5">
+          <button
+            type="button"
+            onclick="applySavedBike()"
+            class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-amber-100 hover:bg-amber-200 text-amber-950 border border-amber-300 text-xs font-bold transition"
+          >
+            <span>⭐</span>
+            <span id="savedBikeLabel">My Bike</span>
+          </button>
+          <button
+            type="button"
+            onclick="removeSavedBike()"
+            class="w-6 h-6 rounded-full bg-slate-100 hover:bg-red-100 text-slate-500 hover:text-red-700 text-xs font-bold flex items-center justify-center"
+            title="Remove Saved Bike"
+          >
+            ✕
+          </button>
+        </div>
+
+        <div id="recentSearchesContainer" class="hidden flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+          <span class="text-[11px] font-bold text-slate-400 shrink-0" data-i18n="recentLabel">Recent:</span>
+          <div id="recentChipsList" class="flex items-center gap-1.5"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- 8-LAYER COLLAPSIBLE "FILTER-IN-FILTER" PANEL                          -->
+    <!-- ===================================================================== -->
+    <section id="filterSection" class="bg-white rounded-2xl shadow-md border border-slate-200 p-3 sm:p-4 space-y-3">
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+        <div>
+          <label for="filterCompany" class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1" data-i18n="fCompany">1. Company</label>
+          <select id="filterCompany" onchange="onFilterChange('company')" class="w-full px-3 py-2.5 rounded-xl bg-slate-50 border border-slate-300 focus:border-brand-600 focus:bg-white text-sm font-bold text-slate-900 focus:outline-none">
+            <option value="">All Companies (Hero / TVS / Honda)</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="filterVehicleType" class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1" data-i18n="fVehicleType">2. Bike / Scooty</label>
+          <select id="filterVehicleType" onchange="onFilterChange('vehicleType')" class="w-full px-3 py-2.5 rounded-xl bg-slate-50 border border-slate-300 focus:border-brand-600 focus:bg-white text-sm font-bold text-slate-900 focus:outline-none">
+            <option value="">All (Bike &amp; Scooty)</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="filterModel" class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1" data-i18n="fModel">5. Vehicle Model</label>
+          <select id="filterModel" onchange="onFilterChange('model')" class="w-full px-3 py-2.5 rounded-xl bg-slate-50 border border-slate-300 focus:border-brand-600 focus:bg-white text-sm font-bold text-slate-900 focus:outline-none">
+            <option value="">All Models</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+        <div class="flex flex-wrap items-center gap-2">
+          <button
+            id="moreFiltersToggleBtn"
+            type="button"
+            onclick="toggleMoreFilters()"
+            class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-bold shadow-sm transition active:scale-95"
+          >
+            <span>🎛️</span>
+            <span id="moreFiltersBtnLabel" data-i18n="moreFilters">+ More Filters (BS / CC / Year / Type)</span>
+            <span id="hiddenFilterCountBadge" class="hidden px-1.5 py-0.5 rounded-full bg-brand-500 text-white text-[10px] font-extrabold">0</span>
+          </button>
+
+          <button
+            id="inStockToggleBtn"
+            type="button"
+            onclick="toggleInStockOnly()"
+            class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-emerald-50 text-slate-700 border border-slate-300 text-xs sm:text-sm font-bold transition active:scale-95"
+          >
+            <span id="inStockDot" class="w-2.5 h-2.5 rounded-full bg-slate-400"></span>
+            <span data-i18n="inStockOnly">In Stock Only</span>
+          </button>
+
+          <button
+            id="saveBikeBtn"
+            type="button"
+            onclick="saveCurrentBike()"
+            class="hidden inline-flex items-center gap-1 px-3 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-300 text-xs sm:text-sm font-bold transition active:scale-95"
+          >
+            <span>⭐</span>
+            <span data-i18n="saveMyBike">Save My Bike</span>
+          </button>
+        </div>
+
+        <button
+          id="resetFiltersBtn"
+          type="button"
+          onclick="resetAllFilters()"
+          class="inline-flex items-center gap-1 px-3 py-2 rounded-xl bg-red-50 hover:bg-red-100 text-brand-700 border border-red-200 text-xs sm:text-sm font-bold transition active:scale-95"
+        >
+          <span>↺</span>
+          <span data-i18n="resetFilters">Reset Filters</span>
+        </button>
+      </div>
+
+      <div id="moreFiltersPanel" class="hidden pt-3 border-t border-slate-200 space-y-3">
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+          <div>
+            <label for="filterBS" class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1" data-i18n="fBS">3. BS Model</label>
+            <select id="filterBS" onchange="onFilterChange('bs')" class="w-full px-3 py-2.5 rounded-xl bg-slate-50 border border-slate-300 focus:border-brand-600 text-sm font-bold text-slate-900 focus:outline-none">
+              <option value="">All BS (BS3 / BS4 / BS6)</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="filterCC" class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1" data-i18n="fCC">4. Engine CC</label>
+            <select id="filterCC" onchange="onFilterChange('cc')" class="w-full px-3 py-2.5 rounded-xl bg-slate-50 border border-slate-300 focus:border-brand-600 text-sm font-bold text-slate-900 focus:outline-none">
+              <option value="">All CC</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="filterYear" class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1" data-i18n="fYear">6. Mfg. Year</label>
+            <select id="filterYear" onchange="onFilterChange('year')" class="w-full px-3 py-2.5 rounded-xl bg-slate-50 border border-slate-300 focus:border-brand-600 text-sm font-bold text-slate-900 focus:outline-none">
+              <option value="">All Years</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="filterCategory" class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1" data-i18n="fCategory">7. Engine / Body</label>
+            <select id="filterCategory" onchange="onFilterChange('category')" class="w-full px-3 py-2.5 rounded-xl bg-slate-50 border border-slate-300 focus:border-brand-600 text-sm font-bold text-slate-900 focus:outline-none">
+              <option value="">All Categories</option>
+            </select>
+          </div>
+        </div>
+
+        <label class="inline-flex items-center gap-2.5 px-3 py-2 rounded-xl bg-blue-50 border border-blue-200 cursor-pointer select-none">
+          <input id="includeUniversalToggle" type="checkbox" checked onchange="renderCatalogue()" class="w-4 h-4 accent-brand-600 rounded" />
+          <span class="text-xs sm:text-sm font-semibold text-blue-950" data-i18n="includeUniversal">
+            Include Universal Parts (Nuts, Bolts, Seals &amp; Pins) when filtering by Year/Model
+          </span>
+        </label>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- RESULTS COUNT BAR & ACTIVE FILTER CHIPS                               -->
+    <!-- ===================================================================== -->
+    <div id="resultsAnchor" class="flex flex-wrap items-center justify-between gap-2 px-1">
+      <div class="flex items-center gap-2">
+        <span id="resultsCountBadge" class="px-3 py-1 rounded-full bg-slate-900 text-white text-xs sm:text-sm font-extrabold shadow-sm">
+          10 Parts Found
+        </span>
+        <span id="inStockSummaryText" class="text-xs sm:text-sm font-semibold text-slate-600"></span>
+      </div>
+      <div id="activeFilterChips" class="flex flex-wrap items-center gap-1.5"></div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- PARTS GRID                                                            -->
+    <!-- ===================================================================== -->
+    <section id="partsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-4"></section>
+
+    <!-- ===================================================================== -->
+    <!-- ZERO RESULTS SMART WHATSAPP RECOVERY BOX                              -->
+    <!-- ===================================================================== -->
+    <section id="noResultsBox" class="hidden bg-white rounded-2xl border-2 border-dashed border-slate-300 p-6 sm:p-10 text-center space-y-4 shadow-sm">
+      <div class="text-5xl">🔎</div>
+      <div class="space-y-1">
+        <h2 class="text-lg sm:text-xl font-extrabold text-slate-900" data-i18n="noResultsTitle">No matching part found in current filters</h2>
+        <p class="text-sm text-slate-600 max-w-md mx-auto" data-i18n="noResultsSub">
+          Try clearing filters, or ask directly on Divyam Enterprises WhatsApp — we will check counter stock for you!
+        </p>
+      </div>
+      <div class="flex flex-wrap items-center justify-center gap-3 pt-1">
+        <button
+          type="button"
+          onclick="askMissingPartOnWhatsApp()"
+          class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-wa-600 hover:bg-wa-700 text-white font-bold text-sm sm:text-base shadow-md transition active:scale-95"
+        >
+          <span>💬</span>
+          <span data-i18n="askMissingWa">Ask This Part on WhatsApp</span>
+        </button>
+        <button
+          type="button"
+          onclick="resetAllFilters()"
+          class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-900 font-bold text-sm sm:text-base transition active:scale-95"
+        >
+          <span>↺</span>
+          <span data-i18n="showAllParts">Show All Parts</span>
+        </button>
+      </div>
+    </section>
+
+    <footer class="pt-6 pb-4 text-center text-xs text-slate-500 space-y-1">
+      <p class="font-bold text-slate-700">Divyam Enterprises • Churu, Rajasthan</p>
+      <p data-i18n="footerNote">100% Genuine Spare Parts Digital E-Catalogue (Hero • TVS • Honda) • Official Company MRP</p>
+    </footer>
+  </main>
+
+  <!-- ======================================================================= -->
+  <!-- MOBILE BOTTOM STICKY THUMB BAR                                          -->
+  <!-- ======================================================================= -->
+  <nav class="fixed bottom-0 inset-x-0 z-40 md:hidden bg-white/95 backdrop-blur border-t border-slate-200 shadow-[0_-4px_20px_rgba(0,0,0,0.08)]">
+    <div class="grid grid-cols-4 gap-1 px-2 py-1.5">
+      <button type="button" onclick="startVoiceSearch()" class="flex flex-col items-center justify-center py-1.5 rounded-xl hover:bg-red-50 active:scale-95 transition">
+        <span class="text-xl leading-none">🎙️</span>
+        <span class="text-[11px] font-bold text-brand-700 mt-1" data-i18n="navSpeak">Speak</span>
+      </button>
+      <button type="button" onclick="scrollToFilters()" class="flex flex-col items-center justify-center py-1.5 rounded-xl hover:bg-slate-100 active:scale-95 transition">
+        <span class="text-xl leading-none">🎛️</span>
+        <span class="text-[11px] font-bold text-slate-700 mt-1" data-i18n="navFilters">Filters</span>
+      </button>
+      <button type="button" onclick="openParchiDrawer()" class="relative flex flex-col items-center justify-center py-1.5 rounded-xl hover:bg-slate-100 active:scale-95 transition">
+        <span class="text-xl leading-none">📋</span>
+        <span class="text-[11px] font-bold text-slate-700 mt-1" data-i18n="navList">List</span>
+        <span id="mobileListBadge" class="absolute top-0.5 right-3 min-w-[18px] h-[18px] px-1 rounded-full bg-brand-600 text-white text-[10px] font-extrabold flex items-center justify-center">0</span>
+      </button>
+      <button type="button" onclick="openDirectWhatsApp()" class="flex flex-col items-center justify-center py-1.5 rounded-xl hover:bg-emerald-50 active:scale-95 transition">
+        <span class="text-xl leading-none">💬</span>
+        <span class="text-[11px] font-bold text-wa-700 mt-1" data-i18n="navWa">WhatsApp</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- FLOATING SCROLL TO TOP BUTTON -->
+  <button
+    id="scrollTopBtn"
+    type="button"
+    onclick="window.scrollTo({ top: 0, behavior: 'smooth' })"
+    class="hidden fixed bottom-20 md:bottom-6 right-4 z-30 w-11 h-11 rounded-full bg-slate-900 hover:bg-brand-600 text-white shadow-lg flex items-center justify-center text-lg font-extrabold transition active:scale-90"
+    aria-label="Back to top"
+  >
+    ⬆️
+  </button>
+
+  <!-- MECHANIC PARCHI SLIDE-OVER DRAWER -->
+  <div id="parchiBackdrop" onclick="closeParchiDrawer()" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs transition-opacity"></div>
+  <aside id="parchiDrawer" class="fixed top-0 right-0 bottom-0 z-50 w-full max-w-md bg-white shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
+    <div class="px-4 py-3.5 bg-slate-900 text-white flex items-center justify-between">
+      <div>
+        <h2 class="text-base sm:text-lg font-extrabold flex items-center gap-2">
+          <span>📋</span>
+          <span data-i18n="parchiTitle">Mechanic List (पर्ची)</span>
+        </h2>
+        <p class="text-xs text-slate-300" data-i18n="parchiSub">Send full spare parts list to Divyam Enterprises on WhatsApp</p>
+      </div>
+      <button type="button" onclick="closeParchiDrawer()" class="w-9 h-9 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-bold flex items-center justify-center">✕</button>
+    </div>
+
+    <div id="parchiItemsContainer" class="flex-1 overflow-y-auto p-4 space-y-3 bg-slate-50"></div>
+
+    <div class="p-4 bg-white border-t border-slate-200 space-y-3">
+      <div class="flex items-center justify-between">
+        <span class="text-sm font-bold text-slate-600" data-i18n="estTotal">Estimated Total MRP:</span>
+        <span id="parchiTotalMrp" class="text-xl font-extrabold text-slate-900">₹0</span>
+      </div>
+      <div class="grid grid-cols-3 gap-2">
+        <button
+          type="button"
+          onclick="clearParchiList()"
+          class="col-span-1 py-3 rounded-xl bg-slate-100 hover:bg-red-50 text-slate-700 hover:text-brand-700 font-bold text-xs sm:text-sm border border-slate-200 transition"
+          data-i18n="clearList"
+        >
+          Clear All
+        </button>
+        <button
+          type="button"
+          onclick="sendParchiOnWhatsApp()"
+          class="col-span-2 py-3 rounded-xl bg-wa-600 hover:bg-wa-700 text-white font-extrabold text-sm shadow-md flex items-center justify-center gap-2 transition active:scale-95"
+        >
+          <span>💬</span>
+          <span data-i18n="sendListWa">Send List on WhatsApp</span>
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- VOICE AI LISTENING MODAL -->
+  <div id="voiceModal" class="hidden fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 text-center space-y-4 shadow-2xl border border-slate-200">
+      <div id="voiceModalIcon" class="w-20 h-20 mx-auto rounded-full bg-brand-600 text-white text-4xl flex items-center justify-center mic-listening">
+        🎙️
+      </div>
+      <div class="space-y-1">
+        <h3 id="voiceModalTitle" class="text-lg font-extrabold text-slate-900">Listening... Speak Part Name</h3>
+        <p id="voiceModalSubtitle" class="text-sm text-slate-600">
+          Speak in Hindi, English, or Local Garage language — e.g. "सुपर चेन सेट दिखाओ" or "एक्टिवा ब्रेक लेदर"
+        </p>
+      </div>
+
+      <div class="bg-slate-50 rounded-2xl p-3 border border-slate-200 space-y-2">
+        <p class="text-[11px] font-bold uppercase tracking-wider text-slate-500" data-i18n="tryVoiceExamples">Or tap to test Smart Garage AI:</p>
+        <div class="flex flex-wrap justify-center gap-1.5">
+          <button type="button" onclick="simulateVoicePhrase('सुपर स्प्लेंडर चेन सेट दिखाओ')" class="px-2.5 py-1.5 rounded-full bg-white border border-slate-300 hover:border-brand-500 text-xs font-bold text-slate-800">"सुपर चेन सेट"</button>
+          <button type="button" onclick="simulateVoicePhrase('ग्लैमर का गरारी सेट देना')" class="px-2.5 py-1.5 rounded-full bg-white border border-slate-300 hover:border-brand-500 text-xs font-bold text-slate-800">"ग्लैमर गरारी सेट"</button>
+          <button type="button" onclick="simulateVoicePhrase('एक्टिवा ब्रेक लेदर चाहिए')" class="px-2.5 py-1.5 rounded-full bg-white border border-slate-300 hover:border-brand-500 text-xs font-bold text-slate-800">"एक्टिवा ब्रेक लेदर"</button>
+          <button type="button" onclick="simulateVoicePhrase('टेंशनर वाली गुल्ली दिखाओ')" class="px-2.5 py-1.5 rounded-full bg-white border border-slate-300 hover:border-brand-500 text-xs font-bold text-slate-800">"टेंशनर गुल्ली"</button>
+          <button type="button" onclick="simulateVoicePhrase('जुपिटर क्लच गोली सेट')" class="px-2.5 py-1.5 rounded-full bg-white border border-slate-300 hover:border-brand-500 text-xs font-bold text-slate-800">"जुपिटर गोली सेट"</button>
+        </div>
+      </div>
+
+      <button type="button" onclick="stopVoiceSearch()" class="w-full py-2.5 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold text-sm transition" data-i18n="closeBtn">
+        Close
+      </button>
+    </div>
+  </div>
+
+  <!-- OFFICIAL PART PHOTO ZOOM MODAL -->
+  <div id="imageZoomModal" onclick="closeImageZoom()" class="hidden fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-xs flex items-center justify-center p-4">
+    <div onclick="event.stopPropagation()" class="bg-white rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl">
+      <div class="px-4 py-3 bg-slate-900 text-white flex items-center justify-between gap-2">
+        <div class="min-w-0">
+          <h3 id="zoomModalTitle" class="text-sm sm:text-base font-extrabold truncate">Part Photo</h3>
+          <p id="zoomModalPartNo" class="text-xs text-slate-300 font-mono"></p>
+        </div>
+        <button type="button" onclick="closeImageZoom()" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 text-white font-bold flex items-center justify-center shrink-0">✕</button>
+      </div>
+      <div class="p-4 bg-slate-50 flex items-center justify-center">
+        <img id="zoomModalImg" src="" alt="Genuine Spare Part" class="max-h-[65vh] w-auto object-contain rounded-xl border border-slate-200 bg-white" />
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toastContainer" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 pointer-events-none transition-all duration-300 opacity-0 translate-y-[-10px]">
+    <div id="toastMessage" class="px-4 py-2.5 rounded-xl bg-slate-900 text-white text-xs sm:text-sm font-bold shadow-xl border border-slate-700 flex items-center gap-2 whitespace-nowrap">
+      Done
+    </div>
+  </div>
+
+  <!-- Optional live external data.js -->
+  <script src="data.js" onerror="/* Standalone preview mode uses built-in 10 sample parts */"></script>
+
+  <!-- ======================================================================= -->
+  <!-- APPLICATION JAVASCRIPT ENGINE (WITH SMART FUZZY + PHONETIC AI v2)       -->
+  <!-- ======================================================================= -->
+  <script>
+    const SHOP_CONFIG = {
+      shopName: "Divyam Enterprises",
+      location: "Churu, Rajasthan",
+      whatsappPhone: "919588905289",
+      whatsappBaseUrl: "https://wa.me/919588905289",
+      liveUrl: "https://divyamenterpriseschuru.github.io/Divyam-catalogue/"
+    };
+
+    const SAMPLE_10_PARTS = [
+      {
+        partNo: "20K710S",
+        oldPartNos: ["20K710", "06401KTC900"],
+        brand: "Hero",
+        nameEn: "CHAIN SPROCKET KIT (SUP. SPLENDOR)",
+        nameHi: "चेन स्प्रॉकेट किट (सुपर स्प्लेंडर)",
+        garageTags: ["chain set", "chen set", "garari set", "chain garari", "pocket set", "chain pocket", "drive chain kit"],
+        mrp: 770,
+        unitLabel: "Kit (Official Hero MRP)",
+        qty: 7,
+        inStock: true,
+        category: "Body Parts",
+        vehicleTypes: ["Bike"],
+        norms: ["BS3", "BS4"],
+        ccs: ["125cc"],
+        models: ["Super Splendor"],
+        yearRanges: [[2005, 2016]],
+        universal: false,
+        subModels: [
+          "Super Splendor (Jan, 2014)",
+          "Super Splendor (May, 2012)",
+          "Super Splendor (Jul, 2010)",
+          "Super Splendor (Jun, 2007)",
+          "Super Splendor (Jan, 2006)",
+          "Super Splendor (Feb, 2005)"
+        ],
+        imageUrl: "https://placehold.co/320x240/f8fafc/b91c1c?text=Hero+Chain+Kit%0A20K710S",
+        mrpSource: "Hero Official e-Parts Catalogue"
+      },
+      {
+        partNo: "22311107000S",
+        oldPartNos: ["22311-107-000", "22311107000"],
+        brand: "Hero",
+        nameEn: "PLATE CLUTCH",
+        nameHi: "प्लेट क्लच",
+        garageTags: ["kalach plate", "clutch set", "clutch disc", "pressure plate", "kalach plet", "friction plate"],
+        mrp: 55,
+        unitLabel: "Official Hero MRP",
+        qty: 57,
+        inStock: true,
+        category: "Engine Parts",
+        vehicleTypes: ["Bike"],
+        norms: ["BS4", "BS6"],
+        ccs: ["100cc", "110cc"],
+        models: ["Splendor+", "HF Deluxe", "HF 100", "Passion Pro", "Passion XPro"],
+        yearRanges: [[2014, 2026]],
+        universal: false,
+        subModels: [
+          "HF 100 (2021-2026)",
+          "HF Deluxe BS6 (2020-2025)",
+          "HF Deluxe BS4 (2016-2019)",
+          "Splendor Plus BS6 (2020-2026)",
+          "Splendor Plus BS4 (2015-2019)",
+          "Passion Pro (2017-2022)",
+          "Passion XPro (2015-2018)",
+          "Splendor Pro (2014-2017)"
+        ],
+        imageUrl: "https://placehold.co/320x240/f8fafc/b91c1c?text=Hero+Clutch+Plate%0A22311107000S",
+        mrpSource: "Hero Official eShop"
+      },
+      {
+        partNo: "14566086030S",
+        oldPartNos: ["14566-086-030"],
+        brand: "Hero",
+        nameEn: "HEAD.TENS.PUSH ROD",
+        nameHi: "हेड टेंशनर पुश रॉड",
+        garageTags: ["gulli", "timing gulli", "tensioner rubber", "push rod rubber", "chain tensioner head", "choti gulli"],
+        mrp: 10,
+        unitLabel: "1 Pc (Official Hero MRP)",
+        qty: 70,
+        inStock: true,
+        category: "Engine Parts",
+        vehicleTypes: ["Bike"],
+        norms: ["BS3", "BS4", "BS6"],
+        ccs: ["100cc", "110cc"],
+        models: ["HF 100", "HF Deluxe", "Splendor+", "Passion Pro", "Splendor Pro"],
+        yearRanges: [[2010, 2026]],
+        universal: false,
+        subModels: [
+          "HF 100 (2021-2026)",
+          "HF Deluxe (2015-2025)",
+          "Splendor+ (2012-2026)",
+          "Passion Pro (2014-2022)",
+          "Splendor Pro (2010-2017)",
+          "CD Deluxe (2010-2014)"
+        ],
+        imageUrl: "https://placehold.co/320x240/f8fafc/b91c1c?text=Hero+Tensioner+Head%0A14566086030S",
+        mrpSource: "Hero Official eShop"
+      },
+      {
+        partNo: "90701GF6000S",
+        oldPartNos: ["90701-GF6-000"],
+        brand: "Hero",
+        nameEn: "PIN DOWEL SPL.8X14",
+        nameHi: "पिन डॉवेल 8X14",
+        garageTags: ["dowel pin", "dovel pin", "daul pin", "head pin", "block pin", "engine pin", "chamber pin"],
+        mrp: 5,
+        unitLabel: "1 Pc (Official Hero MRP)",
+        qty: 0,
+        inStock: false,
+        category: "Engine Parts",
+        vehicleTypes: ["Bike", "Scooty"],
+        norms: ["BS3", "BS4", "BS6"],
+        ccs: ["100cc", "110cc", "125cc", "150cc", "160cc", "200cc+"],
+        models: ["HF 100", "HF Deluxe", "Splendor+", "Glamour", "XPulse 200", "Pleasure+"],
+        yearRanges: [[2008, 2026]],
+        universal: true,
+        subModels: [
+          "HF 100", "HF Deluxe", "Splendor+", "Glamour", "Super Splendor",
+          "Passion Pro", "Pleasure+", "Destini 125", "Xtreme 160R", "XPulse 200"
+        ],
+        imageUrl: "https://placehold.co/320x240/f8fafc/b91c1c?text=Hero+Dowel+Pin%0A90701GF6000S",
+        mrpSource: "Hero Official eShop"
+      },
+      {
+        partNo: "12209GB4685S",
+        oldPartNos: ["12209-GB4-685"],
+        brand: "Hero",
+        nameEn: "SEAL VALVE STEM",
+        nameHi: "सील वाल्व स्टेम",
+        garageTags: ["valve seal", "valve rubber", "valv rabar", "head oil seal", "valve oil seal", "smoke seal"],
+        mrp: 50,
+        unitLabel: "2 Pc Pack (Hero MRP)",
+        qty: 22,
+        inStock: true,
+        category: "Engine Parts",
+        vehicleTypes: ["Bike", "Scooty"],
+        norms: ["BS4", "BS6"],
+        ccs: ["100cc", "110cc", "125cc"],
+        models: ["Splendor+", "HF Deluxe", "Glamour", "Pleasure+", "Destini 125"],
+        yearRanges: [[2014, 2026]],
+        universal: true,
+        subModels: [
+          "Splendor+ (2015-2026)",
+          "HF Deluxe (2016-2025)",
+          "Glamour (2014-2024)",
+          "Pleasure+ (2019-2025)",
+          "Destini 125 (2019-2025)"
+        ],
+        imageUrl: "https://placehold.co/320x240/f8fafc/b91c1c?text=Hero+Valve+Seal%0A12209GB4685S",
+        mrpSource: "Hero Official e-Parts Catalogue"
+      },
+      {
+        partNo: "22815166000S",
+        oldPartNos: ["22815-166-000"],
+        brand: "Hero",
+        nameEn: "SPRING CLUTCH LEVER",
+        nameHi: "स्प्रिंग क्लच लीवर",
+        garageTags: ["clutch spring", "kalach spring", "clutch patti spring", "lever spring", "clutch return spring"],
+        mrp: 10,
+        unitLabel: "1 Pc (Official Hero MRP)",
+        qty: 19,
+        inStock: true,
+        category: "Engine Parts",
+        vehicleTypes: ["Bike"],
+        norms: ["BS4", "BS6"],
+        ccs: ["100cc", "110cc", "125cc"],
+        models: ["HF 100", "HF Deluxe", "Splendor+", "Passion Pro", "Glamour"],
+        yearRanges: [[2014, 2026]],
+        universal: false,
+        subModels: [
+          "HF 100 (2021-2026)",
+          "HF Deluxe (2015-2025)",
+          "Splendor+ (2014-2026)",
+          "Passion Pro (2016-2022)",
+          "Glamour (2016-2024)",
+          "Super Splendor (2017-2023)"
+        ],
+        imageUrl: "https://placehold.co/320x240/f8fafc/b91c1c?text=Hero+Clutch+Spring%0A22815166000S",
+        mrpSource: "Hero Official eShop"
+      },
+      {
+        partNo: "20K810S",
+        oldPartNos: ["20K810"],
+        brand: "Hero",
+        nameEn: "CHAIN SPROCKET KIT (GLAMOUR)",
+        nameHi: "चेन स्प्रॉकेट किट (ग्लैमर)",
+        garageTags: ["chain set", "chen set", "garari set", "chain garari", "pocket set", "chain pocket", "drive chain kit"],
+        mrp: 785,
+        unitLabel: "Kit (Official Hero MRP)",
+        qty: 3,
+        inStock: true,
+        category: "Body Parts",
+        vehicleTypes: ["Bike"],
+        norms: ["BS4", "BS6"],
+        ccs: ["125cc"],
+        models: ["Glamour", "Glamour FI", "Glamour Xtec"],
+        yearRanges: [[2014, 2025]],
+        universal: false,
+        subModels: [
+          "Glamour (Nov, 2014)",
+          "Glamour BS4 (Mar, 2017)",
+          "Glamour FI (2018-2019)",
+          "Glamour BS6 (2020-2023)",
+          "Glamour Xtec (2022-2025)"
+        ],
+        imageUrl: "https://placehold.co/320x240/f8fafc/b91c1c?text=Hero+Glamour+Chain+Kit%0A20K810S",
+        mrpSource: "Hero Official e-Parts Catalogue"
+      },
+      {
+        partNo: "45120KPL900",
+        oldPartNos: ["45120-KPL-900", "06430KPL900"],
+        brand: "Honda",
+        nameEn: "SHOE SET BRAKE (ACTIVA / SHINE)",
+        nameHi: "ब्रेक शू सेट (एक्टिवा / शाइन)",
+        garageTags: ["brake shoe", "brake leather", "brek ledar", "brake liner", "drum brake shoe", "brake set", "leather set"],
+        mrp: 245,
+        unitLabel: "Set (Official Honda MRP)",
+        qty: 14,
+        inStock: true,
+        category: "Body Parts",
+        vehicleTypes: ["Scooty", "Bike"],
+        norms: ["BS4", "BS6"],
+        ccs: ["110cc", "125cc"],
+        models: ["Activa 5G", "Activa 6G", "Dio", "CB Shine 125", "SP 125"],
+        yearRanges: [[2017, 2026]],
+        universal: false,
+        subModels: [
+          "Activa 5G (2018-2019)",
+          "Activa 6G BS6 (2020-2026)",
+          "Dio BS6 (2020-2025)",
+          "CB Shine 125 (2017-2025)",
+          "SP 125 BS6 (2020-2026)"
+        ],
+        imageUrl: "https://placehold.co/320x240/f8fafc/1d4ed8?text=Honda+Brake+Shoe%0A45120KPL900",
+        mrpSource: "Honda Official OEM"
+      },
+      {
+        partNo: "17211KWP900",
+        oldPartNos: ["17211-KWP-900"],
+        brand: "Honda",
+        nameEn: "ELEMENT COMP AIR CLEANER",
+        nameHi: "एयर फिल्टर एलिमेंट (एक्टिवा)",
+        garageTags: ["air filter", "hawa filter", "air cleaner", "filter jaali", "paper filter", "filter element"],
+        mrp: 180,
+        unitLabel: "1 Pc (Official Honda MRP)",
+        qty: 0,
+        inStock: false,
+        category: "Engine Parts",
+        vehicleTypes: ["Scooty"],
+        norms: ["BS6"],
+        ccs: ["110cc", "125cc"],
+        models: ["Activa 6G", "Activa 125", "Dio"],
+        yearRanges: [[2020, 2026]],
+        universal: false,
+        subModels: [
+          "Activa 6G BS6 (2020-2026)",
+          "Activa 125 BS6 (2020-2025)",
+          "Dio BS6 (2020-2025)"
+        ],
+        imageUrl: "https://placehold.co/320x240/f8fafc/1d4ed8?text=Honda+Air+Filter%0A17211KWP900",
+        mrpSource: "Honda Official OEM"
+      },
+      {
+        partNo: "K6320540",
+        oldPartNos: ["K632-0540"],
+        brand: "TVS",
+        nameEn: "ROLLER WEIGHT SET VARIATOR",
+        nameHi: "रोलर वेट सेट वेरिएटर (जुपिटर / एनटॉर्क)",
+        garageTags: ["roller goli", "clutch goli", "variator goli", "scooty goli", "goli set", "weight goli", "roller set"],
+        mrp: 290,
+        unitLabel: "Set of 6 (TVS MRP)",
+        qty: 11,
+        inStock: true,
+        category: "Engine Parts",
+        vehicleTypes: ["Scooty"],
+        norms: ["BS4", "BS6"],
+        ccs: ["110cc", "125cc"],
+        models: ["Jupiter", "Jupiter 125", "NTorq 125"],
+        yearRanges: [[2016, 2026]],
+        universal: false,
+        subModels: [
+          "TVS Jupiter BS4 (2016-2019)",
+          "TVS Jupiter BS6 (2020-2025)",
+          "TVS Jupiter 125 (2022-2026)",
+          "TVS NTorq 125 (2019-2026)"
+        ],
+        imageUrl: "https://placehold.co/320x240/f8fafc/0f766e?text=TVS+Roller+Weight%0AK6320540",
+        mrpSource: "TVS Official OEM"
+      }
+    ];
+
+    const ALL_PARTS = (Array.isArray(window.HERO_CATALOGUE_DATA) && window.HERO_CATALOGUE_DATA.length > 0)
+      ? window.HERO_CATALOGUE_DATA.map(normalizeExternalPart)
+      : SAMPLE_10_PARTS;
+
+    const META = window.HERO_CATALOGUE_META || {
+      shopName: "Divyam Enterprises",
+      location: "Churu, Rajasthan",
+      lastUpdated: "04-12-2026 01:00 PM (Smart AI v2 Demo)"
+    };
+
+    // Auto-enrich any external part with common garage aliases automatically!
+    function autoGenerateGarageTags(part) {
+      const n = (part.nameEn || "").toUpperCase();
+      const tags = new Set(part.garageTags || []);
+      if (n.includes("CHAIN") && n.includes("SPROCKET")) {
+        ["chain set", "chen set", "garari set", "chain garari", "pocket set", "chain kit"].forEach(t => tags.add(t));
+      }
+      if (n.includes("CLUTCH") && n.includes("PLATE")) {
+        ["kalach plate", "clutch set", "friction plate", "clutch disc"].forEach(t => tags.add(t));
+      }
+      if (n.includes("BRAKE") && (n.includes("SHOE") || n.includes("PAD"))) {
+        ["brake leather", "brek ledar", "brake liner", "brake set"].forEach(t => tags.add(t));
+      }
+      if (n.includes("AIR") && (n.includes("CLEANER") || n.includes("FILTER"))) {
+        ["air filter", "hawa filter", "filter jaali"].forEach(t => tags.add(t));
+      }
+      if (n.includes("VALVE") && n.includes("SEAL")) {
+        ["valve rubber", "valv rabar", "head oil seal"].forEach(t => tags.add(t));
+      }
+      if (n.includes("TENS") || n.includes("PUSH ROD")) {
+        ["gulli", "timing gulli", "tensioner rubber"].forEach(t => tags.add(t));
+      }
+      if (n.includes("ROLLER") && n.includes("WEIGHT")) {
+        ["goli", "goli set", "clutch goli", "scooty goli"].forEach(t => tags.add(t));
+      }
+      if (n.includes("GASKET") || n.includes("GSKT")) {
+        ["packing", "paiking", "head packing"].forEach(t => tags.add(t));
+      }
+      if (n.includes("ROCKER") && n.includes("ARM")) {
+        ["chidiya", "head chidiya"].forEach(t => tags.add(t));
+      }
+      if (n.includes("CONE") || n.includes("RACE STEERING")) {
+        ["katori", "handle katori", "ball racer", "handle set"].forEach(t => tags.add(t));
+      }
+      if (n.includes("DAMPER")) {
+        ["gatta", "wheel rubber", "drum rubber"].forEach(t => tags.add(t));
+      }
+      return [...tags];
+    }
+
+    function normalizeExternalPart(p) {
+      const normalized = {
+        ...p,
+        brand: p.brand || "Hero",
+        oldPartNos: p.oldPartNos || [],
+        yearRanges: p.yearRanges || extractYearRangesFromSubModels(p.subModels || []),
+        universal: typeof p.universal === "boolean" ? p.universal : ((p.subModels || []).length >= 8 || /NUT|BOLT|PIN|SEAL|O-RING|WASHER/i.test(p.nameEn || "")),
+        unitLabel: p.unitLabel || "Official MRP",
+        imageUrl: p.imageUrl || `https://placehold.co/320x240/f8fafc/b91c1c?text=${encodeURIComponent((p.brand || 'Hero') + '\n' + p.partNo)}`
+      };
+      normalized.garageTags = autoGenerateGarageTags(normalized);
+      return normalized;
+    }
+
+    function extractYearRangesFromSubModels(subModels) {
+      const years = [];
+      for (const sm of subModels) {
+        const matches = String(sm).match(/\b(20\d{2})\b/g);
+        if (matches) matches.forEach(y => years.push(parseInt(y, 10)));
+      }
+      if (!years.length) return [];
+      const minY = Math.min(...years);
+      const maxY = Math.max(...years);
+      return [[minY, Math.max(maxY + 2, maxY)]];
+    }
+
+    // =========================================================================
+    // 3. BILINGUAL UI DICTIONARY (English Default + 1-Click Hindi Switch)
+    // =========================================================================
+    const I18N = {
+      en: {
+        langToggle: "हिंदी",
+        location: "Churu, Rajasthan",
+        mechanicList: "Mechanic List",
+        share: "Share",
+        speakBtn: "Speak",
+        searchPlaceholder: "Type/Speak anything: chain set, garari set, brek ledar, splndr klch, 20K710S...",
+        quickChips: "Try Messy Names:",
+        recentLabel: "Recent:",
+        fCompany: "1. Company",
+        fVehicleType: "2. Bike / Scooty",
+        fBS: "3. BS Model",
+        fCC: "4. Engine CC",
+        fModel: "5. Vehicle Model",
+        fYear: "6. Mfg. Year",
+        fCategory: "7. Engine / Body",
+        allCompanies: "All Companies (Hero / TVS / Honda)",
+        allTypes: "All (Bike & Scooty)",
+        allBS: "All BS (BS3 / BS4 / BS6)",
+        allCC: "All CC",
+        allModels: "All Models",
+        allYears: "All Years",
+        allCategories: "All Categories",
+        moreFilters: "+ More Filters (BS / CC / Year / Type)",
+        hideMoreFilters: "− Hide Extra Filters",
+        inStockOnly: "In Stock Only",
+        saveMyBike: "Save My Bike",
+        resetFilters: "Reset Filters",
+        includeUniversal: "Include Universal Parts (Nuts, Bolts, Seals & Pins) when filtering by Year/Model",
+        inStock: "In Stock",
+        outOfStock: "Out of Stock",
+        qtyLabel: "Qty",
+        copyBtn: "Copy",
+        copiedToast: "Part Number Copied!",
+        addToList: "+ Add to List",
+        inList: "In List",
+        askWa: "Ask on WhatsApp",
+        orderWa: "Order on WhatsApp",
+        moreModels: "more",
+        lessModels: "Show less",
+        fitsLabel: "Fits Models:",
+        universalTag: "Universal Fit",
+        noResultsTitle: "No matching part found in current filters",
+        noResultsSub: "Try clearing filters, or ask directly on Divyam Enterprises WhatsApp — we will check counter stock for you!",
+        askMissingWa: "Ask This Part on WhatsApp",
+        showAllParts: "Show All Parts",
+        footerNote: "100% Genuine Spare Parts Digital E-Catalogue (Hero • TVS • Honda) • Official Company MRP",
+        navSpeak: "Speak",
+        navFilters: "Filters",
+        navList: "List",
+        navWa: "WhatsApp",
+        parchiTitle: "Mechanic List (पर्ची)",
+        parchiSub: "Send full spare parts list to Divyam Enterprises on WhatsApp",
+        estTotal: "Estimated Total MRP:",
+        clearList: "Clear All",
+        sendListWa: "Send List on WhatsApp",
+        emptyParchi: "Your Mechanic List is empty. Tap '+ Add to List' on any part card to build a पर्ची!",
+        tryVoiceExamples: "Or tap to test Smart Garage AI:",
+        closeBtn: "Close",
+        clear: "Clear",
+        partsFound: "Parts Found",
+        inStockSummary: "in stock right now"
+      },
+      hi: {
+        langToggle: "English",
+        location: "चूरू, राजस्थान",
+        mechanicList: "मैकेनिक पर्ची",
+        share: "शेयर",
+        speakBtn: "बोलें",
+        searchPlaceholder: "कुछ भी लिखें या बोलें: chain set, गरारी सेट, ब्रेक लेदर, splndr klch, 20K710S...",
+        quickChips: "उल्टे-सीधे नाम टेस्ट:",
+        recentLabel: "पिछली सर्च:",
+        fCompany: "1. कंपनी चुनें",
+        fVehicleType: "2. बाइक / स्कूटी",
+        fBS: "3. BS मॉडल",
+        fCC: "4. इंजन CC",
+        fModel: "5. गाड़ी का नाम",
+        fYear: "6. बनाने का साल",
+        fCategory: "7. इंजन / बॉडी",
+        allCompanies: "सभी कंपनियाँ (Hero / TVS / Honda)",
+        allTypes: "सभी (बाइक और स्कूटी)",
+        allBS: "सभी BS (BS3 / BS4 / BS6)",
+        allCC: "सभी CC",
+        allModels: "सभी गाड़ियाँ",
+        allYears: "सभी साल",
+        allCategories: "सभी श्रेणियाँ",
+        moreFilters: "+ और फिल्टर (BS / CC / साल / श्रेणी)",
+        hideMoreFilters: "− एक्स्ट्रा फिल्टर छुपाएँ",
+        inStockOnly: "सिर्फ़ स्टॉक में है",
+        saveMyBike: "मेरी गाड़ी सेव करें",
+        resetFilters: "सब फिल्टर हटाएँ",
+        includeUniversal: "आम पार्ट्स (नट, बोल्ट, सील, पिन) भी साथ दिखाएँ",
+        inStock: "स्टॉक में है",
+        outOfStock: "स्टॉक खत्म",
+        qtyLabel: "पीस",
+        copyBtn: "कॉपी",
+        copiedToast: "पार्ट नंबर कॉपी हो गया!",
+        addToList: "+ पर्ची में जोड़ें",
+        inList: "पर्ची में है",
+        askWa: "WhatsApp पर पूछें",
+        orderWa: "WhatsApp पर मंगवाएँ",
+        moreModels: "और मॉडल",
+        lessModels: "कम दिखाएँ",
+        fitsLabel: "लगने वाली गाड़ियाँ:",
+        universalTag: "आम फिटिंग (Universal)",
+        noResultsTitle: "इस फिल्टर या नाम से कोई पार्ट नहीं मिला",
+        noResultsSub: "फिल्टर हटाकर देखें, या सीधे Divyam Enterprises WhatsApp पर पूछें — हम काउंटर पर चेक करके बता देंगे!",
+        askMissingWa: "यह पार्ट WhatsApp पर पूछें",
+        showAllParts: "सभी पार्ट्स दिखाएँ",
+        footerNote: "100% जेनुइन स्पेयर पार्ट्स डिजिटल ई-कैटलॉग (Hero • TVS • Honda) • ऑफिशियल कंपनी MRP",
+        navSpeak: "बोलें",
+        navFilters: "फिल्टर",
+        navList: "पर्ची",
+        navWa: "WhatsApp",
+        parchiTitle: "मैकेनिक पर्ची (List)",
+        parchiSub: "पूरी लिस्ट 1 क्लिक में Divyam Enterprises WhatsApp पर भेजें",
+        estTotal: "अनुमानित कुल MRP:",
+        clearList: "सब हटाएँ",
+        sendListWa: "पूरी पर्ची WhatsApp भेजें",
+        emptyParchi: "आपकी पर्ची अभी खाली है। किसी भी पार्ट पर '+ पर्ची में जोड़ें' दबाएँ!",
+        tryVoiceExamples: "या नीचे दबाकर स्मार्ट गैरेज AI टेस्ट करें:",
+        closeBtn: "बंद करें",
+        clear: "साफ करें",
+        partsFound: "पार्ट्स मिले",
+        inStockSummary: "अभी स्टॉक में हैं"
+      }
+    };
+
+    // =========================================================================
+    // 4. SMART GARAGE AI ENGINE v2:
+    //    Multi-Word Phrases + Broad Synonyms + Hindi-to-Latin Phonetics +
+    //    Levenshtein Fuzzy Typo Matching + Relevance Ranking (No False 0s!)
+    // =========================================================================
+    const GARAGE_STOPWORDS = new Set([
+      "ka", "ki", "ke", "ko", "se", "me", "mein", "for", "of", "the", "a", "an", "in", "on", "to",
+      "dikhao", "dikhana", "chahiye", "cahiye", "dena", "batao", "wala", "wali", "wale", "hai", "he", "kya",
+      "part", "parts", "genuine", "original", "orginal", "og", "price", "rate", "mrp", "naya", "new", "bike", "gadi",
+      "का", "की", "के", "को", "से", "में", "दिखाओ", "दिखाना", "चाहिए", "देना", "बताओ", "वाला", "वाली", "वाले", "है", "क्या", "गाड़ी"
+    ]);
+
+    // Step A: Multi-word local garage phrases replaced BEFORE word splitting!
+    const PHRASE_REWRITES = [
+      { re: /\b(chain|chen|chane|cain|चैन|चेन)\s+(set|sait|sat|pocket|poket|spoket|garari|grari|सेट|गरारी)\b/gi, replace: "chain sprocket kit", note: "chain set → Chain Sprocket Kit" },
+      { re: /\b(garari|grari|गरारी)\s+(set|kit|सेट|किट)\b/gi, replace: "chain sprocket kit", note: "garari set → Chain Sprocket Kit" },
+      { re: /\b(brake|brek|brack|break|ब्रेक)\s+(leather|lether|ledar|lader|liner|लेदर|शू|su)\b/gi, replace: "brake shoe", note: "brake leather → Brake Shoe" },
+      { re: /\b(hawa|hava|air|हवा|एयर)\s+(filter|filtar|flter|jali|jaali|फिल्टर|जाली)\b/gi, replace: "air cleaner filter", note: "hawa filter → Air Cleaner Filter" },
+      { re: /\b(valve|valv|val|valb|वाल्व|वाल)\s+(rubber|rabar|rabbar|ruber|seal|oil\s*seal|रबर|सील)\b/gi, replace: "valve stem seal", note: "valve rubber → Valve Stem Seal" },
+      { re: /\b(clutch|kalach|klach|kluch|clatch|कलच|क्लच)\s+(goli|guli|gulli|गोली)\b/gi, replace: "roller weight variator", note: "clutch goli → Roller Weight" },
+      { re: /\b(goli|guli|गोली)\s+(set|kit|सेट)\b/gi, replace: "roller weight variator", note: "goli set → Roller Weight Set" },
+      { re: /\b(timing|tensioner|टेंशनर|टाइमिंग)\s+(gulli|guli|goli|rubber|गुल्ली)\b/gi, replace: "tensioner push rod head", note: "tensioner gulli → Tensioner Push Rod" },
+      { re: /\b(dowel|dovel|daul|engine|head|block)\s+(pin|पिन)\b/gi, replace: "pin dowel", note: "pin → Pin Dowel" },
+      { re: /\b(super|supar|sup|सुपर)\s+(splendor|splender|splndr|स्प्लेंडर)\b/gi, replace: "super splendor", note: "super splendor" }
+    ];
+
+    // Step B: Word-level bidirectional synonym groups (every messy word expands cleanly!)
+    const SYNONYM_GROUPS = [
+      ["set", "kit", "assy", "assembly", "सेट", "किट", "sait"],
+      ["chain", "chen", "chane", "cain", "चैन", "चेन", "chainset"],
+      ["sprocket", "sproket", "spoket", "pocket", "poket", "garari", "grari", "स्प्रॉकेट", "गरारी"],
+      ["clutch", "kalach", "klach", "kluch", "klch", "clatch", "cluch", "cultch", "कलच", "क्लच"],
+      ["plate", "plet", "plait", "plat", "प्लेट"],
+      ["brake", "brek", "brack", "break", "brak", "brke", "ब्रेक"],
+      ["shoe", "su", "shoo", "leather", "lether", "ledar", "lader", "liner", "शू", "लेदर"],
+      ["filter", "filtar", "flter", "philtar", "cleaner", "element", "jali", "jaali", "फिल्टर", "क्लीनर"],
+      ["air", "hawa", "hava", "एयर", "हवा"],
+      ["valve", "valv", "valb", "val", "वाल्व", "वाल"],
+      ["seal", "rubber", "rabar", "rabbar", "ruber", "oilseal", "सील", "रबर"],
+      ["tensioner", "tens", "tensonar", "tensnar", "push", "rod", "टेंशनर", "पुश", "रॉड"],
+      ["gulli", "guli", "goli", "gotee", "roller", "rolar", "weight", "variator", "गुल्ली", "गोली", "रोलर", "वेट"],
+      ["pin", "dowel", "dovel", "daul", "पिन", "डॉवेल"],
+      ["spring", "sipring", "sprng", "स्प्रिंग"],
+      ["lever", "levar", "livr", "लीवर"],
+      ["rocker", "chidiya", "चिड़िया"],
+      ["gasket", "gskt", "packing", "paiking", "पैकिंग"],
+      ["cone", "steering", "katori", "कटोरी"],
+      ["damper", "bush", "gatta", "गट्टा"],
+      ["shocker", "shock", "soker", "shokar", "शॉकर"],
+      ["splendor", "splender", "splndr", "splendr", "spilendar", "saplendar", "स्प्लेंडर"],
+      ["super", "supar", "sup", "सुपर"],
+      ["deluxe", "delux", "dilax", "dlx", "डीलक्स"],
+      ["glamour", "glamer", "glemor", "glmr", "glamur", "ग्लैमर"],
+      ["passion", "pasion", "pashan", "पैशन"],
+      ["activa", "ektiva", "aktiva", "actva", "actiba", "एक्टिवा"],
+      ["shine", "sain", "shain", "शाइन"],
+      ["jupiter", "jupitar", "jupitr", "jupter", "जुपिटर"],
+      ["ntorq", "ntork", "entork", "ntorque", "एनटॉर्क"],
+      ["hero", "हीरो"],
+      ["honda", "होंडा"],
+      ["tvs", "टीवीएस"]
+    ];
+
+    // Fast lookup map: word -> Set of all related synonyms
+    const WORD_TO_SYNONYMS = new Map();
+    SYNONYM_GROUPS.forEach((group) => {
+      group.forEach((w) => {
+        if (!WORD_TO_SYNONYMS.has(w)) WORD_TO_SYNONYMS.set(w, new Set());
+        group.forEach((other) => WORD_TO_SYNONYMS.get(w).add(other));
+      });
+    });
+
+    // Hindi Devanagari -> simple phonetic Latin so Hindi typos can fuzzy-match English words too!
+    const DEVANAGARI_TO_LATIN = {
+      "अ": "a", "आ": "a", "इ": "i", "ई": "i", "उ": "u", "ऊ": "u", "ए": "e", "ऐ": "e", "ओ": "o", "औ": "o",
+      "क": "k", "ख": "k", "ग": "g", "घ": "g", "च": "c", "छ": "c", "ज": "j", "झ": "j",
+      "ट": "t", "ठ": "t", "ड": "d", "ढ": "d", "ण": "n", "त": "t", "थ": "t", "द": "d", "ध": "d", "न": "n",
+      "प": "p", "फ": "f", "ब": "b", "भ": "b", "म": "m", "य": "y", "र": "r", "ल": "l", "व": "v",
+      "श": "s", "ष": "s", "स": "s", "ह": "h", "ड़": "d", "ढ़": "d",
+      "ा": "a", "ि": "i", "ी": "i", "ु": "u", "ू": "u", "े": "e", "ै": "e", "ो": "o", "ौ": "o", "ं": "n", "ँ": "n", "्": ""
+    };
+
+    function phoneticKey(word) {
+      let s = String(word || "").toLowerCase();
+      // Transliterate Hindi chars to rough Latin sound
+      if (/[\u0900-\u097f]/.test(s)) {
+        let mapped = "";
+        for (const ch of s) mapped += (DEVANAGARI_TO_LATIN[ch] !== undefined ? DEVANAGARI_TO_LATIN[ch] : ch);
+        s = mapped;
+      }
+      s = s.replace(/[^a-z0-9]/g, "");
+      if (!s) return "";
+      return s
+        .replace(/ph/g, "f")
+        .replace(/ck/g, "k")
+        .replace(/ch/g, "c")
+        .replace(/sh/g, "s")
+        .replace(/th/g, "t")
+        .replace(/bh/g, "b")
+        .replace(/kh/g, "k")
+        .replace(/gh/g, "g")
+        .replace(/dh/g, "d")
+        .replace(/c/g, "k")
+        .replace(/q/g, "k")
+        .replace(/w/g, "v")
+        .replace(/z/g, "s")
+        .replace(/y/g, "i")
+        .replace(/(.)\1+/g, "$1");
+    }
+
+    function consonantSkeleton(word) {
+      const pk = phoneticKey(word);
+      if (pk.length <= 3) return pk;
+      return pk[0] + pk.slice(1).replace(/[aeiou]/g, "");
+    }
+
+    // Fast Levenshtein Edit Distance (with early cutoff for instant mobile speed!)
+    function editDistance(a, b, maxDist = 2) {
+      if (a === b) return 0;
+      const la = a.length, lb = b.length;
+      if (Math.abs(la - lb) > maxDist) return maxDist + 1;
+      let prev = Array.from({ length: lb + 1 }, (_, j) => j);
+      let curr = new Array(lb + 1);
+      for (let i = 1; i <= la; i++) {
+        curr[0] = i;
+        let rowMin = curr[0];
+        for (let j = 1; j <= lb; j++) {
+          const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+          curr[j] = Math.min(prev[j] + 1, curr[j - 1] + 1, prev[j - 1] + cost);
+          if (curr[j] < rowMin) rowMin = curr[j];
+        }
+        if (rowMin > maxDist) return maxDist + 1;
+        [prev, curr] = [curr, prev];
+      }
+      return prev[lb];
+    }
+
+    // Pre-index every part once for ultra-fast fuzzy & phonetic search (even on 5,000+ parts!)
+    const PART_SEARCH_INDEX = new Map();
+    function buildSearchIndex() {
+      ALL_PARTS.forEach((part) => {
+        const rawText = [
+          part.partNo,
+          ...(part.oldPartNos || []),
+          part.brand,
+          part.nameEn,
+          part.nameHi,
+          ...(part.garageTags || []),
+          part.category,
+          ...(part.vehicleTypes || []),
+          ...(part.norms || []),
+          ...(part.ccs || []),
+          ...(part.models || []),
+          ...(part.subModels || [])
+        ].join(" ").toLowerCase();
+
+        const words = [...new Set(rawText.replace(/[.,/\\()\-_+]+/g, " ").split(/\s+/).filter(w => w.length >= 2))];
+        const phonetics = [...new Set(words.map(phoneticKey).filter(Boolean))];
+        const skeletons = [...new Set(words.map(consonantSkeleton).filter(s => s.length >= 3))];
+
+        PART_SEARCH_INDEX.set(part.partNo, { rawText, words, phonetics, skeletons });
+      });
+    }
+
+    function analyzeSearchQuery(rawQuery) {
+      let working = (rawQuery || "").trim().toLowerCase();
+      if (!working) return { groups: [], rawNorm: "", notes: [] };
+
+      const rawNorm = working.replace(/[^a-z0-9\u0900-\u097f]/g, "");
+      const notes = [];
+
+      // 1. Apply multi-word garage phrase rewrites first (e.g. "chain set" -> "chain sprocket kit")
+      for (const rule of PHRASE_REWRITES) {
+        if (rule.re.test(working)) {
+          working = working.replace(rule.re, " " + rule.replace + " ");
+          if (rule.note) notes.push(rule.note);
+        }
+      }
+
+      // 2. Tokenize & strip filler stopwords
+      const rawTokens = working
+        .replace(/[.,/\\()\-_+]+/g, " ")
+        .split(/\s+/)
+        .filter(tok => tok.length > 0 && !GARAGE_STOPWORDS.has(tok));
+
+      // Deduplicate tokens while keeping order
+      const uniqueTokens = [...new Set(rawTokens)];
+
+      // 3. Build synonym-expanded token groups
+      const groups = uniqueTokens.map((tok) => {
+        const alts = new Set([tok]);
+        const synSet = WORD_TO_SYNONYMS.get(tok);
+        if (synSet) {
+          synSet.forEach(s => alts.add(s));
+        } else {
+          // Check phonetic match against our synonym dictionary too (e.g. "splndr" matches "splendor" group!)
+          const tokSkel = consonantSkeleton(tok);
+          const tokPhon = phoneticKey(tok);
+          if (tokPhon.length >= 4) {
+            for (const [dictWord, dSet] of WORD_TO_SYNONYMS.entries()) {
+              if (dictWord.length >= 4 && !/[\u0900-\u097f]/.test(dictWord)) {
+                const dPhon = phoneticKey(dictWord);
+                const maxD = tokPhon.length >= 6 ? 2 : 1;
+                if (tokPhon === dPhon || (tokSkel.length >= 4 && tokSkel === consonantSkeleton(dictWord)) || editDistance(tokPhon, dPhon, maxD) <= maxD) {
+                  dSet.forEach(s => alts.add(s));
+                  notes.push(`${tok} ≈ ${dictWord}`);
+                  break;
+                }
+              }
+            }
+          }
+        }
+        return {
+          original: tok,
+          alts: [...alts],
+          phonetic: phoneticKey(tok),
+          skeleton: consonantSkeleton(tok)
+        };
+      });
+
+      return { groups, rawNorm, notes: [...new Set(notes)] };
+    }
+
+    function scorePartAgainstQuery(part, queryInfo) {
+      if (!queryInfo.rawNorm && queryInfo.groups.length === 0) {
+        return { matched: true, score: 100, matchedGroups: 0, totalGroups: 0, oldAliasHit: false, fuzzyHit: false };
+      }
+
+      // 1. Exact Part Number or Old Alias Part Number (Highest Priority!)
+      const cleanPartNo = (part.partNo || "").toLowerCase().replace(/[^a-z0-9]/g, "");
+      if (queryInfo.rawNorm.length >= 4 && cleanPartNo.includes(queryInfo.rawNorm)) {
+        return { matched: true, score: 300, matchedGroups: 1, totalGroups: 1, oldAliasHit: false, fuzzyHit: false };
+      }
+      for (const oldNo of (part.oldPartNos || [])) {
+        const cleanOld = oldNo.toLowerCase().replace(/[^a-z0-9]/g, "");
+        if (queryInfo.rawNorm.length >= 4 && (cleanOld.includes(queryInfo.rawNorm) || queryInfo.rawNorm.includes(cleanOld))) {
+          return { matched: true, score: 290, matchedGroups: 1, totalGroups: 1, oldAliasHit: true, matchedOldNo: oldNo, fuzzyHit: false };
+        }
+      }
+
+      const idx = PART_SEARCH_INDEX.get(part.partNo);
+      if (!idx) return { matched: false, score: 0, matchedGroups: 0, totalGroups: queryInfo.groups.length, oldAliasHit: false, fuzzyHit: false };
+
+      if (queryInfo.groups.length === 0) {
+        const hit = idx.rawText.includes(queryInfo.rawNorm);
+        return { matched: hit, score: hit ? 80 : 0, matchedGroups: hit ? 1 : 0, totalGroups: 1, oldAliasHit: false, fuzzyHit: false };
+      }
+
+      let score = 0;
+      let matchedGroups = 0;
+      let fuzzyHit = false;
+
+      for (const grp of queryInfo.groups) {
+        let grpScore = 0;
+
+        // A. Direct / Synonym Substring Match (Fastest & Strongest)
+        for (const alt of grp.alts) {
+          if (idx.rawText.includes(alt)) {
+            grpScore = Math.max(grpScore, alt === grp.original ? 50 : 42);
+            break;
+          }
+        }
+
+        // B. Phonetic & Consonant Skeleton Match (handles "splndr", "klch", "brke", Hindi-to-English sound!)
+        if (grpScore === 0 && grp.phonetic.length >= 3) {
+          if (idx.phonetics.some(p => p === grp.phonetic || (grp.phonetic.length >= 4 && p.includes(grp.phonetic)))) {
+            grpScore = 32;
+            fuzzyHit = true;
+          } else if (grp.skeleton.length >= 4 && idx.skeletons.some(sk => sk === grp.skeleton || sk.includes(grp.skeleton))) {
+            grpScore = 28;
+            fuzzyHit = true;
+          }
+        }
+
+        // C. Levenshtein Fuzzy Edit Distance Match (handles 1–2 typing mistakes!)
+        if (grpScore === 0 && grp.phonetic.length >= 4) {
+          const maxD = grp.phonetic.length >= 6 ? 2 : 1;
+          for (const pw of idx.phonetics) {
+            if (pw.length >= 4 && editDistance(grp.phonetic, pw, maxD) <= maxD) {
+              grpScore = 24;
+              fuzzyHit = true;
+              break;
+            }
+          }
+        }
+
+        if (grpScore > 0) {
+          matchedGroups += 1;
+          score += grpScore;
+        }
+      }
+
+      const total = queryInfo.groups.length;
+      if (matchedGroups === total) {
+        score += 60; // Full match bonus!
+      }
+      // Small boost for in-stock items when relevance ties
+      if (matchedGroups > 0 && part.inStock) score += 2;
+
+      return {
+        matched: matchedGroups > 0,
+        fullMatch: matchedGroups === total,
+        score,
+        matchedGroups,
+        totalGroups: total,
+        oldAliasHit: false,
+        fuzzyHit
+      };
+    }
+
+    // =========================================================================
+    // 5. APPLICATION STATE & INIT
+    // =========================================================================
+    const state = {
+      lang: localStorage.getItem("divyam_lang") || "en",
+      search: "",
+      company: "",
+      vehicleType: "",
+      bs: "",
+      cc: "",
+      model: "",
+      year: "",
+      category: "",
+      inStockOnly: false,
+      moreFiltersOpen: false,
+      expandedModels: {},
+      parchi: JSON.parse(localStorage.getItem("divyam_parchi") || "[]"),
+      recentSearches: JSON.parse(localStorage.getItem("divyam_recent") || "[]"),
+      savedBike: JSON.parse(localStorage.getItem("divyam_saved_bike") || "null")
+    };
+
+    let recognition = null;
+    let toastTimer = null;
+
+    window.addEventListener("DOMContentLoaded", () => {
+      buildSearchIndex();
+
+      // Hide demo notice banner automatically when live Tally data.js is loaded
+      if (Array.isArray(window.HERO_CATALOGUE_DATA) && window.HERO_CATALOGUE_DATA.length > 0) {
+        const demoBanner = document.getElementById("demoNoticeBanner");
+        if (demoBanner) demoBanner.classList.add("hidden");
+      }
+
+      const upd = document.getElementById("lastUpdatedBadge");
+      if (upd && META.lastUpdated) {
+        upd.textContent = `Updated: ${META.lastUpdated}`;
+      }
+
+      const searchInput = document.getElementById("searchInput");
+      searchInput.addEventListener("input", (e) => {
+        state.search = e.target.value;
+        document.getElementById("clearSearchBtn").classList.toggle("hidden", !state.search.trim());
+        renderCatalogue();
+      });
+      searchInput.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" && state.search.trim()) {
+          addRecentSearch(state.search.trim());
+          searchInput.blur();
+        }
+      });
+
+      window.addEventListener("scroll", () => {
+        const btn = document.getElementById("scrollTopBtn");
+        btn.classList.toggle("hidden", window.scrollY <= 280);
+      });
+
+      applyLanguageUI();
+      populateAllFilters();
+      renderPersonalBar();
+      updateParchiBadges();
+      renderCatalogue();
+    });
+
+    // =========================================================================
+    // 6. LANGUAGE SWITCH
+    // =========================================================================
+    function t(key) {
+      return (I18N[state.lang] && I18N[state.lang][key]) || I18N.en[key] || key;
+    }
+
+    function toggleLanguage() {
+      state.lang = state.lang === "en" ? "hi" : "en";
+      localStorage.setItem("divyam_lang", state.lang);
+      applyLanguageUI();
+      populateAllFilters();
+      renderCatalogue();
+      showToast(state.lang === "hi" ? "भाषा हिंदी में बदल गई (सर्च सभी भाषाओं में काम करेगा)" : "Switched to English (Universal Search active)");
+    }
+
+    function applyLanguageUI() {
+      document.getElementById("langToggleLabel").textContent = t("langToggle");
+      document.getElementById("searchInput").placeholder = t("searchPlaceholder");
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.getAttribute("data-i18n");
+        if (key === "moreFilters") {
+          el.textContent = state.moreFiltersOpen ? t("hideMoreFilters") : t("moreFilters");
+        } else {
+          el.textContent = t(key);
+        }
+      });
+    }
+
+    // =========================================================================
+    // 7. 8-LAYER FILTER-IN-FILTER ENGINE
+    // =========================================================================
+    function partMatchesYear(part, yearNum, includeUniversal) {
+      if (!yearNum) return true;
+      if (includeUniversal && part.universal) return true;
+      if (Array.isArray(part.yearRanges) && part.yearRanges.length > 0) {
+        return part.yearRanges.some(([start, end]) => yearNum >= start && yearNum <= end);
+      }
+      return true;
+    }
+
+    function filterPartsExcluding(excludeKey) {
+      const includeUniversal = document.getElementById("includeUniversalToggle")?.checked ?? true;
+      const selectedYear = state.year ? parseInt(state.year, 10) : null;
+
+      return ALL_PARTS.filter((part) => {
+        if (excludeKey !== "company" && state.company && part.brand !== state.company) return false;
+        if (excludeKey !== "vehicleType" && state.vehicleType && !(part.vehicleTypes || []).includes(state.vehicleType)) return false;
+        if (excludeKey !== "bs" && state.bs && !(part.norms || []).includes(state.bs)) return false;
+        if (excludeKey !== "cc" && state.cc && !(part.ccs || []).includes(state.cc)) return false;
+        if (excludeKey !== "model" && state.model) {
+          const hasModel = (part.models || []).includes(state.model);
+          if (!hasModel && !(includeUniversal && part.universal)) return false;
+        }
+        if (excludeKey !== "year" && selectedYear && !partMatchesYear(part, selectedYear, includeUniversal)) return false;
+        if (excludeKey !== "category" && state.category && part.category !== state.category) return false;
+        return true;
+      });
+    }
+
+    function populateSelect(id, options, currentVal, defaultLabel) {
+      const sel = document.getElementById(id);
+      if (!sel) return;
+      sel.innerHTML = "";
+      const defOpt = document.createElement("option");
+      defOpt.value = "";
+      defOpt.textContent = defaultLabel;
+      sel.appendChild(defOpt);
+
+      options.forEach((optVal) => {
+        const opt = document.createElement("option");
+        opt.value = optVal;
+        opt.textContent = optVal;
+        if (String(optVal) === String(currentVal)) opt.selected = true;
+        sel.appendChild(opt);
+      });
+    }
+
+    function populateAllFilters() {
+      const companyPool = filterPartsExcluding("company");
+      const companies = [...new Set(companyPool.map(p => p.brand).filter(Boolean))].sort();
+      populateSelect("filterCompany", companies, state.company, t("allCompanies"));
+
+      const vtPool = filterPartsExcluding("vehicleType");
+      const vts = ["Bike", "Scooty"].filter(v => vtPool.some(p => (p.vehicleTypes || []).includes(v)));
+      populateSelect("filterVehicleType", vts, state.vehicleType, t("allTypes"));
+
+      const bsPool = filterPartsExcluding("bs");
+      const bss = ["BS3", "BS4", "BS6"].filter(b => bsPool.some(p => (p.norms || []).includes(b)));
+      populateSelect("filterBS", bss, state.bs, t("allBS"));
+
+      const ccOrder = ["100cc", "110cc", "125cc", "150cc", "160cc", "200cc+"];
+      const ccPool = filterPartsExcluding("cc");
+      const ccs = ccOrder.filter(c => ccPool.some(p => (p.ccs || []).includes(c)));
+      populateSelect("filterCC", ccs, state.cc, t("allCC"));
+
+      const modelPool = filterPartsExcluding("model");
+      const models = [...new Set(modelPool.flatMap(p => p.models || []))].sort();
+      populateSelect("filterModel", models, state.model, t("allModels"));
+
+      const yearPool = filterPartsExcluding("year");
+      const yearSet = new Set();
+      yearPool.forEach((p) => {
+        (p.yearRanges || []).forEach(([s, e]) => {
+          for (let y = s; y <= e; y++) yearSet.add(y);
+        });
+      });
+      const years = [...yearSet].sort((a, b) => b - a);
+      populateSelect("filterYear", years, state.year, t("allYears"));
+
+      const catPool = filterPartsExcluding("category");
+      const cats = ["Engine Parts", "Body Parts"].filter(c => catPool.some(p => p.category === c));
+      populateSelect("filterCategory", cats, state.category, t("allCategories"));
+
+      const hiddenActive = [state.bs, state.cc, state.year, state.category].filter(Boolean).length;
+      const badge = document.getElementById("hiddenFilterCountBadge");
+      badge.textContent = hiddenActive;
+      badge.classList.toggle("hidden", hiddenActive === 0);
+
+      document.getElementById("saveBikeBtn").classList.toggle("hidden", !(state.model || state.company));
+    }
+
+    function onFilterChange() {
+      state.company = document.getElementById("filterCompany").value;
+      state.vehicleType = document.getElementById("filterVehicleType").value;
+      state.bs = document.getElementById("filterBS").value;
+      state.cc = document.getElementById("filterCC").value;
+      state.model = document.getElementById("filterModel").value;
+      state.year = document.getElementById("filterYear").value;
+      state.category = document.getElementById("filterCategory").value;
+
+      populateAllFilters();
+      renderCatalogue();
+    }
+
+    function toggleMoreFilters() {
+      state.moreFiltersOpen = !state.moreFiltersOpen;
+      document.getElementById("moreFiltersPanel").classList.toggle("hidden", !state.moreFiltersOpen);
+      document.getElementById("moreFiltersBtnLabel").textContent = state.moreFiltersOpen
+        ? t("hideMoreFilters")
+        : t("moreFilters");
+    }
+
+    function toggleInStockOnly() {
+      state.inStockOnly = !state.inStockOnly;
+      const btn = document.getElementById("inStockToggleBtn");
+      const dot = document.getElementById("inStockDot");
+      if (state.inStockOnly) {
+        btn.classList.remove("bg-slate-100", "text-slate-700", "border-slate-300");
+        btn.classList.add("bg-emerald-600", "text-white", "border-emerald-700");
+        dot.classList.remove("bg-slate-400");
+        dot.classList.add("bg-emerald-200");
+      } else {
+        btn.classList.add("bg-slate-100", "text-slate-700", "border-slate-300");
+        btn.classList.remove("bg-emerald-600", "text-white", "border-emerald-700");
+        dot.classList.add("bg-slate-400");
+        dot.classList.remove("bg-emerald-200");
+      }
+      renderCatalogue();
+    }
+
+    function resetAllFilters() {
+      state.search = "";
+      state.company = "";
+      state.vehicleType = "";
+      state.bs = "";
+      state.cc = "";
+      state.model = "";
+      state.year = "";
+      state.category = "";
+      if (state.inStockOnly) toggleInStockOnly();
+
+      document.getElementById("searchInput").value = "";
+      document.getElementById("clearSearchBtn").classList.add("hidden");
+      document.getElementById("includeUniversalToggle").checked = true;
+
+      populateAllFilters();
+      renderCatalogue();
+      showToast(state.lang === "hi" ? "सभी फिल्टर हटा दिए गए" : "All filters cleared");
+    }
+
+    function clearSearchInput() {
+      state.search = "";
+      const inp = document.getElementById("searchInput");
+      inp.value = "";
+      document.getElementById("clearSearchBtn").classList.add("hidden");
+      renderCatalogue();
+      inp.focus();
+    }
+
+    function applyQuickSearch(term) {
+      state.search = term;
+      document.getElementById("searchInput").value = term;
+      document.getElementById("clearSearchBtn").classList.remove("hidden");
+      addRecentSearch(term);
+      renderCatalogue();
+      document.getElementById("resultsAnchor").scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    // =========================================================================
+    // 8. RENDER CATALOGUE WITH SMART RELEVANCE RANKING & FALLBACK
+    // =========================================================================
+    function renderCatalogue() {
+      const baseFiltered = filterPartsExcluding(null).filter(p => !state.inStockOnly || p.inStock);
+      const hasSearch = !!state.search.trim();
+      const queryInfo = analyzeSearchQuery(state.search);
+
+      let oldAliasBannerNote = "";
+      let usedPartialFallback = false;
+      let usedFuzzyMatch = false;
+      let finalResults = [];
+
+      if (!hasSearch) {
+        finalResults = baseFiltered.map(part => ({ part, oldAliasHit: false, score: 100 }));
+      } else {
+        const scored = baseFiltered.map(part => {
+          const res = scorePartAgainstQuery(part, queryInfo);
+          if (res.oldAliasHit) {
+            oldAliasBannerNote = `Old Part No (${res.matchedOldNo}) → New Genuine Part: ${part.partNo}`;
+          }
+          return { part, ...res };
+        });
+
+        // Prefer full matches first (all meaningful words matched via exact/synonym/fuzzy)
+        const fullMatches = scored.filter(x => x.fullMatch);
+        if (fullMatches.length > 0) {
+          finalResults = fullMatches.sort((a, b) => b.score - a.score);
+        } else {
+          // Smart Partial Relevance Fallback (e.g. extra word didn't exist -> still show best matching parts!)
+          const partialMatches = scored.filter(x => x.matched && x.matchedGroups >= Math.max(1, Math.ceil(x.totalGroups * 0.5)));
+          if (partialMatches.length > 0) {
+            usedPartialFallback = true;
+            finalResults = partialMatches.sort((a, b) => b.score - a.score);
+          }
+        }
+        usedFuzzyMatch = finalResults.some(x => x.fuzzyHit);
+      }
+
+      // Update Smart AI Insight Bar
+      const aiBar = document.getElementById("aiInsightBar");
+      const aiTxt = document.getElementById("aiInsightText");
+      if (oldAliasBannerNote) {
+        aiTxt.textContent = `🔁 ${oldAliasBannerNote}`;
+        aiBar.classList.remove("hidden");
+      } else if (hasSearch && finalResults.length > 0 && (queryInfo.notes.length > 0 || usedFuzzyMatch || usedPartialFallback)) {
+        const partsNote = [];
+        if (queryInfo.notes.length > 0) partsNote.push(queryInfo.notes.slice(0, 3).join(" • "));
+        if (usedFuzzyMatch && queryInfo.notes.length === 0) {
+          partsNote.push(state.lang === "hi" ? "गलत स्पेलिंग/उच्चारण से सही पार्ट पकड़ा" : "Auto-corrected spelling / phonetic match");
+        }
+        if (usedPartialFallback) {
+          partsNote.push(state.lang === "hi" ? "सबसे नज़दीकी मैच दिखाए गए हैं" : "Showing closest Smart AI matches");
+        }
+        aiTxt.textContent = (state.lang === "hi" ? "स्मार्ट गैरेज AI ने समझा: " : "Smart Garage AI understood: ") + partsNote.join(" | ");
+        aiBar.classList.remove("hidden");
+      } else {
+        aiBar.classList.add("hidden");
+      }
+
+      const inStockCount = finalResults.filter(x => x.part.inStock).length;
+      document.getElementById("resultsCountBadge").textContent = `${finalResults.length} ${t("partsFound")}`;
+      document.getElementById("inStockSummaryText").textContent = `(${inStockCount} ${t("inStockSummary")})`;
+
+      renderActiveFilterChips();
+
+      const grid = document.getElementById("partsGrid");
+      const noRes = document.getElementById("noResultsBox");
+
+      if (finalResults.length === 0) {
+        grid.innerHTML = "";
+        noRes.classList.remove("hidden");
+        return;
+      }
+
+      noRes.classList.add("hidden");
+      grid.innerHTML = finalResults.map(({ part, oldAliasHit }) => buildPartCardHTML(part, oldAliasHit)).join("");
+    }
+
+    function renderActiveFilterChips() {
+      const container = document.getElementById("activeFilterChips");
+      const chips = [];
+      if (state.company) chips.push({ key: "company", label: state.company });
+      if (state.vehicleType) chips.push({ key: "vehicleType", label: state.vehicleType });
+      if (state.bs) chips.push({ key: "bs", label: state.bs });
+      if (state.cc) chips.push({ key: "cc", label: state.cc });
+      if (state.model) chips.push({ key: "model", label: state.model });
+      if (state.year) chips.push({ key: "year", label: `Year: ${state.year}` });
+      if (state.category) chips.push({ key: "category", label: state.category });
+
+      container.innerHTML = chips.map(ch => `
+        <button type="button" onclick="removeSingleFilter('${ch.key}')" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-brand-50 text-brand-700 border border-brand-200 text-xs font-bold hover:bg-brand-100">
+          <span>${escapeHTML(ch.label)}</span>
+          <span class="font-extrabold">×</span>
+        </button>
+      `).join("");
+    }
+
+    function removeSingleFilter(key) {
+      state[key] = "";
+      populateAllFilters();
+      renderCatalogue();
+    }
+
+    // =========================================================================
+    // 9. PART CARD RENDERER
+    // =========================================================================
+    function buildPartCardHTML(part, oldAliasHit) {
+      const brandColors = {
+        Hero: "bg-red-100 text-red-800 border-red-200",
+        Honda: "bg-blue-100 text-blue-800 border-blue-200",
+        TVS: "bg-teal-100 text-teal-800 border-teal-200"
+      };
+      const brandCls = brandColors[part.brand] || "bg-slate-100 text-slate-800 border-slate-200";
+
+      const stockBadge = part.inStock
+        ? `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-200 text-xs font-extrabold">
+             <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+             ${t("inStock")} (${part.qty} ${t("qtyLabel")})
+           </span>`
+        : `<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-rose-100 text-rose-800 border border-rose-200 text-xs font-extrabold">
+             <span class="w-2 h-2 rounded-full bg-rose-500"></span>
+             ${t("outOfStock")}
+           </span>`;
+
+      const modelsList = (part.subModels && part.subModels.length > 0) ? part.subModels : (part.models || []);
+      const isExpanded = !!state.expandedModels[part.partNo];
+      const visibleModels = isExpanded ? modelsList : modelsList.slice(0, 3);
+      const hiddenCount = Math.max(0, modelsList.length - 3);
+
+      const modelsChipsHTML = visibleModels.length > 0
+        ? visibleModels.map(m =>
+            `<span class="px-2 py-0.5 rounded-md bg-slate-100 text-slate-700 border border-slate-200 text-[11px] font-semibold">${escapeHTML(m)}</span>`
+          ).join("")
+        : `<span class="px-2 py-0.5 rounded-md bg-slate-100 text-slate-500 border border-slate-200 text-[11px] font-semibold">${state.lang === "hi" ? "अधिक जानकारी के लिए WhatsApp पर पूछें" : "Check Fitment on WhatsApp"}</span>`;
+
+      const expandBtnHTML = hiddenCount > 0
+        ? `<button type="button" onclick="toggleModelsExpand('${escapeAttr(part.partNo)}')" class="px-2 py-0.5 rounded-md bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 text-[11px] font-extrabold transition">
+             ${isExpanded ? t("lessModels") : `+${hiddenCount} ${t("moreModels")}`}
+           </button>`
+        : "";
+
+      const inParchi = state.parchi.find(item => item.partNo === part.partNo);
+      const parchiBtnHTML = inParchi
+        ? `<div class="flex items-center justify-between bg-slate-900 text-white rounded-xl px-2 py-1.5 font-bold text-xs sm:text-sm">
+             <button type="button" onclick="updateParchiQty('${escapeAttr(part.partNo)}', -1)" class="w-7 h-7 rounded-lg bg-slate-700 hover:bg-slate-600 flex items-center justify-center font-extrabold">−</button>
+             <span class="px-2">${t("inList")} (${inParchi.orderQty})</span>
+             <button type="button" onclick="updateParchiQty('${escapeAttr(part.partNo)}', 1)" class="w-7 h-7 rounded-lg bg-brand-600 hover:bg-brand-500 flex items-center justify-center font-extrabold">+</button>
+           </div>`
+        : `<button type="button" onclick="addToParchi('${escapeAttr(part.partNo)}')" class="w-full py-2.5 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-900 border border-slate-300 font-bold text-xs sm:text-sm flex items-center justify-center gap-1 transition active:scale-95">
+             <span>${t("addToList")}</span>
+           </button>`;
+
+      const waBtnLabel = part.inStock ? t("askWa") : t("orderWa");
+      const waBtnCls = part.inStock
+        ? "bg-wa-600 hover:bg-wa-700 text-white"
+        : "bg-amber-600 hover:bg-amber-700 text-white";
+
+      const fallbackImg = `https://placehold.co/320x240/f8fafc/334155?text=${encodeURIComponent(part.brand + ' ' + part.partNo)}`;
+
+      return `
+        <article class="bg-white rounded-2xl shadow-sm hover:shadow-md border ${oldAliasHit ? 'border-amber-400 ring-2 ring-amber-200' : 'border-slate-200'} overflow-hidden flex flex-col justify-between transition">
+          <div class="p-3.5 sm:p-4 space-y-3">
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+              <div class="flex items-center gap-1.5">
+                <span class="px-2 py-0.5 rounded-md border text-[11px] font-extrabold uppercase tracking-wide ${brandCls}">${escapeHTML(part.brand)}</span>
+                <span class="px-2 py-0.5 rounded-md bg-slate-100 text-slate-600 text-[11px] font-bold">${escapeHTML(part.category)}</span>
+                ${part.universal ? `<span class="px-2 py-0.5 rounded-md bg-blue-50 text-blue-700 text-[10px] font-bold border border-blue-200">${t("universalTag")}</span>` : ""}
+              </div>
+              ${stockBadge}
+            </div>
+
+            <div class="flex items-start gap-3">
+              <button
+                type="button"
+                onclick="openImageZoom('${escapeAttr(part.imageUrl)}', '${escapeAttr(part.nameEn)}', '${escapeAttr(part.partNo)}')"
+                class="relative w-20 h-20 sm:w-24 sm:h-24 rounded-xl bg-slate-50 border border-slate-200 overflow-hidden shrink-0 group focus:outline-none"
+                title="Tap to zoom photo"
+              >
+                <img
+                  src="${escapeAttr(part.imageUrl)}"
+                  onerror="this.onerror=null;this.src='${fallbackImg}'"
+                  alt="${escapeAttr(part.nameEn)}"
+                  loading="lazy"
+                  class="w-full h-full object-cover group-hover:scale-105 transition"
+                />
+                <span class="absolute bottom-1 right-1 px-1.5 py-0.5 rounded bg-slate-900/75 text-white text-[10px] font-bold">🔍</span>
+              </button>
+
+              <div class="min-w-0 flex-1 space-y-1">
+                <h3 class="text-base sm:text-lg font-extrabold text-slate-900 leading-snug break-words">
+                  ${state.lang === "hi" ? escapeHTML(part.nameHi) : escapeHTML(part.nameEn)}
+                </h3>
+                <p class="text-xs sm:text-sm font-bold text-slate-600 leading-snug break-words">
+                  ${state.lang === "hi" ? escapeHTML(part.nameEn) : escapeHTML(part.nameHi)}
+                </p>
+
+                <div class="flex items-center gap-1.5 pt-1 flex-wrap">
+                  <span class="px-2 py-0.5 rounded-lg bg-slate-900 text-amber-300 font-mono text-xs font-bold tracking-wider">
+                    ${escapeHTML(part.partNo)}
+                  </span>
+                  <button
+                    type="button"
+                    onclick="copyPartNumber('${escapeAttr(part.partNo)}')"
+                    class="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-300 text-[11px] font-bold transition active:scale-95"
+                  >
+                    <span>📋</span>
+                    <span>${t("copyBtn")}</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between px-3 py-2 rounded-xl bg-slate-50 border border-slate-200">
+              <div>
+                <span class="text-xl sm:text-2xl font-extrabold text-slate-950">
+                  ${part.mrp !== null && part.mrp !== undefined ? `₹${part.mrp}` : "Ask Shop"}
+                </span>
+                <span class="ml-1.5 text-[11px] font-semibold text-slate-500">${escapeHTML(part.unitLabel || "")}</span>
+              </div>
+              <div class="flex items-center gap-1 text-[11px] font-bold text-slate-600">
+                ${(part.norms || []).slice(0, 2).map(n => `<span class="px-1.5 py-0.5 rounded bg-white border border-slate-200">${n}</span>`).join("")}
+                ${(part.ccs || []).slice(0, 1).map(c => `<span class="px-1.5 py-0.5 rounded bg-white border border-slate-200">${c}</span>`).join("")}
+              </div>
+            </div>
+
+            <div class="space-y-1.5">
+              <p class="text-[11px] font-bold text-slate-500 uppercase tracking-wider">${t("fitsLabel")}</p>
+              <div class="flex flex-wrap gap-1">
+                ${modelsChipsHTML}
+                ${expandBtnHTML}
+              </div>
+            </div>
+          </div>
+
+          <div class="px-3.5 pb-3.5 pt-2 grid grid-cols-2 gap-2 border-t border-slate-100 bg-slate-50/60">
+            ${parchiBtnHTML}
+            <button
+              type="button"
+              onclick="askPartOnWhatsApp('${escapeAttr(part.partNo)}')"
+              class="w-full py-2.5 px-3 rounded-xl ${waBtnCls} font-bold text-xs sm:text-sm shadow-sm flex items-center justify-center gap-1.5 transition active:scale-95"
+            >
+              <span>💬</span>
+              <span class="truncate">${waBtnLabel}</span>
+            </button>
+          </div>
+        </article>
+      `;
+    }
+
+    function toggleModelsExpand(partNo) {
+      state.expandedModels[partNo] = !state.expandedModels[partNo];
+      renderCatalogue();
+    }
+
+    // =========================================================================
+    // 10. MECHANIC PARCHI, WHATSAPP, VOICE, SAVED BIKE & HELPERS
+    // =========================================================================
+    function saveParchi() {
+      localStorage.setItem("divyam_parchi", JSON.stringify(state.parchi));
+      updateParchiBadges();
+    }
+
+    function updateParchiBadges() {
+      const totalItems = state.parchi.reduce((acc, item) => acc + item.orderQty, 0);
+      document.getElementById("desktopListBadge").textContent = totalItems;
+      document.getElementById("mobileListBadge").textContent = totalItems;
+    }
+
+    function addToParchi(partNo) {
+      const part = ALL_PARTS.find(p => p.partNo === partNo);
+      if (!part) return;
+      const existing = state.parchi.find(i => i.partNo === partNo);
+      if (existing) existing.orderQty += 1;
+      else state.parchi.push({ partNo: part.partNo, brand: part.brand, nameEn: part.nameEn, nameHi: part.nameHi, mrp: part.mrp || 0, orderQty: 1 });
+      saveParchi();
+      renderCatalogue();
+      renderParchiDrawer();
+      showToast(state.lang === "hi" ? "पर्ची में जुड़ गया!" : "Added to Mechanic List!");
+    }
+
+    function updateParchiQty(partNo, delta) {
+      const idx = state.parchi.findIndex(i => i.partNo === partNo);
+      if (idx === -1) return;
+      state.parchi[idx].orderQty += delta;
+      if (state.parchi[idx].orderQty <= 0) state.parchi.splice(idx, 1);
+      saveParchi();
+      renderCatalogue();
+      renderParchiDrawer();
+    }
+
+    function clearParchiList() {
+      state.parchi = [];
+      saveParchi();
+      renderCatalogue();
+      renderParchiDrawer();
+      showToast(state.lang === "hi" ? "पर्ची खाली कर दी गई" : "Mechanic List cleared");
+    }
+
+    function openParchiDrawer() {
+      renderParchiDrawer();
+      document.getElementById("parchiBackdrop").classList.remove("hidden");
+      document.getElementById("parchiDrawer").classList.remove("translate-x-full");
+    }
+
+    function closeParchiDrawer() {
+      document.getElementById("parchiBackdrop").classList.add("hidden");
+      document.getElementById("parchiDrawer").classList.add("translate-x-full");
+    }
+
+    function renderParchiDrawer() {
+      const container = document.getElementById("parchiItemsContainer");
+      const totalEl = document.getElementById("parchiTotalMrp");
+
+      if (state.parchi.length === 0) {
+        container.innerHTML = `<div class="text-center py-12 px-4 text-slate-500 space-y-2"><div class="text-4xl">📋</div><p class="text-sm font-semibold">${t("emptyParchi")}</p></div>`;
+        totalEl.textContent = "₹0";
+        return;
+      }
+
+      let totalMrp = 0;
+      container.innerHTML = state.parchi.map((item) => {
+        const lineTotal = (item.mrp || 0) * item.orderQty;
+        totalMrp += lineTotal;
+        return `
+          <div class="bg-white rounded-2xl p-3 border border-slate-200 shadow-xs flex items-center justify-between gap-2">
+            <div class="min-w-0 flex-1">
+              <div class="flex items-center gap-1.5">
+                <span class="text-[10px] font-extrabold uppercase px-1.5 py-0.5 rounded bg-slate-100 text-slate-700">${escapeHTML(item.brand)}</span>
+                <span class="font-mono text-xs font-bold text-brand-700">${escapeHTML(item.partNo)}</span>
+              </div>
+              <p class="text-sm font-extrabold text-slate-900 truncate mt-0.5">${escapeHTML(item.nameHi)}</p>
+              <p class="text-xs text-slate-500 truncate">${escapeHTML(item.nameEn)}</p>
+              <p class="text-xs font-bold text-slate-800 mt-1">₹${item.mrp} × ${item.orderQty} = <span class="text-emerald-700">₹${lineTotal}</span></p>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button type="button" onclick="updateParchiQty('${escapeAttr(item.partNo)}', -1)" class="w-8 h-8 rounded-lg bg-slate-100 hover:bg-slate-200 font-extrabold text-slate-800">−</button>
+              <span class="w-6 text-center font-extrabold text-sm">${item.orderQty}</span>
+              <button type="button" onclick="updateParchiQty('${escapeAttr(item.partNo)}', 1)" class="w-8 h-8 rounded-lg bg-brand-600 hover:bg-brand-700 font-extrabold text-white">+</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      totalEl.textContent = `₹${totalMrp}`;
+    }
+
+    function sendParchiOnWhatsApp() {
+      if (state.parchi.length === 0) {
+        showToast(state.lang === "hi" ? "पहले पर्ची में कोई पार्ट जोड़ें!" : "Add at least one part to the list first!");
+        return;
+      }
+      let total = 0;
+      const lines = state.parchi.map((it, i) => {
+        const sub = (it.mrp || 0) * it.orderQty;
+        total += sub;
+        return `${i + 1}. ${it.nameEn} (${it.nameHi})\n   Part No: ${it.partNo} | Qty: ${it.orderQty} | MRP: ₹${it.mrp} (₹${sub})`;
+      });
+      const msg =
+        `नमस्ते Divyam Enterprises (चूरू)! मेरी स्पेयर पार्ट्स पर्ची:\n\n` +
+        lines.join("\n\n") +
+        `\n\n*अनुमानित कुल MRP: ₹${total}*\nकृपया उपलब्धता और कन्फर्मेशन बता दें।`;
+      openWhatsAppWithMessage(msg);
+    }
+
+    function openWhatsAppWithMessage(text) {
+      const phone = (SHOP_CONFIG.whatsappPhone || "919588905289").replace(/\D/g, "");
+      const waUrl = `https://wa.me/${phone}?text=${encodeURIComponent(text || "")}`;
+      window.open(waUrl, "_blank", "noopener,noreferrer");
+    }
+
+    function askPartOnWhatsApp(partNo) {
+      const part = ALL_PARTS.find(p => p.partNo === partNo);
+      if (!part) return;
+      const statusTxt = part.inStock ? `In Stock (${part.qty} pcs)` : "Out of Stock (कृपया मंगवा दें)";
+      const msg =
+        `नमस्ते Divyam Enterprises (चूरू)! मुझे इस पार्ट के बारे में पूछना / ऑर्डर करना है:\n` +
+        `• कंपनी: ${part.brand}\n` +
+        `• पार्ट: ${part.nameEn} (${part.nameHi})\n` +
+        `• पार्ट नंबर: ${part.partNo}\n` +
+        `• MRP: ₹${part.mrp ?? "Ask Shop"}\n` +
+        `• स्टेटस: ${statusTxt}`;
+      openWhatsAppWithMessage(msg);
+    }
+
+    function askMissingPartOnWhatsApp() {
+      const q = state.search.trim() || [state.company, state.model, state.year, state.category].filter(Boolean).join(" ");
+      openWhatsAppWithMessage(`नमस्ते Divyam Enterprises (चूरू)! मुझे यह पार्ट कैटलॉग में नहीं मिला, कृपया चेक करके बता दें:\n• खोजा गया पार्ट / गाड़ी: ${q || "Spare Part Inquiry"}`);
+    }
+
+    function openDirectWhatsApp() {
+      openWhatsAppWithMessage("नमस्ते Divyam Enterprises (चूरू)! मुझे जेनुइन स्पेयर पार्ट्स के बारे में जानकारी चाहिए।");
+    }
+
+    function startVoiceSearch() {
+      const modal = document.getElementById("voiceModal");
+      const title = document.getElementById("voiceModalTitle");
+      const sub = document.getElementById("voiceModalSubtitle");
+      const micBtn = document.getElementById("voiceMicBtn");
+
+      modal.classList.remove("hidden");
+      const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+
+      if (!SpeechRec) {
+        title.textContent = state.lang === "hi" ? "माइक इस प्रीव्यू में उपलब्ध नहीं है" : "Live Mic Not Supported Here";
+        sub.textContent = state.lang === "hi"
+          ? "मोबाइल Chrome पर लाइव माइक चलेगा — अभी नीचे दिए गए उदाहरण दबाकर स्मार्ट AI टेस्ट करें!"
+          : "Live mic works on Mobile Chrome — tap any garage phrase below to test Smart AI right now!";
+        return;
+      }
+
+      try {
+        recognition = new SpeechRec();
+        recognition.lang = "hi-IN";
+        recognition.interimResults = false;
+        recognition.maxAlternatives = 1;
+
+        title.textContent = state.lang === "hi" ? "सुन रहा हूँ... पार्ट का नाम बोलें" : "Listening... Speak Part Name";
+        sub.textContent = state.lang === "hi"
+          ? 'हिंदी या देसी नाम बोलें — जैसे "सुपर चेन सेट" या "एक्टिवा ब्रेक लेदर"'
+          : 'Speak in Hindi, English or Garage name — e.g. "सुपर चेन सेट"';
+        micBtn.classList.add("mic-listening");
+
+        recognition.onresult = (event) => simulateVoicePhrase(event.results[0][0].transcript);
+        recognition.onerror = () => {
+          title.textContent = state.lang === "hi" ? "माइक अनुमति नहीं मिली — नीचे से टेस्ट करें" : "Mic Permission Blocked — Tap a Demo Phrase";
+          micBtn.classList.remove("mic-listening");
+        };
+        recognition.onend = () => micBtn.classList.remove("mic-listening");
+        recognition.start();
+      } catch (e) {
+        title.textContent = state.lang === "hi" ? "नीचे दिए गए बटन से AI टेस्ट करें" : "Tap a Demo Phrase Below to Test AI";
+      }
+    }
+
+    function stopVoiceSearch() {
+      if (recognition) { try { recognition.stop(); } catch (e) {} }
+      document.getElementById("voiceMicBtn").classList.remove("mic-listening");
+      document.getElementById("voiceModal").classList.add("hidden");
+    }
+
+    function simulateVoicePhrase(phrase) {
+      stopVoiceSearch();
+      state.search = phrase;
+      document.getElementById("searchInput").value = phrase;
+      document.getElementById("clearSearchBtn").classList.remove("hidden");
+      addRecentSearch(phrase);
+      renderCatalogue();
+      showToast(`🎙️ "${phrase}"`);
+      document.getElementById("resultsAnchor").scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    function saveCurrentBike() {
+      const bikeObj = { company: state.company, vehicleType: state.vehicleType, model: state.model, bs: state.bs, year: state.year };
+      bikeObj.label = [bikeObj.company, bikeObj.model || bikeObj.vehicleType, bikeObj.bs, bikeObj.year].filter(Boolean).join(" ") || "My Bike";
+      state.savedBike = bikeObj;
+      localStorage.setItem("divyam_saved_bike", JSON.stringify(bikeObj));
+      renderPersonalBar();
+      showToast(state.lang === "hi" ? `⭐ गाड़ी सेव हो गई: ${bikeObj.label}` : `⭐ Saved My Bike: ${bikeObj.label}`);
+    }
+
+    function applySavedBike() {
+      if (!state.savedBike) return;
+      state.company = state.savedBike.company || "";
+      state.vehicleType = state.savedBike.vehicleType || "";
+      state.model = state.savedBike.model || "";
+      state.bs = state.savedBike.bs || "";
+      state.year = state.savedBike.year || "";
+      populateAllFilters();
+      renderCatalogue();
+      showToast(`⭐ ${state.savedBike.label}`);
+    }
+
+    function removeSavedBike() {
+      state.savedBike = null;
+      localStorage.removeItem("divyam_saved_bike");
+      renderPersonalBar();
+    }
+
+    function addRecentSearch(term) {
+      const cleaned = term.trim();
+      if (!cleaned) return;
+      state.recentSearches = [cleaned, ...state.recentSearches.filter(x => x.toLowerCase() !== cleaned.toLowerCase())].slice(0, 5);
+      localStorage.setItem("divyam_recent", JSON.stringify(state.recentSearches));
+      renderPersonalBar();
+    }
+
+    function renderPersonalBar() {
+      const bar = document.getElementById("personalBar");
+      const sbCont = document.getElementById("savedBikeContainer");
+      const recCont = document.getElementById("recentSearchesContainer");
+      const recList = document.getElementById("recentChipsList");
+
+      const hasSaved = !!state.savedBike;
+      const hasRecent = state.recentSearches.length > 0;
+
+      bar.classList.toggle("hidden", !(hasSaved || hasRecent));
+      bar.classList.toggle("flex", hasSaved || hasRecent);
+      sbCont.classList.toggle("hidden", !hasSaved);
+      if (hasSaved) document.getElementById("savedBikeLabel").textContent = state.savedBike.label;
+
+      recCont.classList.toggle("hidden", !hasRecent);
+      if (hasRecent) {
+        recList.innerHTML = state.recentSearches.map(term => `
+          <button type="button" onclick="applyQuickSearch('${escapeAttr(term)}')" class="shrink-0 px-2.5 py-1 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition">
+            🕒 ${escapeHTML(term)}
+          </button>
+        `).join("");
+      }
+    }
+
+    function copyTextFallback(text) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.left = "-9999px";
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); } catch (e) {}
+      document.body.removeChild(ta);
+    }
+
+    function copyPartNumber(partNo) {
+      copyTextFallback(partNo);
+      showToast(`📋 ${t("copiedToast")} (${partNo})`);
+    }
+
+    function shareCatalogue() {
+      const shareText = `Divyam Enterprises (Churu) — Hero, TVS & Honda Genuine Spare Parts Digital E-Catalogue:\n${SHOP_CONFIG.liveUrl}`;
+      if (navigator.share) {
+        navigator.share({ title: "Divyam Enterprises — Spare Parts E-Catalogue", text: shareText, url: SHOP_CONFIG.liveUrl })
+          .catch(() => { copyTextFallback(SHOP_CONFIG.liveUrl); showToast(state.lang === "hi" ? "कैटलॉग लिंक कॉपी हो गया!" : "Catalogue link copied!"); });
+      } else {
+        copyTextFallback(SHOP_CONFIG.liveUrl);
+        showToast(state.lang === "hi" ? "कैटलॉग लिंक कॉपी हो गया!" : "Catalogue link copied!");
+      }
+    }
+
+    function openImageZoom(imgUrl, title, partNo) {
+      document.getElementById("zoomModalImg").src = imgUrl;
+      document.getElementById("zoomModalTitle").textContent = title;
+      document.getElementById("zoomModalPartNo").textContent = `Part No: ${partNo}`;
+      document.getElementById("imageZoomModal").classList.remove("hidden");
+    }
+
+    function closeImageZoom() {
+      document.getElementById("imageZoomModal").classList.add("hidden");
+    }
+
+    function scrollToFilters() {
+      document.getElementById("filterSection").scrollIntoView({ behavior: "smooth", block: "start" });
+      if (!state.moreFiltersOpen) toggleMoreFilters();
+    }
+
+    function showToast(msg) {
+      const cont = document.getElementById("toastContainer");
+      document.getElementById("toastMessage").textContent = msg;
+      cont.classList.remove("opacity-0", "translate-y-[-10px]");
+      cont.classList.add("opacity-100", "translate-y-0");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        cont.classList.add("opacity-0", "translate-y-[-10px]");
+        cont.classList.remove("opacity-100", "translate-y-0");
+      }, 2400);
+    }
+
+    function escapeHTML(str) {
+      return String(str || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+    }
+
+    function escapeAttr(str) {
+      return String(str || "").replace(/\\/g, "\\\\").replace(/'/g, "\\'").replace(/"/g, "&quot;");
+    }
+  </script>
+</body>
+</html>
