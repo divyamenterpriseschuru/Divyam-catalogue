@@ -148,8 +148,6 @@
     <!-- ===================================================================== -->
     <!-- UNIVERSAL SMART FUZZY + HYBRID GEMINI AI SEARCH + VOICE MIC           -->
     <!-- ===================================================================== -->
-    <!-- UNIVERSAL SMART FUZZY + PHONETIC SEARCH + VOICE MIC AI                -->
-    <!-- ===================================================================== -->
     <section class="bg-white rounded-2xl shadow-md border border-slate-200 p-3 sm:p-4 space-y-3">
       <div class="flex items-stretch gap-2">
         <div class="relative flex-1">
@@ -984,6 +982,10 @@
         navWa: "WhatsApp",
         parchiTitle: "Mechanic List (पर्ची)",
         parchiSub: "Send full spare parts list to Divyam Enterprises on WhatsApp",
+        estTotal: "Estimated Total MRP:",
+        clearList: "Clear All",
+        sendListWa: "Send List on WhatsApp",
+        emptyParchi: "Your Mechanic List (पर्ची) is empty. Tap '+ Add to List' on any part to build an order.",
         tryVoiceExamples: "Or tap to test Hybrid Gemini AI:",
         closeBtn: "Close",
         clear: "Clear",
@@ -1047,6 +1049,10 @@
         navWa: "WhatsApp",
         parchiTitle: "मैकेनिक पर्ची (List)",
         parchiSub: "पूरी लिस्ट 1 क्लिक में Divyam Enterprises WhatsApp पर भेजें",
+        estTotal: "अनुमानित कुल MRP:",
+        clearList: "सब हटाएँ",
+        sendListWa: "पूरी पर्ची WhatsApp पर भेजें",
+        emptyParchi: "आपकी मैकेनिक पर्ची खाली है। किसी भी पार्ट पर '+ पर्ची में जोड़ें' दबाकर लिस्ट बनाएँ।",
         tryVoiceExamples: "या नीचे दबाकर Hybrid Gemini AI टेस्ट करें:",
         closeBtn: "बंद करें",
         clear: "साफ करें",
@@ -1058,6 +1064,316 @@
         aiNoMatchNote: "Gemini AI ने आपका पार्ट समझ लिया, लेकिन अभी के फिल्टर/स्टॉक लिस्ट में यह पार्ट नहीं मिला।"
       }
     };
+
+    // =========================================================================
+    // 4. SMART FUZZY + PHONETIC GARAGE AI v2 ENGINE (0ms LOCAL MATCHING)
+    // =========================================================================
+    const GARAGE_STOPWORDS = new Set([
+      "ka", "ki", "ke", "ko", "me", "mein", "se", "par", "pe", "wala", "wali", "wale",
+      "dikhao", "dikha", "chahiye", "chaiye", "dena", "de", "do", "batao", "hai", "hain",
+      "ho", "to", "for", "of", "the", "and", "in", "on", "to", "with", "original", "genuine",
+      "part", "parts", "spare", "item", "bike", "scooty", "gaadi", "gadi", "motorcycle",
+      "का", "की", "के", "को", "में", "से", "पर", "वाला", "वाली", "वाले", "दिखाओ",
+      "चाहिए", "देना", "दो", "बताओ", "है", "हैं", "गाड़ी", "बाइक", "स्कूटी", "ओरिजिनल"
+    ]);
+
+    const PHRASE_REPLACEMENTS = [
+      { re: /\b(chain\s*set|chen\s*set|chan\s*set|garari\s*set|chain\s*garari|pocket\s*set|chain\s*pocket)\b/gi, replace: "chain sprocket kit", note: "Chain Set → Chain Sprocket Kit" },
+      { re: /(चेन\s*सेट|चैन\s*सेट|गरारी\s*सेट|चेन\s*गरारी|पॉकेट\s*सेट)/gi, replace: "chain sprocket kit", note: "चेन/गरारी सेट → Chain Sprocket Kit" },
+      { re: /\b(brake\s*leather|brek\s*ledar|brack\s*ledar|brake\s*liner|leather\s*set|brake\s*set)\b/gi, replace: "brake shoe", note: "Brake Leather → Brake Shoe" },
+      { re: /(ब्रेक\s*लेदर|ब्रेक\s*शू|ब्रेक\s*लाइनर)/gi, replace: "brake shoe", note: "ब्रेक लेदर → Brake Shoe" },
+      { re: /\b(hawa\s*filter|hava\s*filter|air\s*filter|filter\s*jaali|paper\s*filter)\b/gi, replace: "air cleaner", note: "Hawa/Air Filter → Air Cleaner" },
+      { re: /(हवा\s*फिल्टर|एयर\s*फिल्टर|फिल्टर\s*जाली)/gi, replace: "air cleaner", note: "हवा फिल्टर → Air Cleaner" },
+      { re: /\b(valve\s*rubber|valv\s*rabar|valb\s*rabar|valve\s*seal|head\s*oil\s*seal|smoke\s*seal)\b/gi, replace: "valve stem seal", note: "Valve Rubber → Valve Stem Seal" },
+      { re: /(वाल्व\s*रबर|वाल्व\s*सील)/gi, replace: "valve stem seal", note: "वाल्व रबर → Valve Stem Seal" },
+      { re: /\b(timing\s*gulli|choti\s*gulli|tensioner\s*rubber|push\s*rod\s*rubber)\b/gi, replace: "tensioner push rod", note: "Timing Gulli → Head Tensioner Push Rod" },
+      { re: /(टाइमिंग\s*गुल्ली|टेंशनर\s*गुल्ली|छोटी\s*गुल्ली)/gi, replace: "tensioner push rod", note: "गुल्ली → Head Tensioner Push Rod" },
+      { re: /\b(kalach\s*plate|kalach\s*plet|klch\s*plate|clutch\s*plate|clutch\s*set|friction\s*plate)\b/gi, replace: "plate clutch", note: "Kalach Plate → Plate Clutch" },
+      { re: /(कलच\s*प्लेट|क्लच\s*प्लेट|क्लच\s*सेट)/gi, replace: "plate clutch", note: "कलच प्लेट → Plate Clutch" },
+      { re: /\b(kalach\s*spring|clutch\s*spring|lever\s*spring|clutch\s*patti\s*spring)\b/gi, replace: "spring clutch lever", note: "Kalach Spring → Spring Clutch Lever" },
+      { re: /(कलच\s*स्प्रिंग|क्लच\s*स्प्रिंग)/gi, replace: "spring clutch lever", note: "क्लच स्प्रिंग → Spring Clutch Lever" },
+      { re: /\b(dowel\s*pin|dovel\s*pin|daul\s*pin|head\s*pin|block\s*pin)\b/gi, replace: "pin dowel", note: "Dowel Pin → Pin Dowel" },
+      { re: /(डॉवेल\s*पिन|डॉल\s*पिन|हेड\s*पिन)/gi, replace: "pin dowel", note: "डॉवेल पिन → Pin Dowel" },
+      { re: /\b(roller\s*goli|clutch\s*goli|variator\s*goli|scooty\s*goli|goli\s*set|weight\s*goli)\b/gi, replace: "roller weight", note: "Goli Set → Roller Weight" },
+      { re: /(रोलर\s*गोली|क्लच\s*गोली|गोली\s*सेट)/gi, replace: "roller weight", note: "गोली सेट → Roller Weight" },
+      { re: /\b(oil\s*seal|leakage\s*seal|oil\s*rabar)\b/gi, replace: "oil seal", note: "Oil Seal" },
+      { re: /(ऑयल\s*सील|आयल\s*सील)/gi, replace: "oil seal", note: "ऑयल सील → Oil Seal" },
+      { re: /\b(o\s*ring|oring|rubber\s*ring|rabar\s*ring)\b/gi, replace: "o-ring", note: "O-Ring" },
+      { re: /(ओ\s*रिंग|रबर\s*रिंग)/gi, replace: "o-ring", note: "ओ-रिंग → O-Ring" },
+      { re: /\b(super\s*splendor|supar\s*splendor|sup\.?\s*splendor|super\s*spl)\b/gi, replace: "super splendor", note: "Super Splendor" },
+      { re: /(सुपर\s*स्प्लेंडर|सुपर)/gi, replace: "super splendor", note: "सुपर → Super Splendor" },
+      { re: /(स्प्लेंडर)/gi, replace: "splendor", note: "स्प्लेंडर → Splendor" },
+      { re: /(ग्लैमर)/gi, replace: "glamour", note: "ग्लैमर → Glamour" },
+      { re: /(डीलक्स)/gi, replace: "deluxe", note: "डीलक्स → HF Deluxe" },
+      { re: /(पैशन)/gi, replace: "passion", note: "पैशन → Passion" },
+      { re: /(एक्टिवा)/gi, replace: "activa", note: "एक्टिवा → Activa" },
+      { re: /(जुपिटर)/gi, replace: "jupiter", note: "जुपिटर → Jupiter" },
+      { re: /(प्लेज़र)/gi, replace: "pleasure", note: "प्लेज़र → Pleasure" },
+      { re: /(चेन|चैन)/gi, replace: "chain", note: "" },
+      { re: /(गरारी)/gi, replace: "sprocket", note: "" },
+      { re: /(क्लच|कलच)/gi, replace: "clutch", note: "" },
+      { re: /(प्लेट)/gi, replace: "plate", note: "" },
+      { re: /(ब्रेक)/gi, replace: "brake", note: "" },
+      { re: /(लेदर)/gi, replace: "shoe", note: "" },
+      { re: /(गोली|गुल्ली)/gi, replace: "goli", note: "" },
+      { re: /(नट)/gi, replace: "nut", note: "" },
+      { re: /(स्प्रिंग)/gi, replace: "spring", note: "" },
+      { re: /(पिन)/gi, replace: "pin", note: "" },
+      { re: /(रबर|सील)/gi, replace: "seal", note: "" }
+    ];
+
+    const SYNONYM_GROUPS = [
+      ["set", "kit", "assy", "pack"],
+      ["chain", "chen", "chan", "sprocket", "garari", "pocket"],
+      ["clutch", "cultch", "kalach", "klch", "klach"],
+      ["plate", "plet", "disc", "friction"],
+      ["brake", "brek", "brack", "brak"],
+      ["shoe", "leather", "ledar", "liner", "pad"],
+      ["air", "hawa", "hava"],
+      ["filter", "filtar", "cleaner", "element"],
+      ["valve", "valv", "valb", "wall"],
+      ["seal", "sil", "rubber", "rabar", "raber", "stem"],
+      ["gulli", "goli", "roller", "weight", "tensioner", "tens", "push", "rod"],
+      ["dowel", "dovel", "daul", "pin"],
+      ["spring", "ispring", "lever", "liver"],
+      ["nut", "nat", "hex", "bolt"],
+      ["gasket", "gskt", "packing", "paiking"],
+      ["rocker", "chidiya", "arm"],
+      ["cone", "katori", "steering", "racer"],
+      ["damper", "gatta", "bush"],
+      ["cable", "wire", "taar", "tar"],
+      ["shocker", "soker", "shock", "cushion"],
+      ["splendor", "splender", "splndr", "spl"],
+      ["super", "supar", "sup"],
+      ["glamour", "glamor", "glamer"],
+      ["deluxe", "dilux", "dlx"],
+      ["passion", "pasion"],
+      ["activa", "aktiva"],
+      ["jupiter", "jupter", "jupitar"],
+      ["o-ring", "oring", "ring"]
+    ];
+
+    const WORD_TO_SYNONYMS = new Map();
+    SYNONYM_GROUPS.forEach((grp) => {
+      grp.forEach((word) => {
+        if (!WORD_TO_SYNONYMS.has(word)) WORD_TO_SYNONYMS.set(word, new Set());
+        grp.forEach((other) => WORD_TO_SYNONYMS.get(word).add(other));
+      });
+    });
+
+    function phoneticKey(word) {
+      let s = String(word || "").toLowerCase().replace(/[^a-z0-9]/g, "");
+      if (s.length <= 2) return s;
+      s = s
+        .replace(/ph/g, "f")
+        .replace(/kh/g, "k")
+        .replace(/gh/g, "g")
+        .replace(/bh/g, "b")
+        .replace(/dh/g, "d")
+        .replace(/th/g, "t")
+        .replace(/sh/g, "s")
+        .replace(/ch/g, "c")
+        .replace(/[vw]/g, "b")
+        .replace(/[zq]/g, "k")
+        .replace(/c(?=[eiy])/g, "s")
+        .replace(/c/g, "k")
+        .replace(/(.)\1+/g, "$1");
+      // Keep first char, strip internal vowels for Hinglish consonant skeleton (e.g. splndr == splendor, klch == clutch)
+      return s[0] + s.slice(1).replace(/[aeiouy]/g, "");
+    }
+
+    function editDistance(a, b, maxDist = 2) {
+      if (a === b) return 0;
+      const al = a.length;
+      const bl = b.length;
+      if (Math.abs(al - bl) > maxDist) return maxDist + 1;
+      const prev = new Array(bl + 1);
+      const curr = new Array(bl + 1);
+      for (let j = 0; j <= bl; j++) prev[j] = j;
+      for (let i = 1; i <= al; i++) {
+        curr[0] = i;
+        let rowMin = i;
+        for (let j = 1; j <= bl; j++) {
+          const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+          curr[j] = Math.min(prev[j] + 1, curr[j - 1] + 1, prev[j - 1] + cost);
+          if (curr[j] < rowMin) rowMin = curr[j];
+        }
+        if (rowMin > maxDist) return maxDist + 1;
+        for (let j = 0; j <= bl; j++) prev[j] = curr[j];
+      }
+      return prev[bl];
+    }
+
+    const PART_SEARCH_INDEX = new Map();
+
+    function buildSearchIndex() {
+      PART_SEARCH_INDEX.clear();
+      ALL_PARTS.forEach((part) => {
+        const partNoClean = String(part.partNo || "").toLowerCase().replace(/[^a-z0-9]/g, "");
+        const oldCleanList = (part.oldPartNos || []).map((o) => ({
+          raw: String(o),
+          clean: String(o).toLowerCase().replace(/[^a-z0-9]/g, "")
+        }));
+
+        const rawParts = [
+          part.partNo || "",
+          ...(part.oldPartNos || []),
+          part.brand || "",
+          part.nameEn || "",
+          part.nameHi || "",
+          part.category || "",
+          ...(part.garageTags || []),
+          ...(part.models || []),
+          ...(part.subModels || []),
+          ...(part.norms || []),
+          ...(part.ccs || []),
+          ...(part.vehicleTypes || [])
+        ];
+        const rawText = rawParts.join(" ").toLowerCase();
+        const tokens = [...new Set(
+          rawText
+            .replace(/[.,/\\()_+:\-]+/g, " ")
+            .split(/\s+/)
+            .filter((t) => t.length >= 2)
+        )];
+        const phonetics = [...new Set(
+          tokens.map((t) => phoneticKey(t)).filter((p) => p.length >= 2)
+        )];
+
+        PART_SEARCH_INDEX.set(part.partNo, {
+          partNoClean,
+          oldCleanList,
+          rawText,
+          tokens,
+          phonetics
+        });
+      });
+    }
+
+    function analyzeSearchQuery(rawQuery) {
+      const original = String(rawQuery || "").trim();
+      const rawClean = original.toLowerCase().replace(/[^a-z0-9]/g, "");
+      let working = original.toLowerCase();
+      const notes = [];
+
+      for (const rule of PHRASE_REPLACEMENTS) {
+        if (rule.re.test(working)) {
+          working = working.replace(rule.re, " " + rule.replace + " ");
+          if (rule.note && !notes.includes(rule.note)) notes.push(rule.note);
+        }
+        rule.re.lastIndex = 0;
+      }
+
+      const rawTokens = working
+        .replace(/[.,/\\()_+:\?!]+/g, " ")
+        .split(/\s+/)
+        .map((w) => w.trim())
+        .filter((w) => w.length >= 2 && !GARAGE_STOPWORDS.has(w));
+
+      const uniqueTokens = [...new Set(rawTokens)];
+      const groups = uniqueTokens.map((tok) => {
+        const alts = new Set([tok]);
+        const synSet = WORD_TO_SYNONYMS.get(tok);
+        if (synSet) synSet.forEach((s) => alts.add(s));
+        const altList = [...alts];
+        const phons = [...new Set(altList.map((a) => phoneticKey(a)).filter((p) => p.length >= 2))];
+        return { token: tok, alts: altList, phonetics: phons };
+      });
+
+      return { original, rawClean, groups, notes };
+    }
+
+    function scorePartAgainstQuery(part, queryInfo) {
+      const idx = PART_SEARCH_INDEX.get(part.partNo);
+      if (!idx) {
+        return { matched: false, fullMatch: false, matchedGroups: 0, totalGroups: 0, score: 0, fuzzyHit: false, oldAliasHit: false, matchedOldNo: "" };
+      }
+
+      // 1. Direct Part Number or Old Part Number Alias Check
+      if (queryInfo.rawClean.length >= 4) {
+        if (idx.partNoClean === queryInfo.rawClean) {
+          return { matched: true, fullMatch: true, matchedGroups: 1, totalGroups: 1, score: 500, fuzzyHit: false, oldAliasHit: false, matchedOldNo: "" };
+        }
+        if (idx.partNoClean.includes(queryInfo.rawClean)) {
+          return { matched: true, fullMatch: true, matchedGroups: 1, totalGroups: 1, score: 380, fuzzyHit: false, oldAliasHit: false, matchedOldNo: "" };
+        }
+        for (const oldObj of idx.oldCleanList) {
+          if (oldObj.clean && (oldObj.clean === queryInfo.rawClean || oldObj.clean.includes(queryInfo.rawClean) || queryInfo.rawClean.includes(oldObj.clean))) {
+            return { matched: true, fullMatch: true, matchedGroups: 1, totalGroups: 1, score: 450, fuzzyHit: false, oldAliasHit: true, matchedOldNo: oldObj.raw };
+          }
+        }
+      }
+
+      const groups = queryInfo.groups || [];
+      if (groups.length === 0) {
+        const directHit = queryInfo.original && idx.rawText.includes(queryInfo.original.toLowerCase());
+        return { matched: directHit, fullMatch: directHit, matchedGroups: directHit ? 1 : 0, totalGroups: 1, score: directHit ? 100 : 0, fuzzyHit: false, oldAliasHit: false, matchedOldNo: "" };
+      }
+
+      let matchedGroups = 0;
+      let score = 0;
+      let fuzzyHit = false;
+      const nameEnLow = (part.nameEn || "").toLowerCase();
+
+      for (const grp of groups) {
+        let groupScore = 0;
+
+        // Exact or substring match across token + synonyms
+        for (const alt of grp.alts) {
+          if (nameEnLow.includes(alt)) {
+            groupScore = Math.max(groupScore, alt === grp.token ? 65 : 55);
+          } else if (idx.rawText.includes(alt)) {
+            groupScore = Math.max(groupScore, alt === grp.token ? 50 : 42);
+          }
+        }
+
+        // Phonetic skeleton match (e.g. splndr -> splendor, klch -> clutch, brek -> brake)
+        if (groupScore === 0) {
+          for (const qp of grp.phonetics) {
+            if (qp.length < 3) continue;
+            if (idx.phonetics.some((pp) => pp === qp || (qp.length >= 4 && (pp.startsWith(qp) || qp.startsWith(pp))))) {
+              groupScore = 36;
+              fuzzyHit = true;
+              break;
+            }
+          }
+        }
+
+        // Typo tolerance (Levenshtein edit distance <= 1 for short words, <= 2 for longer words)
+        if (groupScore === 0 && grp.token.length >= 4 && /^[a-z0-9]+$/.test(grp.token)) {
+          const maxEd = grp.token.length >= 6 ? 2 : 1;
+          for (const pt of idx.tokens) {
+            if (pt.length < 4 || !/^[a-z0-9]+$/.test(pt)) continue;
+            const d = editDistance(grp.token, pt, maxEd);
+            if (d <= maxEd) {
+              groupScore = d === 1 ? 30 : 22;
+              fuzzyHit = true;
+              break;
+            }
+          }
+        }
+
+        if (groupScore > 0) {
+          matchedGroups += 1;
+          score += groupScore;
+        }
+      }
+
+      const fullMatch = matchedGroups === groups.length;
+      if (fullMatch) score += 40;
+      if (part.inStock) score += 5;
+
+      return {
+        matched: matchedGroups > 0,
+        fullMatch,
+        matchedGroups,
+        totalGroups: groups.length,
+        score,
+        fuzzyHit,
+        oldAliasHit: false,
+        matchedOldNo: ""
+      };
+    }
 
     // =========================================================================
     // 5. APPLICATION STATE, HYBRID GEMINI AI ENGINE & INIT
