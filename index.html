@@ -137,14 +137,16 @@
     <!-- UPGRADED SMART AI DEMO BANNER -->
     <div id="demoNoticeBanner" class="bg-emerald-50 border border-emerald-300 rounded-2xl px-3.5 py-2.5 flex items-start sm:items-center justify-between gap-2 text-xs sm:text-sm text-emerald-950 shadow-sm">
       <div class="flex items-start sm:items-center gap-2">
-        <span class="text-base shrink-0">🧠</span>
+        <span class="text-base shrink-0">✨</span>
         <p class="font-medium leading-snug">
-          <strong class="font-bold">Smart Fuzzy + Phonetic Garage AI (v2) Active:</strong> अब उल्टे-सीधे नाम टेस्ट करें — जैसे <strong>chain set</strong>, <strong>chen set</strong>, <strong>garari set</strong>, <strong>brek ledar</strong>, <strong>splndr klch</strong>, <strong>hawa filter</strong> या <strong>goli</strong>!
+          <strong class="font-bold">Hybrid Real Gemini AI + Local Fuzzy AI Active:</strong> अब बोलकर या लिखकर कोई भी देसी/पहेली जैसा नाम टेस्ट करें — जैसे <strong>धुआं रोकने वाली वाल्व रबर</strong>, <strong>chain set</strong>, <strong>garari set</strong> या <strong>टाइमिंग वाली छोटी गुल्ली</strong>!
         </p>
       </div>
       <button type="button" onclick="document.getElementById('demoNoticeBanner').classList.add('hidden')" class="text-emerald-700 hover:text-emerald-950 font-bold px-2 py-0.5 rounded-lg shrink-0">✕</button>
     </div>
 
+    <!-- ===================================================================== -->
+    <!-- UNIVERSAL SMART FUZZY + HYBRID GEMINI AI SEARCH + VOICE MIC           -->
     <!-- ===================================================================== -->
     <!-- UNIVERSAL SMART FUZZY + PHONETIC SEARCH + VOICE MIC AI                -->
     <!-- ===================================================================== -->
@@ -183,13 +185,23 @@
         </button>
       </div>
 
-      <!-- Smart AI Insight Bar -->
-      <div id="aiInsightBar" class="hidden rounded-xl bg-indigo-50 border border-indigo-200 px-3 py-2 text-xs sm:text-sm text-indigo-900 flex items-center justify-between gap-2">
-        <div class="flex items-center gap-2 min-w-0">
-          <span class="text-base shrink-0">🤖</span>
-          <span id="aiInsightText" class="font-medium truncate"></span>
+      <!-- Smart Local + Real Gemini Hybrid AI Insight Bar -->
+      <div id="aiInsightBar" class="hidden rounded-xl bg-indigo-50 border border-indigo-200 px-3 py-2 text-xs sm:text-sm text-indigo-950 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2 min-w-0 flex-1">
+          <span id="aiInsightIcon" class="text-base shrink-0">🤖</span>
+          <span id="aiInsightText" class="font-semibold leading-snug"></span>
         </div>
-        <button type="button" onclick="clearSearchInput()" class="text-indigo-700 hover:underline font-bold text-xs shrink-0" data-i18n="clear">Clear</button>
+        <div class="flex items-center gap-2 shrink-0">
+          <button
+            id="askGeminiInlineBtn"
+            type="button"
+            onclick="requestGeminiManual()"
+            class="hidden px-2.5 py-1 rounded-lg bg-violet-600 hover:bg-violet-700 text-white font-bold text-xs shadow-xs transition active:scale-95"
+          >
+            ✨ <span data-i18n="askAiBtn">Ask Gemini AI</span>
+          </button>
+          <button type="button" onclick="clearSearchInput()" class="text-indigo-700 hover:underline font-bold text-xs shrink-0" data-i18n="clear">Clear</button>
+        </div>
       </div>
 
       <!-- 1-Touch Quick Chips (Including Messy Mechanic Terms!) -->
@@ -376,6 +388,15 @@
       </div>
       <div class="flex flex-wrap items-center justify-center gap-3 pt-1">
         <button
+          id="noResultsAskAiBtn"
+          type="button"
+          onclick="requestGeminiManual()"
+          class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-violet-600 hover:bg-violet-700 text-white font-bold text-sm sm:text-base shadow-md transition active:scale-95"
+        >
+          <span>✨</span>
+          <span data-i18n="askAiBtn">Ask Gemini AI</span>
+        </button>
+        <button
           type="button"
           onclick="askMissingPartOnWhatsApp()"
           class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-wa-600 hover:bg-wa-700 text-white font-bold text-sm sm:text-base shadow-md transition active:scale-95"
@@ -492,13 +513,13 @@
       </div>
 
       <div class="bg-slate-50 rounded-2xl p-3 border border-slate-200 space-y-2">
-        <p class="text-[11px] font-bold uppercase tracking-wider text-slate-500" data-i18n="tryVoiceExamples">Or tap to test Smart Garage AI:</p>
+        <p class="text-[11px] font-bold uppercase tracking-wider text-slate-500" data-i18n="tryVoiceExamples">Or tap to test Hybrid Gemini AI:</p>
         <div class="flex flex-wrap justify-center gap-1.5">
+          <button type="button" onclick="simulateVoicePhrase('इंजन का सफेद धुआं रोकने वाली वाल्व की रबर')" class="px-2.5 py-1.5 rounded-full bg-violet-50 border border-violet-300 hover:border-violet-500 text-xs font-bold text-violet-900">✨ "धुआं रोकने वाली रबर"</button>
+          <button type="button" onclick="simulateVoicePhrase('टाइमिंग चेन दबाने वाली छोटी रबर गुल्ली')" class="px-2.5 py-1.5 rounded-full bg-violet-50 border border-violet-300 hover:border-violet-500 text-xs font-bold text-violet-900">✨ "टाइमिंग दबाने वाली गुल्ली"</button>
+          <button type="button" onclick="simulateVoicePhrase('हेड और ब्लॉक को सीधा बिठाने वाली छोटी पिन')" class="px-2.5 py-1.5 rounded-full bg-violet-50 border border-violet-300 hover:border-violet-500 text-xs font-bold text-violet-900">✨ "हेड ब्लॉक बिठाने वाली पिन"</button>
           <button type="button" onclick="simulateVoicePhrase('सुपर स्प्लेंडर चेन सेट दिखाओ')" class="px-2.5 py-1.5 rounded-full bg-white border border-slate-300 hover:border-brand-500 text-xs font-bold text-slate-800">"सुपर चेन सेट"</button>
           <button type="button" onclick="simulateVoicePhrase('ग्लैमर का गरारी सेट देना')" class="px-2.5 py-1.5 rounded-full bg-white border border-slate-300 hover:border-brand-500 text-xs font-bold text-slate-800">"ग्लैमर गरारी सेट"</button>
-          <button type="button" onclick="simulateVoicePhrase('एक्टिवा ब्रेक लेदर चाहिए')" class="px-2.5 py-1.5 rounded-full bg-white border border-slate-300 hover:border-brand-500 text-xs font-bold text-slate-800">"एक्टिवा ब्रेक लेदर"</button>
-          <button type="button" onclick="simulateVoicePhrase('टेंशनर वाली गुल्ली दिखाओ')" class="px-2.5 py-1.5 rounded-full bg-white border border-slate-300 hover:border-brand-500 text-xs font-bold text-slate-800">"टेंशनर गुल्ली"</button>
-          <button type="button" onclick="simulateVoicePhrase('जुपिटर क्लच गोली सेट')" class="px-2.5 py-1.5 rounded-full bg-white border border-slate-300 hover:border-brand-500 text-xs font-bold text-slate-800">"जुपिटर गोली सेट"</button>
         </div>
       </div>
 
@@ -543,6 +564,7 @@
       location: "Churu, Rajasthan",
       whatsappPhone: "919588905289",
       whatsappBaseUrl: "https://wa.me/919588905289",
+      aiWorkerUrl: "https://divyam-garage-ai.divyamenterpriseschuru.workers.dev",
       liveUrl: "https://divyamenterpriseschuru.github.io/Divyam-catalogue/"
     };
 
@@ -962,15 +984,15 @@
         navWa: "WhatsApp",
         parchiTitle: "Mechanic List (पर्ची)",
         parchiSub: "Send full spare parts list to Divyam Enterprises on WhatsApp",
-        estTotal: "Estimated Total MRP:",
-        clearList: "Clear All",
-        sendListWa: "Send List on WhatsApp",
-        emptyParchi: "Your Mechanic List is empty. Tap '+ Add to List' on any part card to build a पर्ची!",
-        tryVoiceExamples: "Or tap to test Smart Garage AI:",
+        tryVoiceExamples: "Or tap to test Hybrid Gemini AI:",
         closeBtn: "Close",
         clear: "Clear",
         partsFound: "Parts Found",
-        inStockSummary: "in stock right now"
+        inStockSummary: "in stock right now",
+        askAiBtn: "Ask Gemini AI",
+        aiThinking: "Real Gemini AI is understanding your mechanic query...",
+        aiBadgePrefix: "Gemini AI understood:",
+        aiNoMatchNote: "Gemini AI understood your query, but no matching part is currently in this filtered list."
       },
       hi: {
         langToggle: "English",
@@ -1025,330 +1047,20 @@
         navWa: "WhatsApp",
         parchiTitle: "मैकेनिक पर्ची (List)",
         parchiSub: "पूरी लिस्ट 1 क्लिक में Divyam Enterprises WhatsApp पर भेजें",
-        estTotal: "अनुमानित कुल MRP:",
-        clearList: "सब हटाएँ",
-        sendListWa: "पूरी पर्ची WhatsApp भेजें",
-        emptyParchi: "आपकी पर्ची अभी खाली है। किसी भी पार्ट पर '+ पर्ची में जोड़ें' दबाएँ!",
-        tryVoiceExamples: "या नीचे दबाकर स्मार्ट गैरेज AI टेस्ट करें:",
+        tryVoiceExamples: "या नीचे दबाकर Hybrid Gemini AI टेस्ट करें:",
         closeBtn: "बंद करें",
         clear: "साफ करें",
         partsFound: "पार्ट्स मिले",
-        inStockSummary: "अभी स्टॉक में हैं"
+        inStockSummary: "अभी स्टॉक में हैं",
+        askAiBtn: "Gemini AI से ढूँढें",
+        aiThinking: "Real Gemini AI आपकी बात समझकर सही पार्ट ढूँढ रहा है...",
+        aiBadgePrefix: "Gemini AI ने समझा:",
+        aiNoMatchNote: "Gemini AI ने आपका पार्ट समझ लिया, लेकिन अभी के फिल्टर/स्टॉक लिस्ट में यह पार्ट नहीं मिला।"
       }
     };
 
     // =========================================================================
-    // 4. SMART GARAGE AI ENGINE v2:
-    //    Multi-Word Phrases + Broad Synonyms + Hindi-to-Latin Phonetics +
-    //    Levenshtein Fuzzy Typo Matching + Relevance Ranking (No False 0s!)
-    // =========================================================================
-    const GARAGE_STOPWORDS = new Set([
-      "ka", "ki", "ke", "ko", "se", "me", "mein", "for", "of", "the", "a", "an", "in", "on", "to",
-      "dikhao", "dikhana", "chahiye", "cahiye", "dena", "batao", "wala", "wali", "wale", "hai", "he", "kya",
-      "part", "parts", "genuine", "original", "orginal", "og", "price", "rate", "mrp", "naya", "new", "bike", "gadi",
-      "का", "की", "के", "को", "से", "में", "दिखाओ", "दिखाना", "चाहिए", "देना", "बताओ", "वाला", "वाली", "वाले", "है", "क्या", "गाड़ी"
-    ]);
-
-    // Step A: Multi-word local garage phrases replaced BEFORE word splitting!
-    const PHRASE_REWRITES = [
-      { re: /\b(chain|chen|chane|cain|चैन|चेन)\s+(set|sait|sat|pocket|poket|spoket|garari|grari|सेट|गरारी)\b/gi, replace: "chain sprocket kit", note: "chain set → Chain Sprocket Kit" },
-      { re: /\b(garari|grari|गरारी)\s+(set|kit|सेट|किट)\b/gi, replace: "chain sprocket kit", note: "garari set → Chain Sprocket Kit" },
-      { re: /\b(brake|brek|brack|break|ब्रेक)\s+(leather|lether|ledar|lader|liner|लेदर|शू|su)\b/gi, replace: "brake shoe", note: "brake leather → Brake Shoe" },
-      { re: /\b(hawa|hava|air|हवा|एयर)\s+(filter|filtar|flter|jali|jaali|फिल्टर|जाली)\b/gi, replace: "air cleaner filter", note: "hawa filter → Air Cleaner Filter" },
-      { re: /\b(valve|valv|val|valb|वाल्व|वाल)\s+(rubber|rabar|rabbar|ruber|seal|oil\s*seal|रबर|सील)\b/gi, replace: "valve stem seal", note: "valve rubber → Valve Stem Seal" },
-      { re: /\b(clutch|kalach|klach|kluch|clatch|कलच|क्लच)\s+(goli|guli|gulli|गोली)\b/gi, replace: "roller weight variator", note: "clutch goli → Roller Weight" },
-      { re: /\b(goli|guli|गोली)\s+(set|kit|सेट)\b/gi, replace: "roller weight variator", note: "goli set → Roller Weight Set" },
-      { re: /\b(timing|tensioner|टेंशनर|टाइमिंग)\s+(gulli|guli|goli|rubber|गुल्ली)\b/gi, replace: "tensioner push rod head", note: "tensioner gulli → Tensioner Push Rod" },
-      { re: /\b(dowel|dovel|daul|engine|head|block)\s+(pin|पिन)\b/gi, replace: "pin dowel", note: "pin → Pin Dowel" },
-      { re: /\b(super|supar|sup|सुपर)\s+(splendor|splender|splndr|स्प्लेंडर)\b/gi, replace: "super splendor", note: "super splendor" }
-    ];
-
-    // Step B: Word-level bidirectional synonym groups (every messy word expands cleanly!)
-    const SYNONYM_GROUPS = [
-      ["set", "kit", "assy", "assembly", "सेट", "किट", "sait"],
-      ["chain", "chen", "chane", "cain", "चैन", "चेन", "chainset"],
-      ["sprocket", "sproket", "spoket", "pocket", "poket", "garari", "grari", "स्प्रॉकेट", "गरारी"],
-      ["clutch", "kalach", "klach", "kluch", "klch", "clatch", "cluch", "cultch", "कलच", "क्लच"],
-      ["plate", "plet", "plait", "plat", "प्लेट"],
-      ["brake", "brek", "brack", "break", "brak", "brke", "ब्रेक"],
-      ["shoe", "su", "shoo", "leather", "lether", "ledar", "lader", "liner", "शू", "लेदर"],
-      ["filter", "filtar", "flter", "philtar", "cleaner", "element", "jali", "jaali", "फिल्टर", "क्लीनर"],
-      ["air", "hawa", "hava", "एयर", "हवा"],
-      ["valve", "valv", "valb", "val", "वाल्व", "वाल"],
-      ["seal", "rubber", "rabar", "rabbar", "ruber", "oilseal", "सील", "रबर"],
-      ["tensioner", "tens", "tensonar", "tensnar", "push", "rod", "टेंशनर", "पुश", "रॉड"],
-      ["gulli", "guli", "goli", "gotee", "roller", "rolar", "weight", "variator", "गुल्ली", "गोली", "रोलर", "वेट"],
-      ["pin", "dowel", "dovel", "daul", "पिन", "डॉवेल"],
-      ["spring", "sipring", "sprng", "स्प्रिंग"],
-      ["lever", "levar", "livr", "लीवर"],
-      ["rocker", "chidiya", "चिड़िया"],
-      ["gasket", "gskt", "packing", "paiking", "पैकिंग"],
-      ["cone", "steering", "katori", "कटोरी"],
-      ["damper", "bush", "gatta", "गट्टा"],
-      ["shocker", "shock", "soker", "shokar", "शॉकर"],
-      ["splendor", "splender", "splndr", "splendr", "spilendar", "saplendar", "स्प्लेंडर"],
-      ["super", "supar", "sup", "सुपर"],
-      ["deluxe", "delux", "dilax", "dlx", "डीलक्स"],
-      ["glamour", "glamer", "glemor", "glmr", "glamur", "ग्लैमर"],
-      ["passion", "pasion", "pashan", "पैशन"],
-      ["activa", "ektiva", "aktiva", "actva", "actiba", "एक्टिवा"],
-      ["shine", "sain", "shain", "शाइन"],
-      ["jupiter", "jupitar", "jupitr", "jupter", "जुपिटर"],
-      ["ntorq", "ntork", "entork", "ntorque", "एनटॉर्क"],
-      ["hero", "हीरो"],
-      ["honda", "होंडा"],
-      ["tvs", "टीवीएस"]
-    ];
-
-    // Fast lookup map: word -> Set of all related synonyms
-    const WORD_TO_SYNONYMS = new Map();
-    SYNONYM_GROUPS.forEach((group) => {
-      group.forEach((w) => {
-        if (!WORD_TO_SYNONYMS.has(w)) WORD_TO_SYNONYMS.set(w, new Set());
-        group.forEach((other) => WORD_TO_SYNONYMS.get(w).add(other));
-      });
-    });
-
-    // Hindi Devanagari -> simple phonetic Latin so Hindi typos can fuzzy-match English words too!
-    const DEVANAGARI_TO_LATIN = {
-      "अ": "a", "आ": "a", "इ": "i", "ई": "i", "उ": "u", "ऊ": "u", "ए": "e", "ऐ": "e", "ओ": "o", "औ": "o",
-      "क": "k", "ख": "k", "ग": "g", "घ": "g", "च": "c", "छ": "c", "ज": "j", "झ": "j",
-      "ट": "t", "ठ": "t", "ड": "d", "ढ": "d", "ण": "n", "त": "t", "थ": "t", "द": "d", "ध": "d", "न": "n",
-      "प": "p", "फ": "f", "ब": "b", "भ": "b", "म": "m", "य": "y", "र": "r", "ल": "l", "व": "v",
-      "श": "s", "ष": "s", "स": "s", "ह": "h", "ड़": "d", "ढ़": "d",
-      "ा": "a", "ि": "i", "ी": "i", "ु": "u", "ू": "u", "े": "e", "ै": "e", "ो": "o", "ौ": "o", "ं": "n", "ँ": "n", "्": ""
-    };
-
-    function phoneticKey(word) {
-      let s = String(word || "").toLowerCase();
-      // Transliterate Hindi chars to rough Latin sound
-      if (/[\u0900-\u097f]/.test(s)) {
-        let mapped = "";
-        for (const ch of s) mapped += (DEVANAGARI_TO_LATIN[ch] !== undefined ? DEVANAGARI_TO_LATIN[ch] : ch);
-        s = mapped;
-      }
-      s = s.replace(/[^a-z0-9]/g, "");
-      if (!s) return "";
-      return s
-        .replace(/ph/g, "f")
-        .replace(/ck/g, "k")
-        .replace(/ch/g, "c")
-        .replace(/sh/g, "s")
-        .replace(/th/g, "t")
-        .replace(/bh/g, "b")
-        .replace(/kh/g, "k")
-        .replace(/gh/g, "g")
-        .replace(/dh/g, "d")
-        .replace(/c/g, "k")
-        .replace(/q/g, "k")
-        .replace(/w/g, "v")
-        .replace(/z/g, "s")
-        .replace(/y/g, "i")
-        .replace(/(.)\1+/g, "$1");
-    }
-
-    function consonantSkeleton(word) {
-      const pk = phoneticKey(word);
-      if (pk.length <= 3) return pk;
-      return pk[0] + pk.slice(1).replace(/[aeiou]/g, "");
-    }
-
-    // Fast Levenshtein Edit Distance (with early cutoff for instant mobile speed!)
-    function editDistance(a, b, maxDist = 2) {
-      if (a === b) return 0;
-      const la = a.length, lb = b.length;
-      if (Math.abs(la - lb) > maxDist) return maxDist + 1;
-      let prev = Array.from({ length: lb + 1 }, (_, j) => j);
-      let curr = new Array(lb + 1);
-      for (let i = 1; i <= la; i++) {
-        curr[0] = i;
-        let rowMin = curr[0];
-        for (let j = 1; j <= lb; j++) {
-          const cost = a[i - 1] === b[j - 1] ? 0 : 1;
-          curr[j] = Math.min(prev[j] + 1, curr[j - 1] + 1, prev[j - 1] + cost);
-          if (curr[j] < rowMin) rowMin = curr[j];
-        }
-        if (rowMin > maxDist) return maxDist + 1;
-        [prev, curr] = [curr, prev];
-      }
-      return prev[lb];
-    }
-
-    // Pre-index every part once for ultra-fast fuzzy & phonetic search (even on 5,000+ parts!)
-    const PART_SEARCH_INDEX = new Map();
-    function buildSearchIndex() {
-      ALL_PARTS.forEach((part) => {
-        const rawText = [
-          part.partNo,
-          ...(part.oldPartNos || []),
-          part.brand,
-          part.nameEn,
-          part.nameHi,
-          ...(part.garageTags || []),
-          part.category,
-          ...(part.vehicleTypes || []),
-          ...(part.norms || []),
-          ...(part.ccs || []),
-          ...(part.models || []),
-          ...(part.subModels || [])
-        ].join(" ").toLowerCase();
-
-        const words = [...new Set(rawText.replace(/[.,/\\()\-_+]+/g, " ").split(/\s+/).filter(w => w.length >= 2))];
-        const phonetics = [...new Set(words.map(phoneticKey).filter(Boolean))];
-        const skeletons = [...new Set(words.map(consonantSkeleton).filter(s => s.length >= 3))];
-
-        PART_SEARCH_INDEX.set(part.partNo, { rawText, words, phonetics, skeletons });
-      });
-    }
-
-    function analyzeSearchQuery(rawQuery) {
-      let working = (rawQuery || "").trim().toLowerCase();
-      if (!working) return { groups: [], rawNorm: "", notes: [] };
-
-      const rawNorm = working.replace(/[^a-z0-9\u0900-\u097f]/g, "");
-      const notes = [];
-
-      // 1. Apply multi-word garage phrase rewrites first (e.g. "chain set" -> "chain sprocket kit")
-      for (const rule of PHRASE_REWRITES) {
-        if (rule.re.test(working)) {
-          working = working.replace(rule.re, " " + rule.replace + " ");
-          if (rule.note) notes.push(rule.note);
-        }
-      }
-
-      // 2. Tokenize & strip filler stopwords
-      const rawTokens = working
-        .replace(/[.,/\\()\-_+]+/g, " ")
-        .split(/\s+/)
-        .filter(tok => tok.length > 0 && !GARAGE_STOPWORDS.has(tok));
-
-      // Deduplicate tokens while keeping order
-      const uniqueTokens = [...new Set(rawTokens)];
-
-      // 3. Build synonym-expanded token groups
-      const groups = uniqueTokens.map((tok) => {
-        const alts = new Set([tok]);
-        const synSet = WORD_TO_SYNONYMS.get(tok);
-        if (synSet) {
-          synSet.forEach(s => alts.add(s));
-        } else {
-          // Check phonetic match against our synonym dictionary too (e.g. "splndr" matches "splendor" group!)
-          const tokSkel = consonantSkeleton(tok);
-          const tokPhon = phoneticKey(tok);
-          if (tokPhon.length >= 4) {
-            for (const [dictWord, dSet] of WORD_TO_SYNONYMS.entries()) {
-              if (dictWord.length >= 4 && !/[\u0900-\u097f]/.test(dictWord)) {
-                const dPhon = phoneticKey(dictWord);
-                const maxD = tokPhon.length >= 6 ? 2 : 1;
-                if (tokPhon === dPhon || (tokSkel.length >= 4 && tokSkel === consonantSkeleton(dictWord)) || editDistance(tokPhon, dPhon, maxD) <= maxD) {
-                  dSet.forEach(s => alts.add(s));
-                  notes.push(`${tok} ≈ ${dictWord}`);
-                  break;
-                }
-              }
-            }
-          }
-        }
-        return {
-          original: tok,
-          alts: [...alts],
-          phonetic: phoneticKey(tok),
-          skeleton: consonantSkeleton(tok)
-        };
-      });
-
-      return { groups, rawNorm, notes: [...new Set(notes)] };
-    }
-
-    function scorePartAgainstQuery(part, queryInfo) {
-      if (!queryInfo.rawNorm && queryInfo.groups.length === 0) {
-        return { matched: true, score: 100, matchedGroups: 0, totalGroups: 0, oldAliasHit: false, fuzzyHit: false };
-      }
-
-      // 1. Exact Part Number or Old Alias Part Number (Highest Priority!)
-      const cleanPartNo = (part.partNo || "").toLowerCase().replace(/[^a-z0-9]/g, "");
-      if (queryInfo.rawNorm.length >= 4 && cleanPartNo.includes(queryInfo.rawNorm)) {
-        return { matched: true, score: 300, matchedGroups: 1, totalGroups: 1, oldAliasHit: false, fuzzyHit: false };
-      }
-      for (const oldNo of (part.oldPartNos || [])) {
-        const cleanOld = oldNo.toLowerCase().replace(/[^a-z0-9]/g, "");
-        if (queryInfo.rawNorm.length >= 4 && (cleanOld.includes(queryInfo.rawNorm) || queryInfo.rawNorm.includes(cleanOld))) {
-          return { matched: true, score: 290, matchedGroups: 1, totalGroups: 1, oldAliasHit: true, matchedOldNo: oldNo, fuzzyHit: false };
-        }
-      }
-
-      const idx = PART_SEARCH_INDEX.get(part.partNo);
-      if (!idx) return { matched: false, score: 0, matchedGroups: 0, totalGroups: queryInfo.groups.length, oldAliasHit: false, fuzzyHit: false };
-
-      if (queryInfo.groups.length === 0) {
-        const hit = idx.rawText.includes(queryInfo.rawNorm);
-        return { matched: hit, score: hit ? 80 : 0, matchedGroups: hit ? 1 : 0, totalGroups: 1, oldAliasHit: false, fuzzyHit: false };
-      }
-
-      let score = 0;
-      let matchedGroups = 0;
-      let fuzzyHit = false;
-
-      for (const grp of queryInfo.groups) {
-        let grpScore = 0;
-
-        // A. Direct / Synonym Substring Match (Fastest & Strongest)
-        for (const alt of grp.alts) {
-          if (idx.rawText.includes(alt)) {
-            grpScore = Math.max(grpScore, alt === grp.original ? 50 : 42);
-            break;
-          }
-        }
-
-        // B. Phonetic & Consonant Skeleton Match (handles "splndr", "klch", "brke", Hindi-to-English sound!)
-        if (grpScore === 0 && grp.phonetic.length >= 3) {
-          if (idx.phonetics.some(p => p === grp.phonetic || (grp.phonetic.length >= 4 && p.includes(grp.phonetic)))) {
-            grpScore = 32;
-            fuzzyHit = true;
-          } else if (grp.skeleton.length >= 4 && idx.skeletons.some(sk => sk === grp.skeleton || sk.includes(grp.skeleton))) {
-            grpScore = 28;
-            fuzzyHit = true;
-          }
-        }
-
-        // C. Levenshtein Fuzzy Edit Distance Match (handles 1–2 typing mistakes!)
-        if (grpScore === 0 && grp.phonetic.length >= 4) {
-          const maxD = grp.phonetic.length >= 6 ? 2 : 1;
-          for (const pw of idx.phonetics) {
-            if (pw.length >= 4 && editDistance(grp.phonetic, pw, maxD) <= maxD) {
-              grpScore = 24;
-              fuzzyHit = true;
-              break;
-            }
-          }
-        }
-
-        if (grpScore > 0) {
-          matchedGroups += 1;
-          score += grpScore;
-        }
-      }
-
-      const total = queryInfo.groups.length;
-      if (matchedGroups === total) {
-        score += 60; // Full match bonus!
-      }
-      // Small boost for in-stock items when relevance ties
-      if (matchedGroups > 0 && part.inStock) score += 2;
-
-      return {
-        matched: matchedGroups > 0,
-        fullMatch: matchedGroups === total,
-        score,
-        matchedGroups,
-        totalGroups: total,
-        oldAliasHit: false,
-        fuzzyHit
-      };
-    }
-
-    // =========================================================================
-    // 5. APPLICATION STATE & INIT
+    // 5. APPLICATION STATE, HYBRID GEMINI AI ENGINE & INIT
     // =========================================================================
     const state = {
       lang: localStorage.getItem("divyam_lang") || "en",
@@ -1365,11 +1077,239 @@
       expandedModels: {},
       parchi: JSON.parse(localStorage.getItem("divyam_parchi") || "[]"),
       recentSearches: JSON.parse(localStorage.getItem("divyam_recent") || "[]"),
-      savedBike: JSON.parse(localStorage.getItem("divyam_saved_bike") || "null")
+      savedBike: JSON.parse(localStorage.getItem("divyam_saved_bike") || "null"),
+      // Hybrid Real Gemini AI state
+      aiLoading: false,
+      aiQueryKey: "",
+      aiResult: null,
+      aiError: ""
     };
+
+    const AI_CACHE_STORAGE_KEY = "divyam_gemini_ai_cache_v1";
+    let aiMemoryCache = {};
+    try {
+      aiMemoryCache = JSON.parse(sessionStorage.getItem(AI_CACHE_STORAGE_KEY) || "{}");
+    } catch (e) {
+      aiMemoryCache = {};
+    }
 
     let recognition = null;
     let toastTimer = null;
+    let aiDebounceTimer = null;
+    let aiAbortController = null;
+
+    function isLikelyPartNumber(str) {
+      const cleaned = (str || "").trim().replace(/[\s\-]/g, "");
+      return cleaned.length >= 5 && /\d/.test(cleaned) && /^[a-z0-9]+$/i.test(cleaned) && (cleaned.match(/\d/g) || []).length >= 3;
+    }
+
+    function getCatalogSamplePartNames() {
+      const unique = [];
+      const seen = new Set();
+      for (const p of ALL_PARTS) {
+        const label = p.nameEn ? `${p.nameEn}${p.brand ? " [" + p.brand + "]" : ""}` : "";
+        if (label && !seen.has(label)) {
+          seen.add(label);
+          unique.push(label);
+          if (unique.length >= 80) break;
+        }
+      }
+      return unique;
+    }
+
+    function cancelPendingAiCall() {
+      clearTimeout(aiDebounceTimer);
+      if (aiAbortController) {
+        try { aiAbortController.abort(); } catch (e) {}
+        aiAbortController = null;
+      }
+      state.aiLoading = false;
+    }
+
+    async function triggerHybridGeminiAI(rawQuery, forceManual = false) {
+      const q = (rawQuery || "").trim();
+      const workerUrl = (SHOP_CONFIG.aiWorkerUrl || "").trim();
+      if (!workerUrl || q.length < 3) return;
+      if (!forceManual && isLikelyPartNumber(q)) return;
+
+      const cacheKey = q.toLowerCase();
+
+      // Instant hit from session cache (saves free-tier API calls!)
+      if (aiMemoryCache[cacheKey]) {
+        state.aiLoading = false;
+        state.aiQueryKey = cacheKey;
+        state.aiResult = aiMemoryCache[cacheKey];
+        state.aiError = "";
+        renderCatalogue();
+        return;
+      }
+
+      cancelPendingAiCall();
+      state.aiLoading = true;
+      state.aiQueryKey = cacheKey;
+      state.aiResult = null;
+      state.aiError = "";
+      renderCatalogue();
+
+      const controller = new AbortController();
+      aiAbortController = controller;
+      const timeoutId = setTimeout(() => controller.abort(), 14000);
+
+      try {
+        const resp = await fetch(workerUrl, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          signal: controller.signal,
+          body: JSON.stringify({
+            query: q,
+            sampleParts: getCatalogSamplePartNames()
+          })
+        });
+
+        const data = await resp.json().catch(() => ({}));
+        if (controller.signal.aborted) return;
+
+        // Ignore stale response if user already typed something else
+        if (state.search.trim().toLowerCase() !== cacheKey) return;
+
+        if (resp.ok && data && data.ok && Array.isArray(data.keywords) && data.keywords.length > 0) {
+          aiMemoryCache[cacheKey] = data;
+          try {
+            const keys = Object.keys(aiMemoryCache);
+            if (keys.length > 40) delete aiMemoryCache[keys[0]];
+            sessionStorage.setItem(AI_CACHE_STORAGE_KEY, JSON.stringify(aiMemoryCache));
+          } catch (e) {}
+          state.aiResult = data;
+          state.aiError = "";
+        } else {
+          state.aiResult = null;
+          state.aiError = data?.error || `HTTP ${resp.status}`;
+        }
+      } catch (err) {
+        if (err && err.name === "AbortError") return;
+        if (state.search.trim().toLowerCase() !== cacheKey) return;
+        state.aiResult = null;
+        state.aiError = err?.message || "Network error";
+      } finally {
+        clearTimeout(timeoutId);
+        if (aiAbortController === controller) {
+          aiAbortController = null;
+          state.aiLoading = false;
+          renderCatalogue();
+        }
+      }
+    }
+
+    function requestGeminiManual() {
+      const q = state.search.trim();
+      if (q.length < 2) {
+        showToast(state.lang === "hi" ? "पहले सर्च बॉक्स में कुछ लिखें या बोलें!" : "Type or speak a part description first!");
+        document.getElementById("searchInput").focus();
+        return;
+      }
+      // Clear cached entry if user explicitly clicked retry, else use fresh Gemini call
+      delete aiMemoryCache[q.toLowerCase()];
+      triggerHybridGeminiAI(q, true);
+    }
+
+    function scorePartAgainstAiResult(part, aiData) {
+      const idx = PART_SEARCH_INDEX.get(part.partNo);
+      if (!idx || !aiData) return { matched: false, score: 0 };
+
+      let score = 0;
+      let keywordHits = 0;
+      const nameEnLower = (part.nameEn || "").toLowerCase();
+      const keywords = Array.isArray(aiData.keywords) ? aiData.keywords : [];
+
+      for (let i = 0; i < keywords.length; i++) {
+        const kw = String(keywords[i] || "").trim().toLowerCase();
+        if (!kw || kw.length < 2) continue;
+        const priorityBoost = Math.max(1, 6 - i); // First Gemini keyword has highest weight
+
+        if (nameEnLower.includes(kw)) {
+          score += 90 + priorityBoost * 8;
+          keywordHits += 1;
+        } else if (idx.rawText.includes(kw)) {
+          score += 60 + priorityBoost * 5;
+          keywordHits += 1;
+        } else {
+          // Word-by-word match for multi-word OEM terms like "CHAIN SPROCKET KIT" or "HEAD TENSIONER PUSH ROD"
+          const toks = kw.replace(/[.,/\\()\-_+]+/g, " ").split(/\s+/).filter(w => w.length >= 2 && !GARAGE_STOPWORDS.has(w));
+          if (toks.length > 0) {
+            let tokMatches = 0;
+            for (const tok of toks) {
+              const synSet = WORD_TO_SYNONYMS.get(tok);
+              const alts = synSet ? [tok, ...synSet] : [tok];
+              if (alts.some(a => nameEnLower.includes(a))) {
+                tokMatches += 1.25;
+              } else if (alts.some(a => idx.rawText.includes(a))) {
+                tokMatches += 1;
+              } else {
+                const tp = phoneticKey(tok);
+                if (tp.length >= 4 && idx.phonetics.some(p => p === tp || editDistance(tp, p, 1) <= 1)) {
+                  tokMatches += 0.7;
+                }
+              }
+            }
+            const ratio = tokMatches / toks.length;
+            if (ratio >= 0.5) {
+              score += Math.round(ratio * (55 + priorityBoost * 4));
+              keywordHits += 1;
+            }
+          }
+        }
+      }
+
+      if (keywordHits === 0) return { matched: false, score: 0 };
+
+      // Boost matching vehicle model (e.g. "Super Splendor", "Glamour", "Activa")
+      const aiVeh = String(aiData.vehicle || "").trim().toLowerCase();
+      if (aiVeh.length >= 3) {
+        const vehToks = aiVeh.split(/\s+/).filter(w => w.length >= 2);
+        const vehPool = [
+          part.nameEn || "",
+          ...(part.models || []),
+          ...(part.subModels || [])
+        ].join(" ").toLowerCase();
+
+        if (vehPool.includes(aiVeh)) {
+          score += 55;
+        } else if (vehToks.some(vt => vehPool.includes(vt))) {
+          score += 30;
+        }
+      }
+
+      // Boost matching company brand (Hero / Honda / TVS)
+      const aiBrand = String(aiData.brand || "").trim().toLowerCase();
+      if (aiBrand && (part.brand || "").toLowerCase() === aiBrand) {
+        score += 18;
+      }
+
+      if (part.inStock) score += 3;
+      return { matched: score >= 35, score };
+    }
+
+    function scheduleAutoGeminiIfNeeded(query, localFullCount, localTotalCount, isVoice = false) {
+      const q = (query || "").trim();
+      clearTimeout(aiDebounceTimer);
+      if (q.length < 3 || isLikelyPartNumber(q)) return;
+
+      const cacheKey = q.toLowerCase();
+      // Already fetched or currently loading for this exact query
+      if (state.aiQueryKey === cacheKey && (state.aiLoading || state.aiResult || state.aiError)) return;
+
+      // Auto-trigger Real Gemini AI whenever Local Fuzzy AI has 0 full matches (or 0 total matches)
+      const shouldAutoAsk = localTotalCount === 0 || (localFullCount === 0 && (isVoice || q.split(/\s+/).length >= 2));
+      if (!shouldAutoAsk) return;
+
+      // Instant for voice commands (user already finished speaking!), short debounce for typing
+      const delayMs = isVoice ? 50 : 750;
+      aiDebounceTimer = setTimeout(() => {
+        if (state.search.trim().toLowerCase() === cacheKey) {
+          triggerHybridGeminiAI(q, false);
+        }
+      }, delayMs);
+    }
 
     window.addEventListener("DOMContentLoaded", () => {
       buildSearchIndex();
@@ -1389,12 +1329,27 @@
       searchInput.addEventListener("input", (e) => {
         state.search = e.target.value;
         document.getElementById("clearSearchBtn").classList.toggle("hidden", !state.search.trim());
-        renderCatalogue();
+        const key = state.search.trim().toLowerCase();
+        if (state.aiQueryKey !== key) {
+          cancelPendingAiCall();
+          state.aiResult = aiMemoryCache[key] || null;
+          state.aiQueryKey = state.aiResult ? key : "";
+          state.aiError = "";
+        }
+        renderCatalogue(false);
       });
       searchInput.addEventListener("keydown", (e) => {
         if (e.key === "Enter" && state.search.trim()) {
-          addRecentSearch(state.search.trim());
+          const q = state.search.trim();
+          addRecentSearch(q);
           searchInput.blur();
+          // On Enter, if local search didn't get a clean full match, ask Gemini immediately!
+          const queryInfo = analyzeSearchQuery(q);
+          const baseFiltered = filterPartsExcluding(null).filter(p => !state.inStockOnly || p.inStock);
+          const fullHits = baseFiltered.filter(p => scorePartAgainstQuery(p, queryInfo).fullMatch).length;
+          if (fullHits === 0 && !isLikelyPartNumber(q)) {
+            triggerHybridGeminiAI(q, false);
+          }
         }
       });
 
@@ -1572,7 +1527,11 @@
     }
 
     function resetAllFilters() {
+      cancelPendingAiCall();
       state.search = "";
+      state.aiQueryKey = "";
+      state.aiResult = null;
+      state.aiError = "";
       state.company = "";
       state.vehicleType = "";
       state.bs = "";
@@ -1592,7 +1551,11 @@
     }
 
     function clearSearchInput() {
+      cancelPendingAiCall();
       state.search = "";
+      state.aiQueryKey = "";
+      state.aiResult = null;
+      state.aiError = "";
       const inp = document.getElementById("searchInput");
       inp.value = "";
       document.getElementById("clearSearchBtn").classList.add("hidden");
@@ -1601,26 +1564,38 @@
     }
 
     function applyQuickSearch(term) {
+      cancelPendingAiCall();
       state.search = term;
+      const key = term.trim().toLowerCase();
+      state.aiResult = aiMemoryCache[key] || null;
+      state.aiQueryKey = state.aiResult ? key : "";
+      state.aiError = "";
       document.getElementById("searchInput").value = term;
       document.getElementById("clearSearchBtn").classList.remove("hidden");
       addRecentSearch(term);
-      renderCatalogue();
+      renderCatalogue(false);
       document.getElementById("resultsAnchor").scrollIntoView({ behavior: "smooth", block: "start" });
     }
 
     // =========================================================================
-    // 8. RENDER CATALOGUE WITH SMART RELEVANCE RANKING & FALLBACK
+    // 8. RENDER CATALOGUE WITH LOCAL FUZZY + HYBRID GEMINI AI RELEVANCE RANKING
     // =========================================================================
-    function renderCatalogue() {
+    function renderCatalogue(isVoiceTrigger = false) {
       const baseFiltered = filterPartsExcluding(null).filter(p => !state.inStockOnly || p.inStock);
-      const hasSearch = !!state.search.trim();
+      const trimmedSearch = state.search.trim();
+      const hasSearch = !!trimmedSearch;
+      const queryKey = trimmedSearch.toLowerCase();
       const queryInfo = analyzeSearchQuery(state.search);
+
+      const activeAiData = (hasSearch && state.aiQueryKey === queryKey && state.aiResult) ? state.aiResult : null;
+      const isAiLoadingForQuery = hasSearch && state.aiQueryKey === queryKey && state.aiLoading;
 
       let oldAliasBannerNote = "";
       let usedPartialFallback = false;
       let usedFuzzyMatch = false;
+      let usedGeminiAiResults = false;
       let finalResults = [];
+      let localFullCount = 0;
 
       if (!hasSearch) {
         finalResults = baseFiltered.map(part => ({ part, oldAliasHit: false, score: 100 }));
@@ -1633,37 +1608,110 @@
           return { part, ...res };
         });
 
-        // Prefer full matches first (all meaningful words matched via exact/synonym/fuzzy)
         const fullMatches = scored.filter(x => x.fullMatch);
-        if (fullMatches.length > 0) {
-          finalResults = fullMatches.sort((a, b) => b.score - a.score);
-        } else {
-          // Smart Partial Relevance Fallback (e.g. extra word didn't exist -> still show best matching parts!)
-          const partialMatches = scored.filter(x => x.matched && x.matchedGroups >= Math.max(1, Math.ceil(x.totalGroups * 0.5)));
-          if (partialMatches.length > 0) {
-            usedPartialFallback = true;
-            finalResults = partialMatches.sort((a, b) => b.score - a.score);
+        localFullCount = fullMatches.length;
+
+        if (activeAiData) {
+          // Combine Real Gemini AI understanding with local scores so the exact OEM part rises to #1!
+          const aiScored = baseFiltered
+            .map(part => {
+              const aiRes = scorePartAgainstAiResult(part, activeAiData);
+              const locRes = scored.find(s => s.part.partNo === part.partNo);
+              const combined = (aiRes.matched ? aiRes.score : 0) + (locRes && locRes.fullMatch ? locRes.score * 0.5 : 0);
+              return {
+                part,
+                oldAliasHit: !!(locRes && locRes.oldAliasHit),
+                fuzzyHit: !!(locRes && locRes.fuzzyHit),
+                matched: aiRes.matched || !!(locRes && locRes.fullMatch),
+                score: combined
+              };
+            })
+            .filter(x => x.matched)
+            .sort((a, b) => b.score - a.score);
+
+          if (aiScored.length > 0) {
+            usedGeminiAiResults = true;
+            finalResults = aiScored;
           }
         }
-        usedFuzzyMatch = finalResults.some(x => x.fuzzyHit);
+
+        if (!usedGeminiAiResults) {
+          if (fullMatches.length > 0) {
+            finalResults = fullMatches.sort((a, b) => b.score - a.score);
+          } else {
+            const partialMatches = scored.filter(x => x.matched && x.matchedGroups >= Math.max(1, Math.ceil(x.totalGroups * 0.5)));
+            if (partialMatches.length > 0) {
+              usedPartialFallback = true;
+              finalResults = partialMatches.sort((a, b) => b.score - a.score);
+            }
+          }
+          usedFuzzyMatch = finalResults.some(x => x.fuzzyHit);
+        }
+
+        // Automatically call Hybrid Real Gemini AI if local search didn't find a strong full match!
+        if (!activeAiData && !isAiLoadingForQuery && !oldAliasBannerNote) {
+          scheduleAutoGeminiIfNeeded(trimmedSearch, localFullCount, finalResults.length, isVoiceTrigger);
+        }
       }
 
-      // Update Smart AI Insight Bar
+      // Update Smart Local + Hybrid Gemini AI Insight Bar
       const aiBar = document.getElementById("aiInsightBar");
+      const aiIcon = document.getElementById("aiInsightIcon");
       const aiTxt = document.getElementById("aiInsightText");
-      if (oldAliasBannerNote) {
-        aiTxt.textContent = `🔁 ${oldAliasBannerNote}`;
+      const askInlineBtn = document.getElementById("askGeminiInlineBtn");
+
+      aiBar.classList.remove("bg-indigo-50", "border-indigo-200", "text-indigo-950", "bg-violet-50", "border-violet-300", "text-violet-950");
+
+      if (isAiLoadingForQuery) {
+        aiBar.classList.add("bg-violet-50", "border-violet-300", "text-violet-950");
+        aiIcon.textContent = "✨";
+        aiTxt.textContent = t("aiThinking");
+        askInlineBtn.classList.add("hidden");
+        aiBar.classList.remove("hidden");
+      } else if (oldAliasBannerNote) {
+        aiBar.classList.add("bg-indigo-50", "border-indigo-200", "text-indigo-950");
+        aiIcon.textContent = "🔁";
+        aiTxt.textContent = oldAliasBannerNote;
+        askInlineBtn.classList.add("hidden");
+        aiBar.classList.remove("hidden");
+      } else if (activeAiData) {
+        aiBar.classList.add("bg-violet-50", "border-violet-300", "text-violet-950");
+        aiIcon.textContent = "✨";
+        const exp = state.lang === "hi"
+          ? (activeAiData.explanationHi || activeAiData.explanationEn || "")
+          : (activeAiData.explanationEn || activeAiData.explanationHi || "");
+        const kwText = (activeAiData.keywords || []).slice(0, 3).join(", ");
+        const vehText = activeAiData.vehicle ? ` • ${activeAiData.vehicle}` : "";
+        aiTxt.textContent = exp
+          ? `${t("aiBadgePrefix")} ${exp} (${kwText}${vehText})`
+          : `${t("aiBadgePrefix")} ${kwText}${vehText}`;
+        if (!usedGeminiAiResults && finalResults.length === 0) {
+          aiTxt.textContent += ` — ${t("aiNoMatchNote")}`;
+        }
+        askInlineBtn.classList.add("hidden");
         aiBar.classList.remove("hidden");
       } else if (hasSearch && finalResults.length > 0 && (queryInfo.notes.length > 0 || usedFuzzyMatch || usedPartialFallback)) {
+        aiBar.classList.add("bg-indigo-50", "border-indigo-200", "text-indigo-950");
+        aiIcon.textContent = "🤖";
         const partsNote = [];
         if (queryInfo.notes.length > 0) partsNote.push(queryInfo.notes.slice(0, 3).join(" • "));
         if (usedFuzzyMatch && queryInfo.notes.length === 0) {
           partsNote.push(state.lang === "hi" ? "गलत स्पेलिंग/उच्चारण से सही पार्ट पकड़ा" : "Auto-corrected spelling / phonetic match");
         }
         if (usedPartialFallback) {
-          partsNote.push(state.lang === "hi" ? "सबसे नज़दीकी मैच दिखाए गए हैं" : "Showing closest Smart AI matches");
+          partsNote.push(state.lang === "hi" ? "सबसे नज़दीकी मैच दिखाए गए हैं" : "Showing closest Local AI matches");
         }
         aiTxt.textContent = (state.lang === "hi" ? "स्मार्ट गैरेज AI ने समझा: " : "Smart Garage AI understood: ") + partsNote.join(" | ");
+        askInlineBtn.classList.toggle("hidden", isLikelyPartNumber(trimmedSearch));
+        aiBar.classList.remove("hidden");
+      } else if (hasSearch && trimmedSearch.length >= 3 && !isLikelyPartNumber(trimmedSearch) && finalResults.length > 0) {
+        // Subtle 1-tap Gemini AI helper if mechanic wants deeper understanding
+        aiBar.classList.add("bg-indigo-50", "border-indigo-200", "text-indigo-950");
+        aiIcon.textContent = "✨";
+        aiTxt.textContent = state.lang === "hi"
+          ? "सही पार्ट नहीं दिखा? Real Gemini AI से देसी नाम समझवाएँ:"
+          : "Need smarter match? Let Real Gemini AI translate your garage phrase:";
+        askInlineBtn.classList.remove("hidden");
         aiBar.classList.remove("hidden");
       } else {
         aiBar.classList.add("hidden");
@@ -1677,6 +1725,10 @@
 
       const grid = document.getElementById("partsGrid");
       const noRes = document.getElementById("noResultsBox");
+      const noResAiBtn = document.getElementById("noResultsAskAiBtn");
+      if (noResAiBtn) {
+        noResAiBtn.classList.toggle("hidden", !hasSearch || isAiLoadingForQuery || isLikelyPartNumber(trimmedSearch));
+      }
 
       if (finalResults.length === 0) {
         grid.innerHTML = "";
@@ -2052,11 +2104,16 @@
 
     function simulateVoicePhrase(phrase) {
       stopVoiceSearch();
+      cancelPendingAiCall();
       state.search = phrase;
+      const key = phrase.trim().toLowerCase();
+      state.aiResult = aiMemoryCache[key] || null;
+      state.aiQueryKey = state.aiResult ? key : "";
+      state.aiError = "";
       document.getElementById("searchInput").value = phrase;
       document.getElementById("clearSearchBtn").classList.remove("hidden");
       addRecentSearch(phrase);
-      renderCatalogue();
+      renderCatalogue(true);
       showToast(`🎙️ "${phrase}"`);
       document.getElementById("resultsAnchor").scrollIntoView({ behavior: "smooth", block: "start" });
     }
