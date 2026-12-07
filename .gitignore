@@ -2,15 +2,14 @@
 *.xls
 *.csv
 Hero_Stock.xlsx
-10 pcs for web.xlsx
-parts_cache.json
-__pycache__/
-Setup_Git.bat
-*.log
-*.bak
-test_report.txt
-part_aliases.json
 TVS_Stock.xlsx
 Honda_Stock.xlsx
-*.pyc
+10 pcs for web.xlsx
+parts_cache.json
+test_report.txt
 excel_skipped_rows.txt
+hero_api_probe.txt
+check_hero_api.py
+__pycache__/
+*.pyc
+Setup_Git.bat

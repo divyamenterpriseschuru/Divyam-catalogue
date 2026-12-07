@@ -1026,6 +1026,9 @@
         for (const bs of ["BS3", "BS4", "BS6"]) {
           if (new RegExp("\\b" + bs + "\\b", "i").test(text)) normsSet.add(bs);
         }
+        if (/\b(BS[\s\-]*VI|OBD[\s\-]*2)\b/i.test(text)) normsSet.add("BS6");
+        if (/\bBS[\s\-]*IV\b/i.test(text)) normsSet.add("BS4");
+        if (/\bBS[\s\-]*III\b/i.test(text)) normsSet.add("BS3");
       });
 
       const ccOrder = ["100cc", "110cc", "125cc", "150cc", "160cc", "200cc+"];
@@ -1046,7 +1049,7 @@
 
       const brand = raw.brand || "Hero";
       const partNo = String(raw.partNo || "").trim();
-      const hasValidImg = raw.imageUrl && /^https?:\/\//i.test(raw.imageUrl) && !/ecatalogue\.heromotocorp\.biz:8080|placehold\.co/i.test(raw.imageUrl);
+      const hasValidImg = raw.imageUrl && /^(https?:\/\/|photos\/)/i.test(raw.imageUrl) && !/ecatalogue\.heromotocorp\.biz:8080|placehold\.co/i.test(raw.imageUrl);
       const imageUrl = hasValidImg ? raw.imageUrl : makeOfflinePlaceholder(brand, partNo);
 
       const normalized = {
