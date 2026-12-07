@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
   <meta name="theme-color" content="#b91c1c" />
-  <meta name="description" content="Divyam Enterprises, Churu — Hero, TVS & Honda Genuine Spare Parts Digital E-Catalogue with Hindi/English Switch, Smart Garage Fuzzy AI Search & WhatsApp Ordering." />
+  <meta name="description" content="Divyam Enterprises, Churu — Hero, TVS & Honda Genuine Spare Parts Digital E-Catalogue with Hindi/English Switch, Smart 7-Layer Filter, Hybrid Gemini AI Search & WhatsApp Ordering." />
   <title>Divyam Enterprises Churu — Genuine Spare Parts E-Catalogue</title>
 
   <!-- Tailwind CSS CDN -->
@@ -70,12 +70,11 @@
 <body class="bg-slate-100 text-slate-900 min-h-screen pb-24 md:pb-10 antialiased">
 
   <!-- ======================================================================= -->
-  <!-- TOP STICKY HEADER: Shop Branding, Last Updated, Hindi/EN Switch, Share  -->
+  <!-- TOP STICKY HEADER                                                       -->
   <!-- ======================================================================= -->
   <header class="sticky top-0 z-40 bg-slate-900 text-white shadow-lg border-b border-slate-800">
     <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2.5">
       <div class="flex items-center justify-between gap-2">
-        <!-- Shop Identity -->
         <div class="flex items-center gap-2.5 min-w-0">
           <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-gradient-to-br from-brand-600 to-brand-800 flex items-center justify-center shadow-md shrink-0 border border-brand-500/40">
             <span class="font-extrabold text-lg sm:text-xl tracking-tight text-white">DE</span>
@@ -93,7 +92,6 @@
           </div>
         </div>
 
-        <!-- Header Actions: Language Switch + Desktop Parchi + Share -->
         <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
           <button
             id="langToggleBtn"
@@ -134,12 +132,12 @@
   <!-- ======================================================================= -->
   <main class="max-w-7xl mx-auto px-3 sm:px-6 pt-3 sm:pt-5 space-y-3.5">
 
-    <!-- UPGRADED SMART AI DEMO BANNER -->
+    <!-- STANDALONE DEMO NOTICE (Auto-hides when real data.js is loaded) -->
     <div id="demoNoticeBanner" class="bg-emerald-50 border border-emerald-300 rounded-2xl px-3.5 py-2.5 flex items-start sm:items-center justify-between gap-2 text-xs sm:text-sm text-emerald-950 shadow-sm">
       <div class="flex items-start sm:items-center gap-2">
         <span class="text-base shrink-0">✨</span>
         <p class="font-medium leading-snug">
-          <strong class="font-bold">Hybrid Real Gemini AI + Local Fuzzy AI Active:</strong> अब बोलकर या लिखकर कोई भी देसी/पहेली जैसा नाम टेस्ट करें — जैसे <strong>धुआं रोकने वाली वाल्व रबर</strong>, <strong>chain set</strong>, <strong>garari set</strong> या <strong>टाइमिंग वाली छोटी गुल्ली</strong>!
+          <strong class="font-bold">Demo Mode (10 Sample Parts):</strong> Real <code>data.js</code> load hote hi yeh banner apne-आप छुप जाएगा और आपकी दुकान के असली पार्ट्स दिखेंगे।
         </p>
       </div>
       <button type="button" onclick="document.getElementById('demoNoticeBanner').classList.add('hidden')" class="text-emerald-700 hover:text-emerald-950 font-bold px-2 py-0.5 rounded-lg shrink-0">✕</button>
@@ -194,7 +192,7 @@
             id="askGeminiInlineBtn"
             type="button"
             onclick="requestGeminiManual()"
-            class="hidden px-2.5 py-1 rounded-lg bg-violet-600 hover:bg-violet-700 text-white font-bold text-xs shadow-xs transition active:scale-95"
+            class="hidden px-2.5 py-1 rounded-lg bg-violet-600 hover:bg-violet-700 text-white font-bold text-xs shadow-sm transition active:scale-95"
           >
             ✨ <span data-i18n="askAiBtn">Ask Gemini AI</span>
           </button>
@@ -202,17 +200,17 @@
         </div>
       </div>
 
-      <!-- 1-Touch Quick Chips (Including Messy Mechanic Terms!) -->
+      <!-- 1-Touch Quick Chips -->
       <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5">
         <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400 shrink-0" data-i18n="quickChips">Quick:</span>
         <button type="button" onclick="applyQuickSearch('chain set')" class="shrink-0 px-3 py-1.5 rounded-full bg-slate-100 hover:bg-brand-50 hover:text-brand-700 border border-slate-200 text-xs font-bold text-slate-700 transition active:scale-95">⛓️ chain set</button>
         <button type="button" onclick="applyQuickSearch('garari set')" class="shrink-0 px-3 py-1.5 rounded-full bg-slate-100 hover:bg-brand-50 hover:text-brand-700 border border-slate-200 text-xs font-bold text-slate-700 transition active:scale-95">⚙️ garari set</button>
-        <button type="button" onclick="applyQuickSearch('splndr klch')" class="shrink-0 px-3 py-1.5 rounded-full bg-slate-100 hover:bg-brand-50 hover:text-brand-700 border border-slate-200 text-xs font-bold text-slate-700 transition active:scale-95">🔧 splndr klch</button>
-        <button type="button" onclick="applyQuickSearch('brek ledar')" class="shrink-0 px-3 py-1.5 rounded-full bg-slate-100 hover:bg-brand-50 hover:text-brand-700 border border-slate-200 text-xs font-bold text-slate-700 transition active:scale-95">🛑 brek ledar</button>
-        <button type="button" onclick="applyQuickSearch('hawa filter')" class="shrink-0 px-3 py-1.5 rounded-full bg-slate-100 hover:bg-brand-50 hover:text-brand-700 border border-slate-200 text-xs font-bold text-slate-700 transition active:scale-95">💨 hawa filter</button>
-        <button type="button" onclick="applyQuickSearch('valv rabar')" class="shrink-0 px-3 py-1.5 rounded-full bg-slate-100 hover:bg-brand-50 hover:text-brand-700 border border-slate-200 text-xs font-bold text-slate-700 transition active:scale-95">🛢️ valv rabar</button>
-        <button type="button" onclick="applyQuickSearch('goli')" class="shrink-0 px-3 py-1.5 rounded-full bg-slate-100 hover:bg-brand-50 hover:text-brand-700 border border-slate-200 text-xs font-bold text-slate-700 transition active:scale-95">⚪ goli / gulli</button>
-        <button type="button" onclick="applyQuickSearch('22311-107-000')" class="shrink-0 px-3 py-1.5 rounded-full bg-amber-50 hover:bg-amber-100 border border-amber-300 text-xs font-bold text-amber-800 transition active:scale-95">🔁 Old No. Test</button>
+        <button type="button" onclick="applyQuickSearch('clutch plate')" class="shrink-0 px-3 py-1.5 rounded-full bg-slate-100 hover:bg-brand-50 hover:text-brand-700 border border-slate-200 text-xs font-bold text-slate-700 transition active:scale-95">🔧 clutch plate</button>
+        <button type="button" onclick="applyQuickSearch('brake shoe')" class="shrink-0 px-3 py-1.5 rounded-full bg-slate-100 hover:bg-brand-50 hover:text-brand-700 border border-slate-200 text-xs font-bold text-slate-700 transition active:scale-95">🛑 brake shoe</button>
+        <button type="button" onclick="applyQuickSearch('air filter')" class="shrink-0 px-3 py-1.5 rounded-full bg-slate-100 hover:bg-brand-50 hover:text-brand-700 border border-slate-200 text-xs font-bold text-slate-700 transition active:scale-95">💨 air filter</button>
+        <button type="button" onclick="applyQuickSearch('oil seal')" class="shrink-0 px-3 py-1.5 rounded-full bg-slate-100 hover:bg-brand-50 hover:text-brand-700 border border-slate-200 text-xs font-bold text-slate-700 transition active:scale-95">🛢️ oil seal</button>
+        <button type="button" onclick="applyQuickSearch('valve seal')" class="shrink-0 px-3 py-1.5 rounded-full bg-slate-100 hover:bg-brand-50 hover:text-brand-700 border border-slate-200 text-xs font-bold text-slate-700 transition active:scale-95">🔴 valve seal</button>
+        <button type="button" onclick="applyQuickSearch('gulli')" class="shrink-0 px-3 py-1.5 rounded-full bg-slate-100 hover:bg-brand-50 hover:text-brand-700 border border-slate-200 text-xs font-bold text-slate-700 transition active:scale-95">⚪ gulli / goli</button>
       </div>
 
       <!-- Recent Searches & Saved Bike Bar -->
@@ -244,42 +242,86 @@
     </section>
 
     <!-- ===================================================================== -->
-    <!-- 8-LAYER COLLAPSIBLE "FILTER-IN-FILTER" PANEL                          -->
+    <!-- CLEAN 7-LAYER SMART "FILTER-IN-FILTER" PANEL (ZERO GHOST BUGS!)       -->
     <!-- ===================================================================== -->
     <section id="filterSection" class="bg-white rounded-2xl shadow-md border border-slate-200 p-3 sm:p-4 space-y-3">
+
+      <!-- Primary Row: Always visible on both Mobile and Laptop -->
       <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
         <div>
-          <label for="filterCompany" class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1" data-i18n="fCompany">1. Company</label>
+          <label for="filterCompany" class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1" data-i18n="fCompany">Company</label>
           <select id="filterCompany" onchange="onFilterChange('company')" class="w-full px-3 py-2.5 rounded-xl bg-slate-50 border border-slate-300 focus:border-brand-600 focus:bg-white text-sm font-bold text-slate-900 focus:outline-none">
-            <option value="">All Companies (Hero / TVS / Honda)</option>
+            <option value="">All Companies</option>
           </select>
         </div>
 
         <div>
-          <label for="filterVehicleType" class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1" data-i18n="fVehicleType">2. Bike / Scooty</label>
+          <label for="filterVehicleType" class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1" data-i18n="fVehicleType">Bike / Scooty</label>
           <select id="filterVehicleType" onchange="onFilterChange('vehicleType')" class="w-full px-3 py-2.5 rounded-xl bg-slate-50 border border-slate-300 focus:border-brand-600 focus:bg-white text-sm font-bold text-slate-900 focus:outline-none">
             <option value="">All (Bike &amp; Scooty)</option>
           </select>
         </div>
 
         <div>
-          <label for="filterModel" class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1" data-i18n="fModel">5. Vehicle Model</label>
+          <label for="filterModel" class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1" data-i18n="fModel">Vehicle Model</label>
           <select id="filterModel" onchange="onFilterChange('model')" class="w-full px-3 py-2.5 rounded-xl bg-slate-50 border border-slate-300 focus:border-brand-600 focus:bg-white text-sm font-bold text-slate-900 focus:outline-none">
             <option value="">All Models</option>
           </select>
         </div>
       </div>
 
-      <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+      <!-- Secondary Row: Always visible on Laptop/Desktop (md:block), Collapsible on Mobile -->
+      <div id="moreFiltersPanel" class="hidden md:block pt-2.5 border-t border-slate-100 space-y-2.5">
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-2.5">
+          <div>
+            <label for="filterBS" class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1" data-i18n="fBS">BS Model</label>
+            <select id="filterBS" onchange="onFilterChange('bs')" class="w-full px-3 py-2.5 rounded-xl bg-slate-50 border border-slate-300 focus:border-brand-600 focus:bg-white text-sm font-bold text-slate-900 focus:outline-none">
+              <option value="">All BS (BS3 / BS4 / BS6)</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="filterCC" class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1" data-i18n="fCC">Engine CC</label>
+            <select id="filterCC" onchange="onFilterChange('cc')" class="w-full px-3 py-2.5 rounded-xl bg-slate-50 border border-slate-300 focus:border-brand-600 focus:bg-white text-sm font-bold text-slate-900 focus:outline-none">
+              <option value="">All CC</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="filterYear" class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1" data-i18n="fYear">Mfg. Year</label>
+            <select id="filterYear" onchange="onFilterChange('year')" class="w-full px-3 py-2.5 rounded-xl bg-slate-50 border border-slate-300 focus:border-brand-600 focus:bg-white text-sm font-bold text-slate-900 focus:outline-none">
+              <option value="">All Years</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="filterCategory" class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1" data-i18n="fCategory">Engine / Body</label>
+            <select id="filterCategory" onchange="onFilterChange('category')" class="w-full px-3 py-2.5 rounded-xl bg-slate-50 border border-slate-300 focus:border-brand-600 focus:bg-white text-sm font-bold text-slate-900 focus:outline-none">
+              <option value="">All Categories</option>
+            </select>
+          </div>
+        </div>
+
+        <label class="inline-flex items-center gap-2.5 px-3 py-2 rounded-xl bg-blue-50 border border-blue-200 cursor-pointer select-none">
+          <input id="includeUniversalToggle" type="checkbox" checked onchange="onUniversalToggleChange()" class="w-4 h-4 accent-brand-600 rounded" />
+          <span class="text-xs sm:text-sm font-semibold text-blue-950" data-i18n="includeUniversal">
+            Include Universal Parts (Nuts, Bolts, Seals &amp; Pins) below exact model matches
+          </span>
+        </label>
+      </div>
+
+      <!-- Filter Controls Strip -->
+      <div class="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-slate-100">
         <div class="flex flex-wrap items-center gap-2">
+          <!-- Mobile-only More Filters Button -->
           <button
             id="moreFiltersToggleBtn"
             type="button"
             onclick="toggleMoreFilters()"
-            class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-bold shadow-sm transition active:scale-95"
+            class="md:hidden inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold shadow-sm transition active:scale-95"
           >
             <span>🎛️</span>
-            <span id="moreFiltersBtnLabel" data-i18n="moreFilters">+ More Filters (BS / CC / Year / Type)</span>
+            <span id="moreFiltersBtnLabel" data-i18n="moreFilters">+ More Filters (BS / CC / Year / Category)</span>
             <span id="hiddenFilterCountBadge" class="hidden px-1.5 py-0.5 rounded-full bg-brand-500 text-white text-[10px] font-extrabold">0</span>
           </button>
 
@@ -314,54 +356,15 @@
           <span data-i18n="resetFilters">Reset Filters</span>
         </button>
       </div>
-
-      <div id="moreFiltersPanel" class="hidden pt-3 border-t border-slate-200 space-y-3">
-        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-          <div>
-            <label for="filterBS" class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1" data-i18n="fBS">3. BS Model</label>
-            <select id="filterBS" onchange="onFilterChange('bs')" class="w-full px-3 py-2.5 rounded-xl bg-slate-50 border border-slate-300 focus:border-brand-600 text-sm font-bold text-slate-900 focus:outline-none">
-              <option value="">All BS (BS3 / BS4 / BS6)</option>
-            </select>
-          </div>
-
-          <div>
-            <label for="filterCC" class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1" data-i18n="fCC">4. Engine CC</label>
-            <select id="filterCC" onchange="onFilterChange('cc')" class="w-full px-3 py-2.5 rounded-xl bg-slate-50 border border-slate-300 focus:border-brand-600 text-sm font-bold text-slate-900 focus:outline-none">
-              <option value="">All CC</option>
-            </select>
-          </div>
-
-          <div>
-            <label for="filterYear" class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1" data-i18n="fYear">6. Mfg. Year</label>
-            <select id="filterYear" onchange="onFilterChange('year')" class="w-full px-3 py-2.5 rounded-xl bg-slate-50 border border-slate-300 focus:border-brand-600 text-sm font-bold text-slate-900 focus:outline-none">
-              <option value="">All Years</option>
-            </select>
-          </div>
-
-          <div>
-            <label for="filterCategory" class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1" data-i18n="fCategory">7. Engine / Body</label>
-            <select id="filterCategory" onchange="onFilterChange('category')" class="w-full px-3 py-2.5 rounded-xl bg-slate-50 border border-slate-300 focus:border-brand-600 text-sm font-bold text-slate-900 focus:outline-none">
-              <option value="">All Categories</option>
-            </select>
-          </div>
-        </div>
-
-        <label class="inline-flex items-center gap-2.5 px-3 py-2 rounded-xl bg-blue-50 border border-blue-200 cursor-pointer select-none">
-          <input id="includeUniversalToggle" type="checkbox" checked onchange="renderCatalogue()" class="w-4 h-4 accent-brand-600 rounded" />
-          <span class="text-xs sm:text-sm font-semibold text-blue-950" data-i18n="includeUniversal">
-            Include Universal Parts (Nuts, Bolts, Seals &amp; Pins) when filtering by Year/Model
-          </span>
-        </label>
-      </div>
     </section>
 
     <!-- ===================================================================== -->
     <!-- RESULTS COUNT BAR & ACTIVE FILTER CHIPS                               -->
     <!-- ===================================================================== -->
     <div id="resultsAnchor" class="flex flex-wrap items-center justify-between gap-2 px-1">
-      <div class="flex items-center gap-2">
+      <div class="flex items-center gap-2 flex-wrap">
         <span id="resultsCountBadge" class="px-3 py-1 rounded-full bg-slate-900 text-white text-xs sm:text-sm font-extrabold shadow-sm">
-          10 Parts Found
+          0 Parts Found
         </span>
         <span id="inStockSummaryText" class="text-xs sm:text-sm font-semibold text-slate-600"></span>
       </div>
@@ -369,12 +372,23 @@
     </div>
 
     <!-- ===================================================================== -->
-    <!-- PARTS GRID                                                            -->
+    <!-- PARTS GRID + FAST PAGINATION                                          -->
     <!-- ===================================================================== -->
     <section id="partsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-4"></section>
 
+    <div id="loadMoreContainer" class="hidden pt-2 text-center">
+      <button
+        id="loadMoreBtn"
+        type="button"
+        onclick="loadMoreParts()"
+        class="inline-flex items-center gap-2 px-6 py-3 rounded-2xl bg-slate-900 hover:bg-brand-600 text-white font-extrabold text-sm sm:text-base shadow-md transition active:scale-95"
+      >
+        Load More Parts
+      </button>
+    </div>
+
     <!-- ===================================================================== -->
-    <!-- ZERO RESULTS SMART WHATSAPP RECOVERY BOX                              -->
+    <!-- ZERO RESULTS SMART RECOVERY + WHATSAPP BOX                            -->
     <!-- ===================================================================== -->
     <section id="noResultsBox" class="hidden bg-white rounded-2xl border-2 border-dashed border-slate-300 p-6 sm:p-10 text-center space-y-4 shadow-sm">
       <div class="text-5xl">🔎</div>
@@ -384,6 +398,19 @@
           Try clearing filters, or ask directly on Divyam Enterprises WhatsApp — we will check counter stock for you!
         </p>
       </div>
+
+      <!-- Smart cross-vehicle recovery banner if search exists in other vehicles -->
+      <div id="noResultsFilterHintBox" class="hidden">
+        <button
+          id="noResultsFilterHintBtn"
+          type="button"
+          onclick="clearVehicleFiltersKeepSearch()"
+          class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-amber-500 hover:bg-amber-600 text-white font-extrabold text-sm sm:text-base shadow-md transition active:scale-95"
+        >
+          🔍 Search Across All Vehicles
+        </button>
+      </div>
+
       <div class="flex flex-wrap items-center justify-center gap-3 pt-1">
         <button
           id="noResultsAskAiBtn"
@@ -456,7 +483,7 @@
   </button>
 
   <!-- MECHANIC PARCHI SLIDE-OVER DRAWER -->
-  <div id="parchiBackdrop" onclick="closeParchiDrawer()" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs transition-opacity"></div>
+  <div id="parchiBackdrop" onclick="closeParchiDrawer()" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm transition-opacity"></div>
   <aside id="parchiDrawer" class="fixed top-0 right-0 bottom-0 z-50 w-full max-w-md bg-white shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
     <div class="px-4 py-3.5 bg-slate-900 text-white flex items-center justify-between">
       <div>
@@ -498,7 +525,7 @@
   </aside>
 
   <!-- VOICE AI LISTENING MODAL -->
-  <div id="voiceModal" class="hidden fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-xs flex items-center justify-center p-4">
+  <div id="voiceModal" class="hidden fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-white rounded-3xl max-w-md w-full p-6 text-center space-y-4 shadow-2xl border border-slate-200">
       <div id="voiceModalIcon" class="w-20 h-20 mx-auto rounded-full bg-brand-600 text-white text-4xl flex items-center justify-center mic-listening">
         🎙️
@@ -506,7 +533,7 @@
       <div class="space-y-1">
         <h3 id="voiceModalTitle" class="text-lg font-extrabold text-slate-900">Listening... Speak Part Name</h3>
         <p id="voiceModalSubtitle" class="text-sm text-slate-600">
-          Speak in Hindi, English, or Local Garage language — e.g. "सुपर चेन सेट दिखाओ" or "एक्टिवा ब्रेक लेदर"
+          Speak in Hindi, English, or Local Garage language — e.g. "सुपर चेन सेट दिखाओ" or "धुआं रोकने वाली वाल्व रबर"
         </p>
       </div>
 
@@ -528,7 +555,7 @@
   </div>
 
   <!-- OFFICIAL PART PHOTO ZOOM MODAL -->
-  <div id="imageZoomModal" onclick="closeImageZoom()" class="hidden fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-xs flex items-center justify-center p-4">
+  <div id="imageZoomModal" onclick="closeImageZoom()" class="hidden fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-4">
     <div onclick="event.stopPropagation()" class="bg-white rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl">
       <div class="px-4 py-3 bg-slate-900 text-white flex items-center justify-between gap-2">
         <div class="min-w-0">
@@ -550,21 +577,72 @@
     </div>
   </div>
 
-  <!-- Optional live external data.js -->
-  <script src="data.js" onerror="/* Standalone preview mode uses built-in 10 sample parts */"></script>
+  <!-- External Live Tally Data -->
+  <script src="data.js" onerror="/* Standalone preview mode uses built-in sample parts */"></script>
 
   <!-- ======================================================================= -->
-  <!-- APPLICATION JAVASCRIPT ENGINE (WITH SMART FUZZY + PHONETIC AI v2)       -->
+  <!-- APPLICATION JAVASCRIPT ENGINE (CLEAN 7-LAYER CASCADE + HYBRID AI)       -->
   <!-- ======================================================================= -->
   <script>
     const SHOP_CONFIG = {
       shopName: "Divyam Enterprises",
       location: "Churu, Rajasthan",
       whatsappPhone: "919588905289",
-      whatsappBaseUrl: "https://wa.me/919588905289",
       aiWorkerUrl: "https://divyam-garage-ai.divyamenterpriseschuru.workers.dev",
       liveUrl: "https://divyamenterpriseschuru.github.io/Divyam-catalogue/"
     };
+
+    const PAGE_SIZE = 36;
+
+    // Built-in Vehicle Knowledge Base so even partial data.js entries get 100% accurate filters & years
+    const VEHICLE_KB = [
+      { re: /\bsplendor\s*\+\s*xtec\b|\bsplendor\s*plus\s*xtec\b/i, model: "Splendor+ Xtec", brand: "Hero", type: "Bike", ccs: ["100cc"], norms: ["BS6"], years: [2022, 2026] },
+      { re: /\bsuper\s*splendor\s*xtec\b|\bsup\.?\s*splendor\s*xtec\b/i, model: "Super Splendor Xtec", brand: "Hero", type: "Bike", ccs: ["125cc"], norms: ["BS6"], years: [2023, 2026] },
+      { re: /\bsuper\s*splendor\b|\bsup\.?\s*splendor\b|\bsuper\s*spl\b/i, model: "Super Splendor", brand: "Hero", type: "Bike", ccs: ["125cc"], norms: ["BS3", "BS4", "BS6"], years: [2005, 2026] },
+      { re: /\bsplendor\s*ismart\b|\bismart\s*110\b/i, model: "Splendor iSmart", brand: "Hero", type: "Bike", ccs: ["110cc"], norms: ["BS4", "BS6"], years: [2016, 2023] },
+      { re: /\bsplendor\s*pro\b/i, model: "Splendor Pro", brand: "Hero", type: "Bike", ccs: ["100cc"], norms: ["BS3", "BS4"], years: [2010, 2018] },
+      { re: /\bsplendor\s*nxg\b/i, model: "Splendor NXG", brand: "Hero", type: "Bike", ccs: ["100cc"], norms: ["BS3", "BS4"], years: [2007, 2015] },
+      { re: /\bsplendor\s*\+|\bsplendor\s*plus\b|\bsplendor\b/i, model: "Splendor+", brand: "Hero", type: "Bike", ccs: ["100cc"], norms: ["BS3", "BS4", "BS6"], years: [2005, 2026] },
+      { re: /\bhf\s*100\b/i, model: "HF 100", brand: "Hero", type: "Bike", ccs: ["100cc"], norms: ["BS6"], years: [2021, 2026] },
+      { re: /\bhf\s*deluxe\b|\bcd\s*deluxe\b/i, model: "HF Deluxe", brand: "Hero", type: "Bike", ccs: ["100cc"], norms: ["BS3", "BS4", "BS6"], years: [2006, 2026] },
+      { re: /\bhf\s*dawn\b|\bcd\s*dawn\b|\bcd\s*100\b/i, model: "HF Dawn / CD 100", brand: "Hero", type: "Bike", ccs: ["100cc"], norms: ["BS3", "BS4"], years: [2005, 2019] },
+      { re: /\bpassion\s*\+|\bpassion\s*plus\b/i, model: "Passion+", brand: "Hero", type: "Bike", ccs: ["100cc"], norms: ["BS3", "BS4", "BS6"], years: [2006, 2026] },
+      { re: /\bpassion\s*xtec\b/i, model: "Passion Xtec", brand: "Hero", type: "Bike", ccs: ["110cc"], norms: ["BS6"], years: [2022, 2026] },
+      { re: /\bpassion\s*xpro\b|\bpassion\s*x\s*pro\b/i, model: "Passion XPro", brand: "Hero", type: "Bike", ccs: ["110cc"], norms: ["BS3", "BS4"], years: [2012, 2019] },
+      { re: /\bpassion\s*pro\b|\bpassion\b/i, model: "Passion Pro", brand: "Hero", type: "Bike", ccs: ["100cc", "110cc"], norms: ["BS3", "BS4", "BS6"], years: [2008, 2024] },
+      { re: /\bglamour\s*xtec\b/i, model: "Glamour Xtec", brand: "Hero", type: "Bike", ccs: ["125cc"], norms: ["BS6"], years: [2021, 2026] },
+      { re: /\bglamour\b/i, model: "Glamour", brand: "Hero", type: "Bike", ccs: ["125cc"], norms: ["BS3", "BS4", "BS6"], years: [2006, 2026] },
+      { re: /\bxtreme\s*125\w*\b/i, model: "Xtreme 125R", brand: "Hero", type: "Bike", ccs: ["125cc"], norms: ["BS6"], years: [2024, 2026] },
+      { re: /\bxtreme\s*160\w*\b/i, model: "Xtreme 160R", brand: "Hero", type: "Bike", ccs: ["160cc"], norms: ["BS6"], years: [2020, 2026] },
+      { re: /\bxtreme\s*200\w*\b|\bxtreme\s*250\w*\b/i, model: "Xtreme 200 / 250", brand: "Hero", type: "Bike", ccs: ["200cc+"], norms: ["BS4", "BS6"], years: [2018, 2026] },
+      { re: /\bxtreme\b|\bcbz\b/i, model: "Xtreme 150 / CBZ", brand: "Hero", type: "Bike", ccs: ["150cc"], norms: ["BS3", "BS4"], years: [2007, 2019] },
+      { re: /\bxpulse\b/i, model: "XPulse 200 / 210", brand: "Hero", type: "Bike", ccs: ["200cc+"], norms: ["BS4", "BS6"], years: [2019, 2026] },
+      { re: /\bachiever\b/i, model: "Achiever 150", brand: "Hero", type: "Bike", ccs: ["150cc"], norms: ["BS3", "BS4"], years: [2006, 2019] },
+      { re: /\bhunk\b/i, model: "Hunk 150", brand: "Hero", type: "Bike", ccs: ["150cc"], norms: ["BS3", "BS4"], years: [2007, 2018] },
+      { re: /\bignitor\b/i, model: "Ignitor 125", brand: "Hero", type: "Bike", ccs: ["125cc"], norms: ["BS3", "BS4"], years: [2012, 2018] },
+      { re: /\bkarizma\s*xmr\b/i, model: "Karizma XMR 210", brand: "Hero", type: "Bike", ccs: ["200cc+"], norms: ["BS6"], years: [2023, 2026] },
+      { re: /\bkarizma\b/i, model: "Karizma", brand: "Hero", type: "Bike", ccs: ["200cc+"], norms: ["BS3", "BS4"], years: [2005, 2019] },
+      { re: /\bmavrick\b/i, model: "Mavrick 440", brand: "Hero", type: "Bike", ccs: ["200cc+"], norms: ["BS6"], years: [2024, 2026] },
+      { re: /\bpleasure\b/i, model: "Pleasure+", brand: "Hero", type: "Scooty", ccs: ["110cc"], norms: ["BS3", "BS4", "BS6"], years: [2006, 2026] },
+      { re: /\bmaestro\s*edge\s*125\b/i, model: "Maestro Edge 125", brand: "Hero", type: "Scooty", ccs: ["125cc"], norms: ["BS4", "BS6"], years: [2019, 2025] },
+      { re: /\bmaestro\b/i, model: "Maestro Edge 110", brand: "Hero", type: "Scooty", ccs: ["110cc"], norms: ["BS3", "BS4", "BS6"], years: [2012, 2025] },
+      { re: /\bdestini\b/i, model: "Destini 125", brand: "Hero", type: "Scooty", ccs: ["125cc"], norms: ["BS4", "BS6"], years: [2018, 2026] },
+      { re: /\bduet\b/i, model: "Duet 110", brand: "Hero", type: "Scooty", ccs: ["110cc"], norms: ["BS3", "BS4"], years: [2015, 2019] },
+      { re: /\bxoom\s*125\b|\bxoom\s*160\b/i, model: "Xoom 125 / 160", brand: "Hero", type: "Scooty", ccs: ["125cc", "160cc"], norms: ["BS6"], years: [2024, 2026] },
+      { re: /\bxoom\b/i, model: "Xoom 110", brand: "Hero", type: "Scooty", ccs: ["110cc"], norms: ["BS6"], years: [2023, 2026] },
+      { re: /\bactiva\s*125\b/i, model: "Activa 125", brand: "Honda", type: "Scooty", ccs: ["125cc"], norms: ["BS4", "BS6"], years: [2014, 2026] },
+      { re: /\bactiva\s*6g\b/i, model: "Activa 6G", brand: "Honda", type: "Scooty", ccs: ["110cc"], norms: ["BS6"], years: [2020, 2026] },
+      { re: /\bactiva\b/i, model: "Activa", brand: "Honda", type: "Scooty", ccs: ["110cc"], norms: ["BS3", "BS4", "BS6"], years: [2009, 2026] },
+      { re: /\bdio\b/i, model: "Dio", brand: "Honda", type: "Scooty", ccs: ["110cc"], norms: ["BS4", "BS6"], years: [2012, 2026] },
+      { re: /\bsp\s*125\b/i, model: "SP 125", brand: "Honda", type: "Bike", ccs: ["125cc"], norms: ["BS6"], years: [2020, 2026] },
+      { re: /\bshine\b/i, model: "CB Shine 125", brand: "Honda", type: "Bike", ccs: ["125cc"], norms: ["BS3", "BS4", "BS6"], years: [2008, 2026] },
+      { re: /\bunicorn\b/i, model: "Unicorn 160", brand: "Honda", type: "Bike", ccs: ["150cc", "160cc"], norms: ["BS3", "BS4", "BS6"], years: [2008, 2026] },
+      { re: /\bjupiter\s*125\b/i, model: "Jupiter 125", brand: "TVS", type: "Scooty", ccs: ["125cc"], norms: ["BS6"], years: [2021, 2026] },
+      { re: /\bjupiter\b/i, model: "Jupiter", brand: "TVS", type: "Scooty", ccs: ["110cc"], norms: ["BS3", "BS4", "BS6"], years: [2013, 2026] },
+      { re: /\bntorq\b/i, model: "NTorq 125", brand: "TVS", type: "Scooty", ccs: ["125cc"], norms: ["BS4", "BS6"], years: [2018, 2026] },
+      { re: /\braider\b/i, model: "Raider 125", brand: "TVS", type: "Bike", ccs: ["125cc"], norms: ["BS6"], years: [2021, 2026] },
+      { re: /\bapache\b/i, model: "Apache RTR 160", brand: "TVS", type: "Bike", ccs: ["160cc"], norms: ["BS3", "BS4", "BS6"], years: [2010, 2026] }
+    ];
 
     const SAMPLE_10_PARTS = [
       {
@@ -585,14 +663,7 @@
         models: ["Super Splendor"],
         yearRanges: [[2005, 2016]],
         universal: false,
-        subModels: [
-          "Super Splendor (Jan, 2014)",
-          "Super Splendor (May, 2012)",
-          "Super Splendor (Jul, 2010)",
-          "Super Splendor (Jun, 2007)",
-          "Super Splendor (Jan, 2006)",
-          "Super Splendor (Feb, 2005)"
-        ],
+        subModels: ["Super Splendor (Jan, 2014)", "Super Splendor (May, 2012)", "Super Splendor (Jul, 2010)", "Super Splendor (Jun, 2007)"],
         imageUrl: "https://placehold.co/320x240/f8fafc/b91c1c?text=Hero+Chain+Kit%0A20K710S",
         mrpSource: "Hero Official e-Parts Catalogue"
       },
@@ -614,16 +685,7 @@
         models: ["Splendor+", "HF Deluxe", "HF 100", "Passion Pro", "Passion XPro"],
         yearRanges: [[2014, 2026]],
         universal: false,
-        subModels: [
-          "HF 100 (2021-2026)",
-          "HF Deluxe BS6 (2020-2025)",
-          "HF Deluxe BS4 (2016-2019)",
-          "Splendor Plus BS6 (2020-2026)",
-          "Splendor Plus BS4 (2015-2019)",
-          "Passion Pro (2017-2022)",
-          "Passion XPro (2015-2018)",
-          "Splendor Pro (2014-2017)"
-        ],
+        subModels: ["HF 100 (2021-2026)", "HF Deluxe BS6 (2020-2025)", "Splendor Plus BS6 (2020-2026)", "Passion Pro (2017-2022)"],
         imageUrl: "https://placehold.co/320x240/f8fafc/b91c1c?text=Hero+Clutch+Plate%0A22311107000S",
         mrpSource: "Hero Official eShop"
       },
@@ -645,14 +707,7 @@
         models: ["HF 100", "HF Deluxe", "Splendor+", "Passion Pro", "Splendor Pro"],
         yearRanges: [[2010, 2026]],
         universal: false,
-        subModels: [
-          "HF 100 (2021-2026)",
-          "HF Deluxe (2015-2025)",
-          "Splendor+ (2012-2026)",
-          "Passion Pro (2014-2022)",
-          "Splendor Pro (2010-2017)",
-          "CD Deluxe (2010-2014)"
-        ],
+        subModels: ["HF 100 (2021-2026)", "HF Deluxe (2015-2025)", "Splendor+ (2012-2026)", "Passion Pro (2014-2022)"],
         imageUrl: "https://placehold.co/320x240/f8fafc/b91c1c?text=Hero+Tensioner+Head%0A14566086030S",
         mrpSource: "Hero Official eShop"
       },
@@ -671,13 +726,10 @@
         vehicleTypes: ["Bike", "Scooty"],
         norms: ["BS3", "BS4", "BS6"],
         ccs: ["100cc", "110cc", "125cc", "150cc", "160cc", "200cc+"],
-        models: ["HF 100", "HF Deluxe", "Splendor+", "Glamour", "XPulse 200", "Pleasure+"],
+        models: ["HF 100", "HF Deluxe", "Splendor+", "Glamour", "XPulse 200 / 210", "Pleasure+"],
         yearRanges: [[2008, 2026]],
         universal: true,
-        subModels: [
-          "HF 100", "HF Deluxe", "Splendor+", "Glamour", "Super Splendor",
-          "Passion Pro", "Pleasure+", "Destini 125", "Xtreme 160R", "XPulse 200"
-        ],
+        subModels: ["HF 100", "HF Deluxe", "Splendor+", "Glamour", "Super Splendor", "Passion Pro", "Pleasure+", "Destini 125", "Xtreme 160R", "XPulse 200"],
         imageUrl: "https://placehold.co/320x240/f8fafc/b91c1c?text=Hero+Dowel+Pin%0A90701GF6000S",
         mrpSource: "Hero Official eShop"
       },
@@ -699,13 +751,7 @@
         models: ["Splendor+", "HF Deluxe", "Glamour", "Pleasure+", "Destini 125"],
         yearRanges: [[2014, 2026]],
         universal: true,
-        subModels: [
-          "Splendor+ (2015-2026)",
-          "HF Deluxe (2016-2025)",
-          "Glamour (2014-2024)",
-          "Pleasure+ (2019-2025)",
-          "Destini 125 (2019-2025)"
-        ],
+        subModels: ["Splendor+ (2015-2026)", "HF Deluxe (2016-2025)", "Glamour (2014-2024)", "Pleasure+ (2019-2025)", "Destini 125 (2019-2025)"],
         imageUrl: "https://placehold.co/320x240/f8fafc/b91c1c?text=Hero+Valve+Seal%0A12209GB4685S",
         mrpSource: "Hero Official e-Parts Catalogue"
       },
@@ -727,14 +773,7 @@
         models: ["HF 100", "HF Deluxe", "Splendor+", "Passion Pro", "Glamour"],
         yearRanges: [[2014, 2026]],
         universal: false,
-        subModels: [
-          "HF 100 (2021-2026)",
-          "HF Deluxe (2015-2025)",
-          "Splendor+ (2014-2026)",
-          "Passion Pro (2016-2022)",
-          "Glamour (2016-2024)",
-          "Super Splendor (2017-2023)"
-        ],
+        subModels: ["HF 100 (2021-2026)", "HF Deluxe (2015-2025)", "Splendor+ (2014-2026)", "Passion Pro (2016-2022)", "Glamour (2016-2024)"],
         imageUrl: "https://placehold.co/320x240/f8fafc/b91c1c?text=Hero+Clutch+Spring%0A22815166000S",
         mrpSource: "Hero Official eShop"
       },
@@ -745,7 +784,7 @@
         nameEn: "CHAIN SPROCKET KIT (GLAMOUR)",
         nameHi: "चेन स्प्रॉकेट किट (ग्लैमर)",
         garageTags: ["chain set", "chen set", "garari set", "chain garari", "pocket set", "chain pocket", "drive chain kit"],
-        mrp: 785,
+        mrp: 770,
         unitLabel: "Kit (Official Hero MRP)",
         qty: 3,
         inStock: true,
@@ -753,16 +792,10 @@
         vehicleTypes: ["Bike"],
         norms: ["BS4", "BS6"],
         ccs: ["125cc"],
-        models: ["Glamour", "Glamour FI", "Glamour Xtec"],
+        models: ["Glamour", "Glamour Xtec"],
         yearRanges: [[2014, 2025]],
         universal: false,
-        subModels: [
-          "Glamour (Nov, 2014)",
-          "Glamour BS4 (Mar, 2017)",
-          "Glamour FI (2018-2019)",
-          "Glamour BS6 (2020-2023)",
-          "Glamour Xtec (2022-2025)"
-        ],
+        subModels: ["Glamour (Nov, 2014)", "Glamour BS4 (Mar, 2017)", "Glamour BS6 (2020-2023)", "Glamour Xtec (2022-2025)"],
         imageUrl: "https://placehold.co/320x240/f8fafc/b91c1c?text=Hero+Glamour+Chain+Kit%0A20K810S",
         mrpSource: "Hero Official e-Parts Catalogue"
       },
@@ -781,16 +814,10 @@
         vehicleTypes: ["Scooty", "Bike"],
         norms: ["BS4", "BS6"],
         ccs: ["110cc", "125cc"],
-        models: ["Activa 5G", "Activa 6G", "Dio", "CB Shine 125", "SP 125"],
+        models: ["Activa", "Activa 6G", "Dio", "CB Shine 125", "SP 125"],
         yearRanges: [[2017, 2026]],
         universal: false,
-        subModels: [
-          "Activa 5G (2018-2019)",
-          "Activa 6G BS6 (2020-2026)",
-          "Dio BS6 (2020-2025)",
-          "CB Shine 125 (2017-2025)",
-          "SP 125 BS6 (2020-2026)"
-        ],
+        subModels: ["Activa 6G BS6 (2020-2026)", "Dio BS6 (2020-2025)", "CB Shine 125 (2017-2025)", "SP 125 BS6 (2020-2026)"],
         imageUrl: "https://placehold.co/320x240/f8fafc/1d4ed8?text=Honda+Brake+Shoe%0A45120KPL900",
         mrpSource: "Honda Official OEM"
       },
@@ -812,11 +839,7 @@
         models: ["Activa 6G", "Activa 125", "Dio"],
         yearRanges: [[2020, 2026]],
         universal: false,
-        subModels: [
-          "Activa 6G BS6 (2020-2026)",
-          "Activa 125 BS6 (2020-2025)",
-          "Dio BS6 (2020-2025)"
-        ],
+        subModels: ["Activa 6G BS6 (2020-2026)", "Activa 125 BS6 (2020-2025)", "Dio BS6 (2020-2025)"],
         imageUrl: "https://placehold.co/320x240/f8fafc/1d4ed8?text=Honda+Air+Filter%0A17211KWP900",
         mrpSource: "Honda Official OEM"
       },
@@ -838,36 +861,23 @@
         models: ["Jupiter", "Jupiter 125", "NTorq 125"],
         yearRanges: [[2016, 2026]],
         universal: false,
-        subModels: [
-          "TVS Jupiter BS4 (2016-2019)",
-          "TVS Jupiter BS6 (2020-2025)",
-          "TVS Jupiter 125 (2022-2026)",
-          "TVS NTorq 125 (2019-2026)"
-        ],
+        subModels: ["TVS Jupiter BS4 (2016-2019)", "TVS Jupiter BS6 (2020-2025)", "TVS Jupiter 125 (2022-2026)", "TVS NTorq 125 (2019-2026)"],
         imageUrl: "https://placehold.co/320x240/f8fafc/0f766e?text=TVS+Roller+Weight%0AK6320540",
         mrpSource: "TVS Official OEM"
       }
     ];
 
-    const ALL_PARTS = (Array.isArray(window.HERO_CATALOGUE_DATA) && window.HERO_CATALOGUE_DATA.length > 0)
-      ? window.HERO_CATALOGUE_DATA.map(normalizeExternalPart)
-      : SAMPLE_10_PARTS;
-
-    const META = window.HERO_CATALOGUE_META || {
-      shopName: "Divyam Enterprises",
-      location: "Churu, Rajasthan",
-      lastUpdated: "04-12-2026 01:00 PM (Smart AI v2 Demo)"
-    };
-
-    // Auto-enrich any external part with common garage aliases automatically!
     function autoGenerateGarageTags(part) {
       const n = (part.nameEn || "").toUpperCase();
       const tags = new Set(part.garageTags || []);
-      if (n.includes("CHAIN") && n.includes("SPROCKET")) {
+      if (n.includes("CHAIN") && (n.includes("SPROCKET") || n.includes("KIT"))) {
         ["chain set", "chen set", "garari set", "chain garari", "pocket set", "chain kit"].forEach(t => tags.add(t));
       }
-      if (n.includes("CLUTCH") && n.includes("PLATE")) {
+      if ((n.includes("CLUTCH") || n.includes("CULTCH")) && n.includes("PLATE")) {
         ["kalach plate", "clutch set", "friction plate", "clutch disc"].forEach(t => tags.add(t));
+      }
+      if ((n.includes("CLUTCH") || n.includes("CULTCH")) && n.includes("SPRING")) {
+        ["kalach spring", "clutch spring", "lever spring"].forEach(t => tags.add(t));
       }
       if (n.includes("BRAKE") && (n.includes("SHOE") || n.includes("PAD"))) {
         ["brake leather", "brek ledar", "brake liner", "brake set"].forEach(t => tags.add(t));
@@ -876,10 +886,19 @@
         ["air filter", "hawa filter", "filter jaali"].forEach(t => tags.add(t));
       }
       if (n.includes("VALVE") && n.includes("SEAL")) {
-        ["valve rubber", "valv rabar", "head oil seal"].forEach(t => tags.add(t));
+        ["valve rubber", "valv rabar", "head oil seal", "smoke seal"].forEach(t => tags.add(t));
+      }
+      if (n.includes("OIL") && n.includes("SEAL")) {
+        ["oil seal", "seal", "leakage seal", "oil rabar"].forEach(t => tags.add(t));
+      }
+      if (n.includes("O-RING") || n.includes("ORING")) {
+        ["o ring", "rubber ring", "rabar ring", "packing ring"].forEach(t => tags.add(t));
       }
       if (n.includes("TENS") || n.includes("PUSH ROD")) {
-        ["gulli", "timing gulli", "tensioner rubber"].forEach(t => tags.add(t));
+        ["gulli", "timing gulli", "tensioner rubber", "choti gulli"].forEach(t => tags.add(t));
+      }
+      if (n.includes("DOWEL") && n.includes("PIN")) {
+        ["dowel pin", "dovel pin", "daul pin", "head pin", "block pin"].forEach(t => tags.add(t));
       }
       if (n.includes("ROLLER") && n.includes("WEIGHT")) {
         ["goli", "goli set", "clutch goli", "scooty goli"].forEach(t => tags.add(t));
@@ -887,46 +906,154 @@
       if (n.includes("GASKET") || n.includes("GSKT")) {
         ["packing", "paiking", "head packing"].forEach(t => tags.add(t));
       }
-      if (n.includes("ROCKER") && n.includes("ARM")) {
-        ["chidiya", "head chidiya"].forEach(t => tags.add(t));
+      if (n.includes("ROCKER")) {
+        ["chidiya", "head chidiya", "rocker arm"].forEach(t => tags.add(t));
       }
-      if (n.includes("CONE") || n.includes("RACE STEERING")) {
+      if (n.includes("CONE") || (n.includes("RACE") && n.includes("STEER"))) {
         ["katori", "handle katori", "ball racer", "handle set"].forEach(t => tags.add(t));
       }
       if (n.includes("DAMPER")) {
         ["gatta", "wheel rubber", "drum rubber"].forEach(t => tags.add(t));
       }
+      if (n.includes("NUT") && n.includes("HEX")) {
+        ["nut", "nat", "hex nut", "bolt nut"].forEach(t => tags.add(t));
+      }
       return [...tags];
     }
 
-    function normalizeExternalPart(p) {
+    function deriveYearRangesSmart(subModels, norms, kbHits) {
+      const explicitYears = [];
+      for (const sm of subModels || []) {
+        const matches = String(sm).match(/\b(20\d{2})\b/g);
+        if (matches) {
+          matches.forEach(y => {
+            const yn = parseInt(y, 10);
+            if (yn >= 2000 && yn <= 2030) explicitYears.push(yn);
+          });
+        }
+      }
+      if (explicitYears.length > 0) {
+        const minY = Math.min(...explicitYears);
+        const maxY = Math.min(2026, Math.max(...explicitYears) + 2);
+        return [[minY, maxY]];
+      }
+
+      // Infer clean year ranges from matched KB models or BS norms so Mfg. Year filter NEVER stays empty
+      let minY = 9999;
+      let maxY = 0;
+      if (Array.isArray(kbHits) && kbHits.length > 0) {
+        kbHits.forEach(h => {
+          if (h.years) {
+            minY = Math.min(minY, h.years[0]);
+            maxY = Math.max(maxY, h.years[1]);
+          }
+        });
+      }
+      if (minY > maxY && Array.isArray(norms) && norms.length > 0) {
+        if (norms.includes("BS3")) { minY = Math.min(minY, 2008); maxY = Math.max(maxY, 2017); }
+        if (norms.includes("BS4")) { minY = Math.min(minY, 2017); maxY = Math.max(maxY, 2020); }
+        if (norms.includes("BS6")) { minY = Math.min(minY, 2020); maxY = Math.max(maxY, 2026); }
+      }
+      if (minY <= maxY) {
+        return [[minY, Math.min(2026, maxY)]];
+      }
+      return [];
+    }
+
+    function normalizeExternalPart(raw) {
+      const subModels = Array.isArray(raw.subModels) ? raw.subModels.filter(Boolean) : [];
+      const searchPool = [...subModels, ...(Array.isArray(raw.models) ? raw.models : []), raw.nameEn || ""];
+
+      const modelsSet = new Set(Array.isArray(raw.models) ? raw.models.filter(Boolean) : []);
+      const vtypesSet = new Set(Array.isArray(raw.vehicleTypes) ? raw.vehicleTypes.filter(Boolean) : []);
+      const normsSet = new Set(Array.isArray(raw.norms) ? raw.norms.filter(Boolean) : []);
+      const ccsSet = new Set(Array.isArray(raw.ccs) ? raw.ccs.filter(Boolean) : []);
+      const kbHits = [];
+
+      searchPool.forEach(entry => {
+        const text = String(entry || "");
+        for (const kb of VEHICLE_KB) {
+          if (kb.re.test(text)) {
+            kbHits.push(kb);
+            modelsSet.add(kb.model);
+            vtypesSet.add(kb.type);
+            kb.ccs.forEach(c => ccsSet.add(c));
+            kb.norms.forEach(n => normsSet.add(n));
+            break;
+          }
+        }
+        for (const bs of ["BS3", "BS4", "BS6"]) {
+          if (new RegExp("\\b" + bs + "\\b", "i").test(text)) normsSet.add(bs);
+        }
+      });
+
+      const ccOrder = ["100cc", "110cc", "125cc", "150cc", "160cc", "200cc+"];
+      const normOrder = ["BS3", "BS4", "BS6"];
+
+      const models = [...modelsSet].sort();
+      const vehicleTypes = ["Bike", "Scooty"].filter(v => vtypesSet.has(v));
+      const norms = normOrder.filter(n => normsSet.has(n));
+      const ccs = ccOrder.filter(c => ccsSet.has(c));
+
+      const yearRanges = (Array.isArray(raw.yearRanges) && raw.yearRanges.length > 0)
+        ? raw.yearRanges
+        : deriveYearRangesSmart(subModels, norms, kbHits);
+
+      const universal = typeof raw.universal === "boolean"
+        ? raw.universal
+        : (subModels.length >= 10 || /\b(NUT|BOLT|SCREW|WASHER|PIN\s*DOWEL|DOWEL\s*PIN|O-RING|ORING|OIL\s*SEAL|VALVE\s*STEM|CIRCLIP|CLIP)\b/i.test(raw.nameEn || ""));
+
+      const brand = raw.brand || "Hero";
+      const hasValidImg = raw.imageUrl && /^https?:\/\//i.test(raw.imageUrl) && !/ecatalogue\.heromotocorp\.biz:8080/i.test(raw.imageUrl);
+      const imageUrl = hasValidImg
+        ? raw.imageUrl
+        : `https://placehold.co/320x240/f8fafc/b91c1c?text=${encodeURIComponent(brand + "\n" + (raw.partNo || ""))}`;
+
       const normalized = {
-        ...p,
-        brand: p.brand || "Hero",
-        oldPartNos: p.oldPartNos || [],
-        yearRanges: p.yearRanges || extractYearRangesFromSubModels(p.subModels || []),
-        universal: typeof p.universal === "boolean" ? p.universal : ((p.subModels || []).length >= 8 || /NUT|BOLT|PIN|SEAL|O-RING|WASHER/i.test(p.nameEn || "")),
-        unitLabel: p.unitLabel || "Official MRP",
-        imageUrl: p.imageUrl || `https://placehold.co/320x240/f8fafc/b91c1c?text=${encodeURIComponent((p.brand || 'Hero') + '\n' + p.partNo)}`
+        ...raw,
+        brand,
+        partNo: String(raw.partNo || "").trim(),
+        oldPartNos: Array.isArray(raw.oldPartNos) ? raw.oldPartNos : [],
+        nameEn: String(raw.nameEn || "").trim(),
+        nameHi: String(raw.nameHi || raw.nameEn || "").trim(),
+        category: raw.category === "Engine Parts" ? "Engine Parts" : "Body Parts",
+        qty: Number(raw.qty || 0),
+        inStock: typeof raw.inStock === "boolean" ? raw.inStock : Number(raw.qty || 0) > 0,
+        vehicleTypes,
+        norms,
+        ccs,
+        models,
+        subModels,
+        yearRanges,
+        universal,
+        unitLabel: raw.unitLabel || "Official MRP",
+        imageUrl
       };
       normalized.garageTags = autoGenerateGarageTags(normalized);
       return normalized;
     }
 
-    function extractYearRangesFromSubModels(subModels) {
-      const years = [];
-      for (const sm of subModels) {
-        const matches = String(sm).match(/\b(20\d{2})\b/g);
-        if (matches) matches.forEach(y => years.push(parseInt(y, 10)));
-      }
-      if (!years.length) return [];
-      const minY = Math.min(...years);
-      const maxY = Math.max(...years);
-      return [[minY, Math.max(maxY + 2, maxY)]];
-    }
+    const ALL_PARTS = (Array.isArray(window.HERO_CATALOGUE_DATA) && window.HERO_CATALOGUE_DATA.length > 0)
+      ? window.HERO_CATALOGUE_DATA.map(normalizeExternalPart)
+      : SAMPLE_10_PARTS.map(normalizeExternalPart);
+
+    const META = window.HERO_CATALOGUE_META || {
+      shopName: "Divyam Enterprises",
+      location: "Churu, Rajasthan",
+      lastUpdated: "Sample Preview"
+    };
+
+    // Map each vehicle model -> brands that own it (prevents Hero universal parts leaking into Honda/TVS models!)
+    const MODEL_TO_BRANDS = new Map();
+    ALL_PARTS.forEach(p => {
+      (p.models || []).forEach(m => {
+        if (!MODEL_TO_BRANDS.has(m)) MODEL_TO_BRANDS.set(m, new Set());
+        MODEL_TO_BRANDS.get(m).add(p.brand);
+      });
+    });
 
     // =========================================================================
-    // 3. BILINGUAL UI DICTIONARY (English Default + 1-Click Hindi Switch)
+    // BILINGUAL UI DICTIONARY (English Default + 1-Click Hindi Switch)
     // =========================================================================
     const I18N = {
       en: {
@@ -936,28 +1063,28 @@
         share: "Share",
         speakBtn: "Speak",
         searchPlaceholder: "Type/Speak anything: chain set, garari set, brek ledar, splndr klch, 20K710S...",
-        quickChips: "Try Messy Names:",
+        quickChips: "Quick:",
         recentLabel: "Recent:",
-        fCompany: "1. Company",
-        fVehicleType: "2. Bike / Scooty",
-        fBS: "3. BS Model",
-        fCC: "4. Engine CC",
-        fModel: "5. Vehicle Model",
-        fYear: "6. Mfg. Year",
-        fCategory: "7. Engine / Body",
-        allCompanies: "All Companies (Hero / TVS / Honda)",
+        fCompany: "Company",
+        fVehicleType: "Bike / Scooty",
+        fBS: "BS Model",
+        fCC: "Engine CC",
+        fModel: "Vehicle Model",
+        fYear: "Mfg. Year",
+        fCategory: "Engine / Body",
+        allCompanies: "All Companies",
         allTypes: "All (Bike & Scooty)",
         allBS: "All BS (BS3 / BS4 / BS6)",
         allCC: "All CC",
         allModels: "All Models",
         allYears: "All Years",
         allCategories: "All Categories",
-        moreFilters: "+ More Filters (BS / CC / Year / Type)",
+        moreFilters: "+ More Filters (BS / CC / Year / Category)",
         hideMoreFilters: "− Hide Extra Filters",
         inStockOnly: "In Stock Only",
         saveMyBike: "Save My Bike",
         resetFilters: "Reset Filters",
-        includeUniversal: "Include Universal Parts (Nuts, Bolts, Seals & Pins) when filtering by Year/Model",
+        includeUniversal: "Include Universal Parts (Nuts, Bolts, Seals & Pins) below exact model matches",
         inStock: "In Stock",
         outOfStock: "Out of Stock",
         qtyLabel: "Qty",
@@ -1003,16 +1130,16 @@
         share: "शेयर",
         speakBtn: "बोलें",
         searchPlaceholder: "कुछ भी लिखें या बोलें: chain set, गरारी सेट, ब्रेक लेदर, splndr klch, 20K710S...",
-        quickChips: "उल्टे-सीधे नाम टेस्ट:",
+        quickChips: "जल्दी खोजें:",
         recentLabel: "पिछली सर्च:",
-        fCompany: "1. कंपनी चुनें",
-        fVehicleType: "2. बाइक / स्कूटी",
-        fBS: "3. BS मॉडल",
-        fCC: "4. इंजन CC",
-        fModel: "5. गाड़ी का नाम",
-        fYear: "6. बनाने का साल",
-        fCategory: "7. इंजन / बॉडी",
-        allCompanies: "सभी कंपनियाँ (Hero / TVS / Honda)",
+        fCompany: "कंपनी चुनें",
+        fVehicleType: "बाइक / स्कूटी",
+        fBS: "BS मॉडल",
+        fCC: "इंजन CC",
+        fModel: "गाड़ी का नाम",
+        fYear: "बनाने का साल",
+        fCategory: "इंजन / बॉडी",
+        allCompanies: "सभी कंपनियाँ",
         allTypes: "सभी (बाइक और स्कूटी)",
         allBS: "सभी BS (BS3 / BS4 / BS6)",
         allCC: "सभी CC",
@@ -1024,7 +1151,7 @@
         inStockOnly: "सिर्फ़ स्टॉक में है",
         saveMyBike: "मेरी गाड़ी सेव करें",
         resetFilters: "सब फिल्टर हटाएँ",
-        includeUniversal: "आम पार्ट्स (नट, बोल्ट, सील, पिन) भी साथ दिखाएँ",
+        includeUniversal: "आम पार्ट्स (नट, बोल्ट, सील, पिन) भी सटीक मॉडल के नीचे दिखाएँ",
         inStock: "स्टॉक में है",
         outOfStock: "स्टॉक खत्म",
         qtyLabel: "पीस",
@@ -1066,12 +1193,12 @@
     };
 
     // =========================================================================
-    // 4. SMART FUZZY + PHONETIC GARAGE AI v2 ENGINE (0ms LOCAL MATCHING)
+    // SMART FUZZY + PHONETIC GARAGE AI v2 ENGINE (0ms LOCAL MATCHING)
     // =========================================================================
     const GARAGE_STOPWORDS = new Set([
       "ka", "ki", "ke", "ko", "me", "mein", "se", "par", "pe", "wala", "wali", "wale",
       "dikhao", "dikha", "chahiye", "chaiye", "dena", "de", "do", "batao", "hai", "hain",
-      "ho", "to", "for", "of", "the", "and", "in", "on", "to", "with", "original", "genuine",
+      "ho", "to", "for", "of", "the", "and", "in", "on", "with", "original", "genuine",
       "part", "parts", "spare", "item", "bike", "scooty", "gaadi", "gadi", "motorcycle",
       "का", "की", "के", "को", "में", "से", "पर", "वाला", "वाली", "वाले", "दिखाओ",
       "चाहिए", "देना", "दो", "बताओ", "है", "हैं", "गाड़ी", "बाइक", "स्कूटी", "ओरिजिनल"
@@ -1178,7 +1305,6 @@
         .replace(/c(?=[eiy])/g, "s")
         .replace(/c/g, "k")
         .replace(/(.)\1+/g, "$1");
-      // Keep first char, strip internal vowels for Hinglish consonant skeleton (e.g. splndr == splendor, klch == clutch)
       return s[0] + s.slice(1).replace(/[aeiouy]/g, "");
     }
 
@@ -1289,7 +1415,6 @@
         return { matched: false, fullMatch: false, matchedGroups: 0, totalGroups: 0, score: 0, fuzzyHit: false, oldAliasHit: false, matchedOldNo: "" };
       }
 
-      // 1. Direct Part Number or Old Part Number Alias Check
       if (queryInfo.rawClean.length >= 4) {
         if (idx.partNoClean === queryInfo.rawClean) {
           return { matched: true, fullMatch: true, matchedGroups: 1, totalGroups: 1, score: 500, fuzzyHit: false, oldAliasHit: false, matchedOldNo: "" };
@@ -1318,7 +1443,6 @@
       for (const grp of groups) {
         let groupScore = 0;
 
-        // Exact or substring match across token + synonyms
         for (const alt of grp.alts) {
           if (nameEnLow.includes(alt)) {
             groupScore = Math.max(groupScore, alt === grp.token ? 65 : 55);
@@ -1327,7 +1451,6 @@
           }
         }
 
-        // Phonetic skeleton match (e.g. splndr -> splendor, klch -> clutch, brek -> brake)
         if (groupScore === 0) {
           for (const qp of grp.phonetics) {
             if (qp.length < 3) continue;
@@ -1339,7 +1462,6 @@
           }
         }
 
-        // Typo tolerance (Levenshtein edit distance <= 1 for short words, <= 2 for longer words)
         if (groupScore === 0 && grp.token.length >= 4 && /^[a-z0-9]+$/.test(grp.token)) {
           const maxEd = grp.token.length >= 6 ? 2 : 1;
           for (const pt of idx.tokens) {
@@ -1376,7 +1498,7 @@
     }
 
     // =========================================================================
-    // 5. APPLICATION STATE, HYBRID GEMINI AI ENGINE & INIT
+    // APPLICATION STATE & HYBRID GEMINI AI
     // =========================================================================
     const state = {
       lang: localStorage.getItem("divyam_lang") || "en",
@@ -1389,12 +1511,13 @@
       year: "",
       category: "",
       inStockOnly: false,
+      includeUniversal: true,
       moreFiltersOpen: false,
+      visibleLimit: PAGE_SIZE,
       expandedModels: {},
       parchi: JSON.parse(localStorage.getItem("divyam_parchi") || "[]"),
       recentSearches: JSON.parse(localStorage.getItem("divyam_recent") || "[]"),
       savedBike: JSON.parse(localStorage.getItem("divyam_saved_bike") || "null"),
-      // Hybrid Real Gemini AI state
       aiLoading: false,
       aiQueryKey: "",
       aiResult: null,
@@ -1413,6 +1536,7 @@
     let toastTimer = null;
     let aiDebounceTimer = null;
     let aiAbortController = null;
+    let lastRenderedResults = [];
 
     function isLikelyPartNumber(str) {
       const cleaned = (str || "").trim().replace(/[\s\-]/g, "");
@@ -1449,14 +1573,12 @@
       if (!forceManual && isLikelyPartNumber(q)) return;
 
       const cacheKey = q.toLowerCase();
-
-      // Instant hit from session cache (saves free-tier API calls!)
       if (aiMemoryCache[cacheKey]) {
         state.aiLoading = false;
         state.aiQueryKey = cacheKey;
         state.aiResult = aiMemoryCache[cacheKey];
         state.aiError = "";
-        renderCatalogue();
+        renderCatalogue(false);
         return;
       }
 
@@ -1465,7 +1587,7 @@
       state.aiQueryKey = cacheKey;
       state.aiResult = null;
       state.aiError = "";
-      renderCatalogue();
+      renderCatalogue(false);
 
       const controller = new AbortController();
       aiAbortController = controller;
@@ -1484,8 +1606,6 @@
 
         const data = await resp.json().catch(() => ({}));
         if (controller.signal.aborted) return;
-
-        // Ignore stale response if user already typed something else
         if (state.search.trim().toLowerCase() !== cacheKey) return;
 
         if (resp.ok && data && data.ok && Array.isArray(data.keywords) && data.keywords.length > 0) {
@@ -1511,7 +1631,7 @@
         if (aiAbortController === controller) {
           aiAbortController = null;
           state.aiLoading = false;
-          renderCatalogue();
+          renderCatalogue(false);
         }
       }
     }
@@ -1523,7 +1643,6 @@
         document.getElementById("searchInput").focus();
         return;
       }
-      // Clear cached entry if user explicitly clicked retry, else use fresh Gemini call
       delete aiMemoryCache[q.toLowerCase()];
       triggerHybridGeminiAI(q, true);
     }
@@ -1540,7 +1659,7 @@
       for (let i = 0; i < keywords.length; i++) {
         const kw = String(keywords[i] || "").trim().toLowerCase();
         if (!kw || kw.length < 2) continue;
-        const priorityBoost = Math.max(1, 6 - i); // First Gemini keyword has highest weight
+        const priorityBoost = Math.max(1, 6 - i);
 
         if (nameEnLower.includes(kw)) {
           score += 90 + priorityBoost * 8;
@@ -1549,7 +1668,6 @@
           score += 60 + priorityBoost * 5;
           keywordHits += 1;
         } else {
-          // Word-by-word match for multi-word OEM terms like "CHAIN SPROCKET KIT" or "HEAD TENSIONER PUSH ROD"
           const toks = kw.replace(/[.,/\\()\-_+]+/g, " ").split(/\s+/).filter(w => w.length >= 2 && !GARAGE_STOPWORDS.has(w));
           if (toks.length > 0) {
             let tokMatches = 0;
@@ -1578,29 +1696,16 @@
 
       if (keywordHits === 0) return { matched: false, score: 0 };
 
-      // Boost matching vehicle model (e.g. "Super Splendor", "Glamour", "Activa")
       const aiVeh = String(aiData.vehicle || "").trim().toLowerCase();
       if (aiVeh.length >= 3) {
         const vehToks = aiVeh.split(/\s+/).filter(w => w.length >= 2);
-        const vehPool = [
-          part.nameEn || "",
-          ...(part.models || []),
-          ...(part.subModels || [])
-        ].join(" ").toLowerCase();
-
-        if (vehPool.includes(aiVeh)) {
-          score += 55;
-        } else if (vehToks.some(vt => vehPool.includes(vt))) {
-          score += 30;
-        }
+        const vehPool = [part.nameEn || "", ...(part.models || []), ...(part.subModels || [])].join(" ").toLowerCase();
+        if (vehPool.includes(aiVeh)) score += 55;
+        else if (vehToks.some(vt => vehPool.includes(vt))) score += 30;
       }
 
-      // Boost matching company brand (Hero / Honda / TVS)
       const aiBrand = String(aiData.brand || "").trim().toLowerCase();
-      if (aiBrand && (part.brand || "").toLowerCase() === aiBrand) {
-        score += 18;
-      }
-
+      if (aiBrand && (part.brand || "").toLowerCase() === aiBrand) score += 18;
       if (part.inStock) score += 3;
       return { matched: score >= 35, score };
     }
@@ -1611,14 +1716,11 @@
       if (q.length < 3 || isLikelyPartNumber(q)) return;
 
       const cacheKey = q.toLowerCase();
-      // Already fetched or currently loading for this exact query
       if (state.aiQueryKey === cacheKey && (state.aiLoading || state.aiResult || state.aiError)) return;
 
-      // Auto-trigger Real Gemini AI whenever Local Fuzzy AI has 0 full matches (or 0 total matches)
       const shouldAutoAsk = localTotalCount === 0 || (localFullCount === 0 && (isVoice || q.split(/\s+/).length >= 2));
       if (!shouldAutoAsk) return;
 
-      // Instant for voice commands (user already finished speaking!), short debounce for typing
       const delayMs = isVoice ? 50 : 750;
       aiDebounceTimer = setTimeout(() => {
         if (state.search.trim().toLowerCase() === cacheKey) {
@@ -1627,10 +1729,305 @@
       }, delayMs);
     }
 
+    // =========================================================================
+    // ROCK-SOLID 7-LAYER TOP-DOWN CASCADING FILTER ENGINE (ZERO GHOST BUGS!)
+    // =========================================================================
+    function partMatchesYearStrict(part, yearNum) {
+      if (!yearNum) return true;
+      if (!Array.isArray(part.yearRanges) || part.yearRanges.length === 0) return false;
+      return part.yearRanges.some(([start, end]) => yearNum >= start && yearNum <= end);
+    }
+
+    function partMatchesStock(part) {
+      return !state.inStockOnly || part.inStock;
+    }
+
+    function getHierarchyPool(upToLevel) {
+      // Top-down pool used ONLY for populating clean dropdown options without trapping user or polluting with unrelated universal parts
+      const yearNum = state.year ? parseInt(state.year, 10) : null;
+      return ALL_PARTS.filter((part) => {
+        if (!partMatchesStock(part)) return false;
+        if (upToLevel >= 1 && state.company && part.brand !== state.company) return false;
+        if (upToLevel >= 2 && state.vehicleType && !(part.vehicleTypes || []).includes(state.vehicleType)) return false;
+        if (upToLevel >= 3 && state.bs && !(part.norms || []).includes(state.bs)) return false;
+        if (upToLevel >= 4 && state.cc && !(part.ccs || []).includes(state.cc)) return false;
+        if (upToLevel >= 5 && state.model && !(part.models || []).includes(state.model)) return false;
+        if (upToLevel >= 6 && yearNum && !partMatchesYearStrict(part, yearNum)) return false;
+        return true;
+      });
+    }
+
+    function evaluatePartAgainstActiveFilters(part) {
+      if (!partMatchesStock(part)) return { pass: false, exactMatch: false };
+      if (state.company && part.brand !== state.company) return { pass: false, exactMatch: false };
+      if (state.vehicleType && !(part.vehicleTypes || []).includes(state.vehicleType)) return { pass: false, exactMatch: false };
+      if (state.bs && !(part.norms || []).includes(state.bs)) return { pass: false, exactMatch: false };
+      if (state.cc && !(part.ccs || []).includes(state.cc)) return { pass: false, exactMatch: false };
+      if (state.category && part.category !== state.category) return { pass: false, exactMatch: false };
+
+      const yearNum = state.year ? parseInt(state.year, 10) : null;
+      const exactModel = !state.model || (part.models || []).includes(state.model);
+      const exactYear = !yearNum || partMatchesYearStrict(part, yearNum);
+
+      if (exactModel && exactYear) {
+        return { pass: true, exactMatch: true };
+      }
+
+      // Universal fallback ONLY if toggle is ON AND part belongs to the selected model's brand!
+      if (state.includeUniversal && part.universal) {
+        if (state.model) {
+          const allowedBrands = MODEL_TO_BRANDS.get(state.model);
+          if (allowedBrands && !allowedBrands.has(part.brand)) {
+            return { pass: false, exactMatch: false };
+          }
+        }
+        return { pass: true, exactMatch: false };
+      }
+
+      return { pass: false, exactMatch: false };
+    }
+
+    function populateSelectWithCounts(id, optionCounts, currentVal, defaultLabel) {
+      const sel = document.getElementById(id);
+      if (!sel) return;
+      sel.innerHTML = "";
+
+      const defOpt = document.createElement("option");
+      defOpt.value = "";
+      defOpt.textContent = defaultLabel;
+      sel.appendChild(defOpt);
+
+      optionCounts.forEach(({ value, count }) => {
+        const opt = document.createElement("option");
+        opt.value = value;
+        opt.textContent = `${value} (${count})`;
+        if (String(value) === String(currentVal)) opt.selected = true;
+        sel.appendChild(opt);
+      });
+    }
+
+    function syncAndPopulateAllFilters() {
+      // LEVEL 1: Company (Always lists ALL companies with current stock counts so you NEVER get trapped!)
+      const l0Pool = getHierarchyPool(0);
+      const companyMap = new Map();
+      l0Pool.forEach(p => companyMap.set(p.brand, (companyMap.get(p.brand) || 0) + 1));
+      const companies = [...companyMap.keys()].sort().map(v => ({ value: v, count: companyMap.get(v) }));
+      if (state.company && !companyMap.has(state.company)) state.company = "";
+      populateSelectWithCounts("filterCompany", companies, state.company, t("allCompanies"));
+
+      // LEVEL 2: Bike / Scooty (Filtered by Company only — switching Bike <-> Scooty is always 1 click!)
+      const l1Pool = getHierarchyPool(1);
+      const vtCounts = ["Bike", "Scooty"]
+        .map(v => ({ value: v, count: l1Pool.filter(p => (p.vehicleTypes || []).includes(v)).length }))
+        .filter(x => x.count > 0);
+      if (state.vehicleType && !vtCounts.some(x => x.value === state.vehicleType)) state.vehicleType = "";
+      populateSelectWithCounts("filterVehicleType", vtCounts, state.vehicleType, t("allTypes"));
+
+      // LEVEL 3: BS Model (Filtered by Company + Bike/Scooty)
+      const l2Pool = getHierarchyPool(2);
+      const bsCounts = ["BS3", "BS4", "BS6"]
+        .map(b => ({ value: b, count: l2Pool.filter(p => (p.norms || []).includes(b)).length }))
+        .filter(x => x.count > 0);
+      if (state.bs && !bsCounts.some(x => x.value === state.bs)) state.bs = "";
+      populateSelectWithCounts("filterBS", bsCounts, state.bs, t("allBS"));
+
+      // LEVEL 4: Engine CC (Filtered by Company + Bike/Scooty + BS)
+      const l3Pool = getHierarchyPool(3);
+      const ccOrder = ["100cc", "110cc", "125cc", "150cc", "160cc", "200cc+"];
+      const ccCounts = ccOrder
+        .map(c => ({ value: c, count: l3Pool.filter(p => (p.ccs || []).includes(c)).length }))
+        .filter(x => x.count > 0);
+      if (state.cc && !ccCounts.some(x => x.value === state.cc)) state.cc = "";
+      populateSelectWithCounts("filterCC", ccCounts, state.cc, t("allCC"));
+
+      // LEVEL 5: Vehicle Model (Filtered by Company + Bike/Scooty + BS + CC)
+      const l4Pool = getHierarchyPool(4);
+      const modelMap = new Map();
+      l4Pool.forEach(p => {
+        (p.models || []).forEach(m => modelMap.set(m, (modelMap.get(m) || 0) + 1));
+      });
+      const modelCounts = [...modelMap.keys()].sort().map(v => ({ value: v, count: modelMap.get(v) }));
+      if (state.model && !modelMap.has(state.model)) state.model = "";
+      populateSelectWithCounts("filterModel", modelCounts, state.model, t("allModels"));
+
+      // LEVEL 6: Mfg. Year (Filtered by Company + Bike/Scooty + BS + CC + Model)
+      const l5Pool = getHierarchyPool(5);
+      const yearMap = new Map();
+      l5Pool.forEach(p => {
+        const partYears = new Set();
+        (p.yearRanges || []).forEach(([s, e]) => {
+          const startY = Math.max(2000, Number(s));
+          const endY = Math.min(2026, Number(e));
+          for (let y = startY; y <= endY; y++) partYears.add(y);
+        });
+        partYears.forEach(y => yearMap.set(y, (yearMap.get(y) || 0) + 1));
+      });
+      const yearCounts = [...yearMap.keys()].sort((a, b) => b - a).map(y => ({ value: String(y), count: yearMap.get(y) }));
+      if (state.year && !yearMap.has(parseInt(state.year, 10))) state.year = "";
+      populateSelectWithCounts("filterYear", yearCounts, state.year, t("allYears"));
+
+      // LEVEL 7: Category (Engine Parts / Body Parts — respects all vehicle selections + universal toggle)
+      const catBasePool = ALL_PARTS.filter(p => {
+        const savedCat = state.category;
+        state.category = "";
+        const ok = evaluatePartAgainstActiveFilters(p).pass;
+        state.category = savedCat;
+        return ok;
+      });
+      const catCounts = ["Engine Parts", "Body Parts"]
+        .map(c => ({ value: c, count: catBasePool.filter(p => p.category === c).length }))
+        .filter(x => x.count > 0);
+      if (state.category && !catCounts.some(x => x.value === state.category)) state.category = "";
+      populateSelectWithCounts("filterCategory", catCounts, state.category, t("allCategories"));
+
+      // Update mobile hidden filter count badge
+      const hiddenActive = [state.bs, state.cc, state.year, state.category].filter(Boolean).length;
+      const badge = document.getElementById("hiddenFilterCountBadge");
+      if (badge) {
+        badge.textContent = hiddenActive;
+        badge.classList.toggle("hidden", hiddenActive === 0);
+      }
+
+      // Show Save My Bike button when user picks a vehicle/company
+      const saveBtn = document.getElementById("saveBikeBtn");
+      if (saveBtn) saveBtn.classList.toggle("hidden", !(state.model || state.company));
+    }
+
+    function onFilterChange(changedKey) {
+      state.company = document.getElementById("filterCompany").value;
+      state.vehicleType = document.getElementById("filterVehicleType").value;
+      state.bs = document.getElementById("filterBS").value;
+      state.cc = document.getElementById("filterCC").value;
+      state.model = document.getElementById("filterModel").value;
+      state.year = document.getElementById("filterYear").value;
+      state.category = document.getElementById("filterCategory").value;
+      state.visibleLimit = PAGE_SIZE;
+
+      // Auto-prune invalid downstream selections immediately — ZERO ghost filters!
+      syncAndPopulateAllFilters();
+      renderCatalogue(false);
+    }
+
+    function onUniversalToggleChange() {
+      state.includeUniversal = !!document.getElementById("includeUniversalToggle").checked;
+      state.visibleLimit = PAGE_SIZE;
+      syncAndPopulateAllFilters();
+      renderCatalogue(false);
+    }
+
+    function toggleMoreFilters() {
+      state.moreFiltersOpen = !state.moreFiltersOpen;
+      const panel = document.getElementById("moreFiltersPanel");
+      if (state.moreFiltersOpen) {
+        panel.classList.remove("hidden");
+      } else {
+        panel.classList.add("hidden");
+      }
+      document.getElementById("moreFiltersBtnLabel").textContent = state.moreFiltersOpen
+        ? t("hideMoreFilters")
+        : t("moreFilters");
+    }
+
+    function toggleInStockOnly() {
+      state.inStockOnly = !state.inStockOnly;
+      state.visibleLimit = PAGE_SIZE;
+      const btn = document.getElementById("inStockToggleBtn");
+      const dot = document.getElementById("inStockDot");
+      if (state.inStockOnly) {
+        btn.classList.remove("bg-slate-100", "text-slate-700", "border-slate-300");
+        btn.classList.add("bg-emerald-600", "text-white", "border-emerald-700");
+        dot.classList.remove("bg-slate-400");
+        dot.classList.add("bg-emerald-200");
+      } else {
+        btn.classList.add("bg-slate-100", "text-slate-700", "border-slate-300");
+        btn.classList.remove("bg-emerald-600", "text-white", "border-emerald-700");
+        dot.classList.add("bg-slate-400");
+        dot.classList.remove("bg-emerald-200");
+      }
+      syncAndPopulateAllFilters();
+      renderCatalogue(false);
+    }
+
+    function hasAnyVehicleFilterActive() {
+      return !!(state.company || state.vehicleType || state.bs || state.cc || state.model || state.year || state.category || state.inStockOnly);
+    }
+
+    function clearVehicleFiltersKeepSearch() {
+      state.company = "";
+      state.vehicleType = "";
+      state.bs = "";
+      state.cc = "";
+      state.model = "";
+      state.year = "";
+      state.category = "";
+      state.visibleLimit = PAGE_SIZE;
+      if (state.inStockOnly) toggleInStockOnly();
+      syncAndPopulateAllFilters();
+      renderCatalogue(false);
+      showToast(state.lang === "hi" ? "गाड़ी के फिल्टर हटाकर सभी पार्ट्स में खोजा गया" : "Vehicle filters cleared — showing all matches");
+    }
+
+    function resetAllFilters() {
+      cancelPendingAiCall();
+      state.search = "";
+      state.aiQueryKey = "";
+      state.aiResult = null;
+      state.aiError = "";
+      state.company = "";
+      state.vehicleType = "";
+      state.bs = "";
+      state.cc = "";
+      state.model = "";
+      state.year = "";
+      state.category = "";
+      state.includeUniversal = true;
+      state.visibleLimit = PAGE_SIZE;
+      if (state.inStockOnly) toggleInStockOnly();
+
+      document.getElementById("searchInput").value = "";
+      document.getElementById("clearSearchBtn").classList.add("hidden");
+      document.getElementById("includeUniversalToggle").checked = true;
+
+      syncAndPopulateAllFilters();
+      renderCatalogue(false);
+      showToast(state.lang === "hi" ? "सभी फिल्टर हटा दिए गए" : "All filters cleared");
+    }
+
+    function clearSearchInput() {
+      cancelPendingAiCall();
+      state.search = "";
+      state.aiQueryKey = "";
+      state.aiResult = null;
+      state.aiError = "";
+      state.visibleLimit = PAGE_SIZE;
+      const inp = document.getElementById("searchInput");
+      inp.value = "";
+      document.getElementById("clearSearchBtn").classList.add("hidden");
+      renderCatalogue(false);
+      inp.focus();
+    }
+
+    function applyQuickSearch(term) {
+      cancelPendingAiCall();
+      state.search = term;
+      state.visibleLimit = PAGE_SIZE;
+      const key = term.trim().toLowerCase();
+      state.aiResult = aiMemoryCache[key] || null;
+      state.aiQueryKey = state.aiResult ? key : "";
+      state.aiError = "";
+      document.getElementById("searchInput").value = term;
+      document.getElementById("clearSearchBtn").classList.remove("hidden");
+      addRecentSearch(term);
+      renderCatalogue(false);
+      document.getElementById("resultsAnchor").scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    // =========================================================================
+    // INIT & LANGUAGE
+    // =========================================================================
     window.addEventListener("DOMContentLoaded", () => {
       buildSearchIndex();
 
-      // Hide demo notice banner automatically when live Tally data.js is loaded
       if (Array.isArray(window.HERO_CATALOGUE_DATA) && window.HERO_CATALOGUE_DATA.length > 0) {
         const demoBanner = document.getElementById("demoNoticeBanner");
         if (demoBanner) demoBanner.classList.add("hidden");
@@ -1644,6 +2041,7 @@
       const searchInput = document.getElementById("searchInput");
       searchInput.addEventListener("input", (e) => {
         state.search = e.target.value;
+        state.visibleLimit = PAGE_SIZE;
         document.getElementById("clearSearchBtn").classList.toggle("hidden", !state.search.trim());
         const key = state.search.trim().toLowerCase();
         if (state.aiQueryKey !== key) {
@@ -1654,15 +2052,15 @@
         }
         renderCatalogue(false);
       });
+
       searchInput.addEventListener("keydown", (e) => {
         if (e.key === "Enter" && state.search.trim()) {
           const q = state.search.trim();
           addRecentSearch(q);
           searchInput.blur();
-          // On Enter, if local search didn't get a clean full match, ask Gemini immediately!
           const queryInfo = analyzeSearchQuery(q);
-          const baseFiltered = filterPartsExcluding(null).filter(p => !state.inStockOnly || p.inStock);
-          const fullHits = baseFiltered.filter(p => scorePartAgainstQuery(p, queryInfo).fullMatch).length;
+          const filteredParts = ALL_PARTS.filter(p => evaluatePartAgainstActiveFilters(p).pass);
+          const fullHits = filteredParts.filter(p => scorePartAgainstQuery(p, queryInfo).fullMatch).length;
           if (fullHits === 0 && !isLikelyPartNumber(q)) {
             triggerHybridGeminiAI(q, false);
           }
@@ -1675,15 +2073,12 @@
       });
 
       applyLanguageUI();
-      populateAllFilters();
+      syncAndPopulateAllFilters();
       renderPersonalBar();
       updateParchiBadges();
-      renderCatalogue();
+      renderCatalogue(false);
     });
 
-    // =========================================================================
-    // 6. LANGUAGE SWITCH
-    // =========================================================================
     function t(key) {
       return (I18N[state.lang] && I18N[state.lang][key]) || I18N.en[key] || key;
     }
@@ -1692,8 +2087,8 @@
       state.lang = state.lang === "en" ? "hi" : "en";
       localStorage.setItem("divyam_lang", state.lang);
       applyLanguageUI();
-      populateAllFilters();
-      renderCatalogue();
+      syncAndPopulateAllFilters();
+      renderCatalogue(false);
       showToast(state.lang === "hi" ? "भाषा हिंदी में बदल गई (सर्च सभी भाषाओं में काम करेगा)" : "Switched to English (Universal Search active)");
     }
 
@@ -1711,193 +2106,13 @@
     }
 
     // =========================================================================
-    // 7. 8-LAYER FILTER-IN-FILTER ENGINE
-    // =========================================================================
-    function partMatchesYear(part, yearNum, includeUniversal) {
-      if (!yearNum) return true;
-      if (includeUniversal && part.universal) return true;
-      if (Array.isArray(part.yearRanges) && part.yearRanges.length > 0) {
-        return part.yearRanges.some(([start, end]) => yearNum >= start && yearNum <= end);
-      }
-      return true;
-    }
-
-    function filterPartsExcluding(excludeKey) {
-      const includeUniversal = document.getElementById("includeUniversalToggle")?.checked ?? true;
-      const selectedYear = state.year ? parseInt(state.year, 10) : null;
-
-      return ALL_PARTS.filter((part) => {
-        if (excludeKey !== "company" && state.company && part.brand !== state.company) return false;
-        if (excludeKey !== "vehicleType" && state.vehicleType && !(part.vehicleTypes || []).includes(state.vehicleType)) return false;
-        if (excludeKey !== "bs" && state.bs && !(part.norms || []).includes(state.bs)) return false;
-        if (excludeKey !== "cc" && state.cc && !(part.ccs || []).includes(state.cc)) return false;
-        if (excludeKey !== "model" && state.model) {
-          const hasModel = (part.models || []).includes(state.model);
-          if (!hasModel && !(includeUniversal && part.universal)) return false;
-        }
-        if (excludeKey !== "year" && selectedYear && !partMatchesYear(part, selectedYear, includeUniversal)) return false;
-        if (excludeKey !== "category" && state.category && part.category !== state.category) return false;
-        return true;
-      });
-    }
-
-    function populateSelect(id, options, currentVal, defaultLabel) {
-      const sel = document.getElementById(id);
-      if (!sel) return;
-      sel.innerHTML = "";
-      const defOpt = document.createElement("option");
-      defOpt.value = "";
-      defOpt.textContent = defaultLabel;
-      sel.appendChild(defOpt);
-
-      options.forEach((optVal) => {
-        const opt = document.createElement("option");
-        opt.value = optVal;
-        opt.textContent = optVal;
-        if (String(optVal) === String(currentVal)) opt.selected = true;
-        sel.appendChild(opt);
-      });
-    }
-
-    function populateAllFilters() {
-      const companyPool = filterPartsExcluding("company");
-      const companies = [...new Set(companyPool.map(p => p.brand).filter(Boolean))].sort();
-      populateSelect("filterCompany", companies, state.company, t("allCompanies"));
-
-      const vtPool = filterPartsExcluding("vehicleType");
-      const vts = ["Bike", "Scooty"].filter(v => vtPool.some(p => (p.vehicleTypes || []).includes(v)));
-      populateSelect("filterVehicleType", vts, state.vehicleType, t("allTypes"));
-
-      const bsPool = filterPartsExcluding("bs");
-      const bss = ["BS3", "BS4", "BS6"].filter(b => bsPool.some(p => (p.norms || []).includes(b)));
-      populateSelect("filterBS", bss, state.bs, t("allBS"));
-
-      const ccOrder = ["100cc", "110cc", "125cc", "150cc", "160cc", "200cc+"];
-      const ccPool = filterPartsExcluding("cc");
-      const ccs = ccOrder.filter(c => ccPool.some(p => (p.ccs || []).includes(c)));
-      populateSelect("filterCC", ccs, state.cc, t("allCC"));
-
-      const modelPool = filterPartsExcluding("model");
-      const models = [...new Set(modelPool.flatMap(p => p.models || []))].sort();
-      populateSelect("filterModel", models, state.model, t("allModels"));
-
-      const yearPool = filterPartsExcluding("year");
-      const yearSet = new Set();
-      yearPool.forEach((p) => {
-        (p.yearRanges || []).forEach(([s, e]) => {
-          for (let y = s; y <= e; y++) yearSet.add(y);
-        });
-      });
-      const years = [...yearSet].sort((a, b) => b - a);
-      populateSelect("filterYear", years, state.year, t("allYears"));
-
-      const catPool = filterPartsExcluding("category");
-      const cats = ["Engine Parts", "Body Parts"].filter(c => catPool.some(p => p.category === c));
-      populateSelect("filterCategory", cats, state.category, t("allCategories"));
-
-      const hiddenActive = [state.bs, state.cc, state.year, state.category].filter(Boolean).length;
-      const badge = document.getElementById("hiddenFilterCountBadge");
-      badge.textContent = hiddenActive;
-      badge.classList.toggle("hidden", hiddenActive === 0);
-
-      document.getElementById("saveBikeBtn").classList.toggle("hidden", !(state.model || state.company));
-    }
-
-    function onFilterChange() {
-      state.company = document.getElementById("filterCompany").value;
-      state.vehicleType = document.getElementById("filterVehicleType").value;
-      state.bs = document.getElementById("filterBS").value;
-      state.cc = document.getElementById("filterCC").value;
-      state.model = document.getElementById("filterModel").value;
-      state.year = document.getElementById("filterYear").value;
-      state.category = document.getElementById("filterCategory").value;
-
-      populateAllFilters();
-      renderCatalogue();
-    }
-
-    function toggleMoreFilters() {
-      state.moreFiltersOpen = !state.moreFiltersOpen;
-      document.getElementById("moreFiltersPanel").classList.toggle("hidden", !state.moreFiltersOpen);
-      document.getElementById("moreFiltersBtnLabel").textContent = state.moreFiltersOpen
-        ? t("hideMoreFilters")
-        : t("moreFilters");
-    }
-
-    function toggleInStockOnly() {
-      state.inStockOnly = !state.inStockOnly;
-      const btn = document.getElementById("inStockToggleBtn");
-      const dot = document.getElementById("inStockDot");
-      if (state.inStockOnly) {
-        btn.classList.remove("bg-slate-100", "text-slate-700", "border-slate-300");
-        btn.classList.add("bg-emerald-600", "text-white", "border-emerald-700");
-        dot.classList.remove("bg-slate-400");
-        dot.classList.add("bg-emerald-200");
-      } else {
-        btn.classList.add("bg-slate-100", "text-slate-700", "border-slate-300");
-        btn.classList.remove("bg-emerald-600", "text-white", "border-emerald-700");
-        dot.classList.add("bg-slate-400");
-        dot.classList.remove("bg-emerald-200");
-      }
-      renderCatalogue();
-    }
-
-    function resetAllFilters() {
-      cancelPendingAiCall();
-      state.search = "";
-      state.aiQueryKey = "";
-      state.aiResult = null;
-      state.aiError = "";
-      state.company = "";
-      state.vehicleType = "";
-      state.bs = "";
-      state.cc = "";
-      state.model = "";
-      state.year = "";
-      state.category = "";
-      if (state.inStockOnly) toggleInStockOnly();
-
-      document.getElementById("searchInput").value = "";
-      document.getElementById("clearSearchBtn").classList.add("hidden");
-      document.getElementById("includeUniversalToggle").checked = true;
-
-      populateAllFilters();
-      renderCatalogue();
-      showToast(state.lang === "hi" ? "सभी फिल्टर हटा दिए गए" : "All filters cleared");
-    }
-
-    function clearSearchInput() {
-      cancelPendingAiCall();
-      state.search = "";
-      state.aiQueryKey = "";
-      state.aiResult = null;
-      state.aiError = "";
-      const inp = document.getElementById("searchInput");
-      inp.value = "";
-      document.getElementById("clearSearchBtn").classList.add("hidden");
-      renderCatalogue();
-      inp.focus();
-    }
-
-    function applyQuickSearch(term) {
-      cancelPendingAiCall();
-      state.search = term;
-      const key = term.trim().toLowerCase();
-      state.aiResult = aiMemoryCache[key] || null;
-      state.aiQueryKey = state.aiResult ? key : "";
-      state.aiError = "";
-      document.getElementById("searchInput").value = term;
-      document.getElementById("clearSearchBtn").classList.remove("hidden");
-      addRecentSearch(term);
-      renderCatalogue(false);
-      document.getElementById("resultsAnchor").scrollIntoView({ behavior: "smooth", block: "start" });
-    }
-
-    // =========================================================================
-    // 8. RENDER CATALOGUE WITH LOCAL FUZZY + HYBRID GEMINI AI RELEVANCE RANKING
+    // RENDER CATALOGUE + PAGINATION + CROSS-VEHICLE RECOVERY
     // =========================================================================
     function renderCatalogue(isVoiceTrigger = false) {
-      const baseFiltered = filterPartsExcluding(null).filter(p => !state.inStockOnly || p.inStock);
+      const evaluatedBase = ALL_PARTS
+        .map(part => ({ part, ...evaluatePartAgainstActiveFilters(part) }))
+        .filter(x => x.pass);
+
       const trimmedSearch = state.search.trim();
       const hasSearch = !!trimmedSearch;
       const queryKey = trimmedSearch.toLowerCase();
@@ -1914,28 +2129,39 @@
       let localFullCount = 0;
 
       if (!hasSearch) {
-        finalResults = baseFiltered.map(part => ({ part, oldAliasHit: false, score: 100 }));
+        // Exact model/year matches ALWAYS come first, followed by universal matches, then in-stock priority
+        finalResults = evaluatedBase
+          .map(x => ({
+            part: x.part,
+            exactMatch: x.exactMatch,
+            oldAliasHit: false,
+            score: (x.exactMatch ? 200 : 100) + (x.part.inStock ? 10 : 0)
+          }))
+          .sort((a, b) => b.score - a.score);
       } else {
-        const scored = baseFiltered.map(part => {
-          const res = scorePartAgainstQuery(part, queryInfo);
+        const scored = evaluatedBase.map(x => {
+          const res = scorePartAgainstQuery(x.part, queryInfo);
           if (res.oldAliasHit) {
-            oldAliasBannerNote = `Old Part No (${res.matchedOldNo}) → New Genuine Part: ${part.partNo}`;
+            oldAliasBannerNote = `Old Part No (${res.matchedOldNo}) → New Genuine Part: ${x.part.partNo}`;
           }
-          return { part, ...res };
+          const exactBoost = x.exactMatch ? 25 : 0;
+          return { part: x.part, exactMatch: x.exactMatch, ...res, score: res.score + exactBoost };
         });
 
         const fullMatches = scored.filter(x => x.fullMatch);
         localFullCount = fullMatches.length;
 
         if (activeAiData) {
-          // Combine Real Gemini AI understanding with local scores so the exact OEM part rises to #1!
-          const aiScored = baseFiltered
-            .map(part => {
-              const aiRes = scorePartAgainstAiResult(part, activeAiData);
-              const locRes = scored.find(s => s.part.partNo === part.partNo);
-              const combined = (aiRes.matched ? aiRes.score : 0) + (locRes && locRes.fullMatch ? locRes.score * 0.5 : 0);
+          const aiScored = evaluatedBase
+            .map(x => {
+              const aiRes = scorePartAgainstAiResult(x.part, activeAiData);
+              const locRes = scored.find(s => s.part.partNo === x.part.partNo);
+              const combined = (aiRes.matched ? aiRes.score : 0)
+                + (locRes && locRes.fullMatch ? locRes.score * 0.5 : 0)
+                + (x.exactMatch ? 20 : 0);
               return {
-                part,
+                part: x.part,
+                exactMatch: x.exactMatch,
                 oldAliasHit: !!(locRes && locRes.oldAliasHit),
                 fuzzyHit: !!(locRes && locRes.fuzzyHit),
                 matched: aiRes.matched || !!(locRes && locRes.fullMatch),
@@ -1964,13 +2190,14 @@
           usedFuzzyMatch = finalResults.some(x => x.fuzzyHit);
         }
 
-        // Automatically call Hybrid Real Gemini AI if local search didn't find a strong full match!
         if (!activeAiData && !isAiLoadingForQuery && !oldAliasBannerNote) {
           scheduleAutoGeminiIfNeeded(trimmedSearch, localFullCount, finalResults.length, isVoiceTrigger);
         }
       }
 
-      // Update Smart Local + Hybrid Gemini AI Insight Bar
+      lastRenderedResults = finalResults;
+
+      // Update AI Insight Bar
       const aiBar = document.getElementById("aiInsightBar");
       const aiIcon = document.getElementById("aiInsightIcon");
       const aiTxt = document.getElementById("aiInsightText");
@@ -2021,7 +2248,6 @@
         askInlineBtn.classList.toggle("hidden", isLikelyPartNumber(trimmedSearch));
         aiBar.classList.remove("hidden");
       } else if (hasSearch && trimmedSearch.length >= 3 && !isLikelyPartNumber(trimmedSearch) && finalResults.length > 0) {
-        // Subtle 1-tap Gemini AI helper if mechanic wants deeper understanding
         aiBar.classList.add("bg-indigo-50", "border-indigo-200", "text-indigo-950");
         aiIcon.textContent = "✨";
         aiTxt.textContent = state.lang === "hi"
@@ -2041,19 +2267,64 @@
 
       const grid = document.getElementById("partsGrid");
       const noRes = document.getElementById("noResultsBox");
+      const loadMoreCont = document.getElementById("loadMoreContainer");
       const noResAiBtn = document.getElementById("noResultsAskAiBtn");
+      const hintBox = document.getElementById("noResultsFilterHintBox");
+      const hintBtn = document.getElementById("noResultsFilterHintBtn");
+
       if (noResAiBtn) {
         noResAiBtn.classList.toggle("hidden", !hasSearch || isAiLoadingForQuery || isLikelyPartNumber(trimmedSearch));
       }
 
       if (finalResults.length === 0) {
         grid.innerHTML = "";
+        loadMoreCont.classList.add("hidden");
         noRes.classList.remove("hidden");
+
+        // Check if matches exist when vehicle filters are cleared!
+        if (hasSearch && hasAnyVehicleFilterActive()) {
+          const globalHits = ALL_PARTS.filter(p => scorePartAgainstQuery(p, queryInfo).matched).length;
+          if (globalHits > 0) {
+            hintBox.classList.remove("hidden");
+            hintBtn.textContent = state.lang === "hi"
+              ? `🔍 अन्य गाड़ियों में ${globalHits} पार्ट मिले — गाड़ी फिल्टर हटाकर देखें`
+              : `🔍 ${globalHits} Match(es) Found in All Vehicles — Clear Filters & Show`;
+          } else {
+            hintBox.classList.add("hidden");
+          }
+        } else {
+          hintBox.classList.add("hidden");
+        }
         return;
       }
 
       noRes.classList.add("hidden");
-      grid.innerHTML = finalResults.map(({ part, oldAliasHit }) => buildPartCardHTML(part, oldAliasHit)).join("");
+      hintBox.classList.add("hidden");
+      paintVisibleCards();
+    }
+
+    function paintVisibleCards() {
+      const grid = document.getElementById("partsGrid");
+      const loadMoreCont = document.getElementById("loadMoreContainer");
+      const loadMoreBtn = document.getElementById("loadMoreBtn");
+
+      const slice = lastRenderedResults.slice(0, state.visibleLimit);
+      grid.innerHTML = slice.map(({ part, oldAliasHit }) => buildPartCardHTML(part, oldAliasHit)).join("");
+
+      const remaining = lastRenderedResults.length - slice.length;
+      if (remaining > 0) {
+        loadMoreCont.classList.remove("hidden");
+        loadMoreBtn.textContent = state.lang === "hi"
+          ? `⬇️ और पार्ट्स दिखाएँ (${remaining} बाकी हैं)`
+          : `⬇️ Load More Parts (${remaining} remaining)`;
+      } else {
+        loadMoreCont.classList.add("hidden");
+      }
+    }
+
+    function loadMoreParts() {
+      state.visibleLimit += PAGE_SIZE;
+      paintVisibleCards();
     }
 
     function renderActiveFilterChips() {
@@ -2077,12 +2348,13 @@
 
     function removeSingleFilter(key) {
       state[key] = "";
-      populateAllFilters();
-      renderCatalogue();
+      state.visibleLimit = PAGE_SIZE;
+      syncAndPopulateAllFilters();
+      renderCatalogue(false);
     }
 
     // =========================================================================
-    // 9. PART CARD RENDERER
+    // PART CARD RENDERER
     // =========================================================================
     function buildPartCardHTML(part, oldAliasHit) {
       const brandColors = {
@@ -2135,10 +2407,10 @@
         ? "bg-wa-600 hover:bg-wa-700 text-white"
         : "bg-amber-600 hover:bg-amber-700 text-white";
 
-      const fallbackImg = `https://placehold.co/320x240/f8fafc/334155?text=${encodeURIComponent(part.brand + ' ' + part.partNo)}`;
+      const fallbackImg = `https://placehold.co/320x240/f8fafc/334155?text=${encodeURIComponent(part.brand + " " + part.partNo)}`;
 
       return `
-        <article class="bg-white rounded-2xl shadow-sm hover:shadow-md border ${oldAliasHit ? 'border-amber-400 ring-2 ring-amber-200' : 'border-slate-200'} overflow-hidden flex flex-col justify-between transition">
+        <article class="bg-white rounded-2xl shadow-sm hover:shadow-md border ${oldAliasHit ? "border-amber-400 ring-2 ring-amber-200" : "border-slate-200"} overflow-hidden flex flex-col justify-between transition">
           <div class="p-3.5 sm:p-4 space-y-3">
             <div class="flex items-center justify-between gap-2 flex-wrap">
               <div class="flex items-center gap-1.5">
@@ -2229,11 +2501,11 @@
 
     function toggleModelsExpand(partNo) {
       state.expandedModels[partNo] = !state.expandedModels[partNo];
-      renderCatalogue();
+      paintVisibleCards();
     }
 
     // =========================================================================
-    // 10. MECHANIC PARCHI, WHATSAPP, VOICE, SAVED BIKE & HELPERS
+    // MECHANIC PARCHI, WHATSAPP, VOICE, SAVED BIKE & HELPERS
     // =========================================================================
     function saveParchi() {
       localStorage.setItem("divyam_parchi", JSON.stringify(state.parchi));
@@ -2253,7 +2525,7 @@
       if (existing) existing.orderQty += 1;
       else state.parchi.push({ partNo: part.partNo, brand: part.brand, nameEn: part.nameEn, nameHi: part.nameHi, mrp: part.mrp || 0, orderQty: 1 });
       saveParchi();
-      renderCatalogue();
+      paintVisibleCards();
       renderParchiDrawer();
       showToast(state.lang === "hi" ? "पर्ची में जुड़ गया!" : "Added to Mechanic List!");
     }
@@ -2264,14 +2536,14 @@
       state.parchi[idx].orderQty += delta;
       if (state.parchi[idx].orderQty <= 0) state.parchi.splice(idx, 1);
       saveParchi();
-      renderCatalogue();
+      paintVisibleCards();
       renderParchiDrawer();
     }
 
     function clearParchiList() {
       state.parchi = [];
       saveParchi();
-      renderCatalogue();
+      paintVisibleCards();
       renderParchiDrawer();
       showToast(state.lang === "hi" ? "पर्ची खाली कर दी गई" : "Mechanic List cleared");
     }
@@ -2302,7 +2574,7 @@
         const lineTotal = (item.mrp || 0) * item.orderQty;
         totalMrp += lineTotal;
         return `
-          <div class="bg-white rounded-2xl p-3 border border-slate-200 shadow-xs flex items-center justify-between gap-2">
+          <div class="bg-white rounded-2xl p-3 border border-slate-200 shadow-sm flex items-center justify-between gap-2">
             <div class="min-w-0 flex-1">
               <div class="flex items-center gap-1.5">
                 <span class="text-[10px] font-extrabold uppercase px-1.5 py-0.5 rounded bg-slate-100 text-slate-700">${escapeHTML(item.brand)}</span>
@@ -2396,7 +2668,7 @@
 
         title.textContent = state.lang === "hi" ? "सुन रहा हूँ... पार्ट का नाम बोलें" : "Listening... Speak Part Name";
         sub.textContent = state.lang === "hi"
-          ? 'हिंदी या देसी नाम बोलें — जैसे "सुपर चेन सेट" या "एक्टिवा ब्रेक लेदर"'
+          ? 'हिंदी या देसी नाम बोलें — जैसे "सुपर चेन सेट" या "धुआं रोकने वाली वाल्व रबर"'
           : 'Speak in Hindi, English or Garage name — e.g. "सुपर चेन सेट"';
         micBtn.classList.add("mic-listening");
 
@@ -2422,6 +2694,7 @@
       stopVoiceSearch();
       cancelPendingAiCall();
       state.search = phrase;
+      state.visibleLimit = PAGE_SIZE;
       const key = phrase.trim().toLowerCase();
       state.aiResult = aiMemoryCache[key] || null;
       state.aiQueryKey = state.aiResult ? key : "";
@@ -2435,7 +2708,7 @@
     }
 
     function saveCurrentBike() {
-      const bikeObj = { company: state.company, vehicleType: state.vehicleType, model: state.model, bs: state.bs, year: state.year };
+      const bikeObj = { company: state.company, vehicleType: state.vehicleType, model: state.model, bs: state.bs, cc: state.cc, year: state.year };
       bikeObj.label = [bikeObj.company, bikeObj.model || bikeObj.vehicleType, bikeObj.bs, bikeObj.year].filter(Boolean).join(" ") || "My Bike";
       state.savedBike = bikeObj;
       localStorage.setItem("divyam_saved_bike", JSON.stringify(bikeObj));
@@ -2449,9 +2722,11 @@
       state.vehicleType = state.savedBike.vehicleType || "";
       state.model = state.savedBike.model || "";
       state.bs = state.savedBike.bs || "";
+      state.cc = state.savedBike.cc || "";
       state.year = state.savedBike.year || "";
-      populateAllFilters();
-      renderCatalogue();
+      state.visibleLimit = PAGE_SIZE;
+      syncAndPopulateAllFilters();
+      renderCatalogue(false);
       showToast(`⭐ ${state.savedBike.label}`);
     }
 
