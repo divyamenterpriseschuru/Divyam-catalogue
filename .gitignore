@@ -13,3 +13,4 @@ part_aliases.json
 TVS_Stock.xlsx
 Honda_Stock.xlsx
 *.pyc
+excel_skipped_rows.txt
