@@ -7,6 +7,15 @@
   <meta name="description" content="Divyam Enterprises, Churu — Hero, TVS & Honda Genuine Spare Parts Digital E-Catalogue with Hindi/English Switch, Smart 7-Layer Filter, Hybrid Gemini AI Search & WhatsApp Ordering." />
   <title>Divyam Enterprises Churu — Genuine Spare Parts E-Catalogue</title>
 
+  <!-- PWA Mobile App Manifest & iOS Home Screen Support -->
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/png" href="photos/app-icon-192.png" />
+  <link rel="apple-touch-icon" href="photos/app-icon-192.png" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Divyam Parts" />
+
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
 
@@ -94,6 +103,17 @@
 
         <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
           <button
+            id="pwaInstallBtn"
+            type="button"
+            onclick="installPwaApp()"
+            class="hidden items-center gap-1 px-2.5 sm:px-3 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white font-extrabold text-xs sm:text-sm shadow transition active:scale-95"
+            title="Install Divyam Parts Mobile App"
+          >
+            <span>📲</span>
+            <span data-i18n="installApp">Install App</span>
+          </button>
+
+          <button
             id="langToggleBtn"
             type="button"
             onclick="toggleLanguage()"
@@ -131,6 +151,14 @@
   <!-- MAIN CONTENT CONTAINER                                                  -->
   <!-- ======================================================================= -->
   <main class="max-w-7xl mx-auto px-3 sm:px-6 pt-3 sm:pt-5 space-y-3.5">
+
+    <!-- OFFLINE MODE STATUS BANNER (Auto-shows when mobile internet is OFF) -->
+    <div id="offlineStatusBanner" class="hidden bg-amber-50 border border-amber-300 rounded-2xl px-3.5 py-2.5 flex items-center gap-2 text-xs sm:text-sm text-amber-950 shadow-sm">
+      <span class="text-base shrink-0">📡</span>
+      <p class="font-bold leading-snug" data-i18n="offlineBanner">
+        Offline Mode Active — Catalogue, 7 Filters &amp; Local Search work without internet. (WhatsApp &amp; Gemini AI need internet.)
+      </p>
+    </div>
 
     <!-- STANDALONE DEMO NOTICE (Auto-hides when real data.js is loaded) -->
     <div id="demoNoticeBanner" class="bg-emerald-50 border border-emerald-300 rounded-2xl px-3.5 py-2.5 flex items-start sm:items-center justify-between gap-2 text-xs sm:text-sm text-emerald-950 shadow-sm">
@@ -1164,7 +1192,11 @@
         askAiBtn: "Ask Gemini AI",
         aiThinking: "Real Gemini AI is understanding your mechanic query...",
         aiBadgePrefix: "Gemini AI understood:",
-        aiNoMatchNote: "Gemini AI understood your query, but no matching part is currently in this filtered list."
+        aiNoMatchNote: "Gemini AI understood your query, but no matching part is currently in this filtered list.",
+        installApp: "Install App",
+        offlineBanner: "Offline Mode Active — Catalogue, 7 Filters & Local Search work without internet. (WhatsApp & Gemini AI need internet.)",
+        iosInstallHint: "iPhone: Tap Share (⬆️) at the bottom → 'Add to Home Screen'",
+        appInstalledToast: "Divyam Parts App installed on Home Screen!"
       },
       hi: {
         langToggle: "English",
@@ -1231,7 +1263,11 @@
         askAiBtn: "Gemini AI से ढूँढें",
         aiThinking: "Real Gemini AI आपकी बात समझकर सही पार्ट ढूँढ रहा है...",
         aiBadgePrefix: "Gemini AI ने समझा:",
-        aiNoMatchNote: "Gemini AI ने आपका पार्ट समझ लिया, लेकिन अभी के फिल्टर/स्टॉक लिस्ट में यह पार्ट नहीं मिला।"
+        aiNoMatchNote: "Gemini AI ने आपका पार्ट समझ लिया, लेकिन अभी के फिल्टर/स्टॉक लिस्ट में यह पार्ट नहीं मिला।",
+        installApp: "ऐप इंस्टॉल",
+        offlineBanner: "ऑफलाइन मोड चालू — पूरा कैटलॉग, 7 फिल्टर और लोकल सर्च बिना नेट के चल रहे हैं। (WhatsApp और Gemini AI के लिए नेट चाहिए।)",
+        iosInstallHint: "iPhone: नीचे Share (⬆️) दबाएँ → 'Add to Home Screen' चुनें",
+        appInstalledToast: "Divyam Parts ऐप आपके फोन की होम स्क्रीन पर इंस्टॉल हो गया!"
       }
     };
 
@@ -1588,6 +1624,7 @@
     let aiDebounceTimer = null;
     let aiAbortController = null;
     let lastRenderedResults = [];
+    let deferredPwaPrompt = null;
 
     function isLikelyPartNumber(str) {
       const cleaned = (str || "").trim().replace(/[\s\-]/g, "");
@@ -2191,7 +2228,100 @@
       renderPersonalBar();
       updateParchiBadges();
       renderCatalogue(false);
+      initPwaSupport();
     });
+
+    // =========================================================================
+    // PWA MOBILE APP SUPPORT (INSTALL BUTTON + SERVICE WORKER + OFFLINE BADGE)
+    // =========================================================================
+    function isRunningStandalonePwa() {
+      return (
+        window.matchMedia("(display-mode: standalone)").matches ||
+        window.navigator.standalone === true
+      );
+    }
+
+    function isIosSafariBrowser() {
+      const ua = window.navigator.userAgent || "";
+      return /iPhone|iPad|iPod/i.test(ua) && !window.MSStream;
+    }
+
+    function showPwaInstallButton(visible) {
+      const btn = document.getElementById("pwaInstallBtn");
+      if (!btn) return;
+      btn.classList.toggle("hidden", !visible);
+      btn.classList.toggle("flex", !!visible);
+    }
+
+    function updateOnlineStatus() {
+      const banner = document.getElementById("offlineStatusBanner");
+      if (!banner) return;
+      banner.classList.toggle("hidden", navigator.onLine !== false);
+    }
+
+    function initPwaSupport() {
+      updateOnlineStatus();
+      window.addEventListener("online", updateOnlineStatus);
+      window.addEventListener("offline", updateOnlineStatus);
+
+      // Register Service Worker ONLY on HTTPS or localhost (never errors on local file://)
+      const canUseSw =
+        "serviceWorker" in navigator &&
+        (window.location.protocol === "https:" ||
+          window.location.hostname === "localhost" ||
+          window.location.hostname === "127.0.0.1");
+
+      if (canUseSw) {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      }
+
+      if (isRunningStandalonePwa()) {
+        showPwaInstallButton(false);
+        return;
+      }
+
+      // Android / Desktop Chrome & Edge native install prompt
+      window.addEventListener("beforeinstallprompt", (e) => {
+        e.preventDefault();
+        deferredPwaPrompt = e;
+        showPwaInstallButton(true);
+      });
+
+      window.addEventListener("appinstalled", () => {
+        deferredPwaPrompt = null;
+        showPwaInstallButton(false);
+        showToast("🎉 " + t("appInstalledToast"));
+      });
+
+      // iPhone Safari fallback button (shows clean 1-line Add to Home Screen guide)
+      if (isIosSafariBrowser() && window.location.protocol === "https:") {
+        showPwaInstallButton(true);
+      }
+    }
+
+    async function installPwaApp() {
+      if (deferredPwaPrompt) {
+        deferredPwaPrompt.prompt();
+        try {
+          const choice = await deferredPwaPrompt.userChoice;
+          if (choice && choice.outcome === "accepted") {
+            showPwaInstallButton(false);
+          }
+        } catch (e) {}
+        deferredPwaPrompt = null;
+        return;
+      }
+
+      if (isIosSafariBrowser()) {
+        showToast("📲 " + t("iosInstallHint"));
+      } else {
+        showToast(
+          state.lang === "hi"
+            ? "Chrome मेन्यू (⋮) → 'Add to Home screen' से ऐप इंस्टॉल करें!"
+            : "Open Chrome Menu (⋮) → Tap 'Add to Home screen' to install!"
+        );
+      }
+    }
 
     function t(key) {
       return (I18N[state.lang] && I18N[state.lang][key]) || I18N.en[key] || key;

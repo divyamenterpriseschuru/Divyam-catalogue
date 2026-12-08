@@ -1,0 +1,40 @@
+{
+  "id": "./index.html",
+  "name": "Divyam Enterprises — Genuine Spare Parts",
+  "short_name": "Divyam Parts",
+  "description": "Divyam Enterprises, Churu (Rajasthan) — Hero, TVS & Honda Genuine Spare Parts Digital E-Catalogue with Official MRP, 7-Layer Filter & WhatsApp Ordering.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0f172a",
+  "theme_color": "#b91c1c",
+  "lang": "en-IN",
+  "categories": ["shopping", "business", "utilities"],
+  "icons": [
+    {
+      "src": "./photos/app-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./photos/app-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "./photos/app-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./photos/app-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
