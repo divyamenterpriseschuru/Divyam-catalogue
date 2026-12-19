@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
   <meta name="theme-color" content="#b91c1c" />
-  <meta name="description" content="Divyam Enterprises, Churu — Hero, TVS & Honda Genuine Spare Parts Digital E-Catalogue with Hindi/English Switch, Smart 7-Layer Filter, Hybrid Gemini AI Search & WhatsApp Ordering." />
+  <meta name="description" content="Divyam Enterprises, Churu — Hero, TVS & Honda Genuine Spare Parts Digital E-Catalogue with Hindi/English Switch, Smart 7-Layer Filter, Pro Garage AI Search & WhatsApp Ordering." />
   <title>Divyam Enterprises Churu — Genuine Spare Parts E-Catalogue</title>
 
   <!-- PWA Mobile App Manifest & iOS Home Screen Support -->
@@ -172,7 +172,7 @@
     </div>
 
     <!-- ===================================================================== -->
-    <!-- UNIVERSAL SMART FUZZY + HYBRID GEMINI AI SEARCH + VOICE MIC           -->
+    <!-- UNIVERSAL PRO GARAGE AI SEARCH + ENGLISH VOICE MIC                    -->
     <!-- ===================================================================== -->
     <section class="bg-white rounded-2xl shadow-md border border-slate-200 p-3 sm:p-4 space-y-3">
       <div class="flex items-stretch gap-2">
@@ -183,7 +183,7 @@
             type="text"
             autocomplete="off"
             spellcheck="false"
-            placeholder="Type/Speak anything: chain set, garari set, brek ledar, splndr klch, 20K710S..."
+            placeholder="Type or Speak: Splendor clutch plate, HF Deluxe chain set, chimta, katori, 20K710S..."
             class="w-full pl-10 pr-11 py-3.5 rounded-xl bg-slate-50 border-2 border-slate-300 focus:border-brand-600 focus:bg-white focus:outline-none text-sm sm:text-base font-semibold text-slate-900 placeholder:text-slate-400 placeholder:font-normal transition"
           />
           <button
@@ -202,12 +202,15 @@
           type="button"
           onclick="startVoiceSearch()"
           class="px-3.5 sm:px-5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-sm sm:text-base flex items-center justify-center gap-1.5 shadow-md transition active:scale-95 shrink-0"
-          title="Speak Part Name in Hindi / Local Garage Language"
+          title="Speak Bike + Part Name (Auto types in English)"
         >
           <span class="text-xl">🎙️</span>
           <span class="hidden sm:inline" data-i18n="speakBtn">Speak</span>
         </button>
       </div>
+
+      <!-- Smart Auto-Detected Bike + Part Context Pills (Zero Ghost-Filter Lock!) -->
+      <div id="smartQueryPillsBar" class="hidden flex-wrap items-center gap-1.5 text-xs"></div>
 
       <!-- Smart Local + Real Gemini Hybrid AI Insight Bar -->
       <div id="aiInsightBar" class="hidden rounded-xl bg-indigo-50 border border-indigo-200 px-3 py-2 text-xs sm:text-sm text-indigo-950 flex flex-wrap items-center justify-between gap-2">
@@ -238,7 +241,7 @@
         <button type="button" onclick="applyQuickSearch('brake shoe')" class="shrink-0 px-3 py-1.5 rounded-full bg-slate-100 hover:bg-brand-50 hover:text-brand-700 border border-slate-200 text-xs font-bold text-slate-700 transition active:scale-95">🛑 brake shoe</button>
         <button type="button" onclick="applyQuickSearch('air filter')" class="shrink-0 px-3 py-1.5 rounded-full bg-slate-100 hover:bg-brand-50 hover:text-brand-700 border border-slate-200 text-xs font-bold text-slate-700 transition active:scale-95">💨 air filter</button>
         <button type="button" onclick="applyQuickSearch('packing')" class="shrink-0 px-3 py-1.5 rounded-full bg-slate-100 hover:bg-brand-50 hover:text-brand-700 border border-slate-200 text-xs font-bold text-slate-700 transition active:scale-95">📄 packing / gasket</button>
-        <button type="button" onclick="applyQuickSearch('valve')" class="shrink-0 px-3 py-1.5 rounded-full bg-slate-100 hover:bg-brand-50 hover:text-brand-700 border border-slate-200 text-xs font-bold text-slate-700 transition active:scale-95">🔴 valve / seal</button>
+        <button type="button" onclick="applyQuickSearch('valve seal')" class="shrink-0 px-3 py-1.5 rounded-full bg-slate-100 hover:bg-brand-50 hover:text-brand-700 border border-slate-200 text-xs font-bold text-slate-700 transition active:scale-95">🔴 valve / seal</button>
       </div>
 
       <!-- Recent Searches & Saved Bike Bar -->
@@ -400,7 +403,7 @@
     </div>
 
     <!-- ===================================================================== -->
-    <!-- PARTS GRID + FAST PAGINATION                                          -->
+    <!-- MAIN PARTS GRID + FAST PAGINATION                                     -->
     <!-- ===================================================================== -->
     <section id="partsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-4"></section>
 
@@ -466,6 +469,21 @@
           <span data-i18n="showAllParts">Show All Parts</span>
         </button>
       </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- RELATED / COMPANION PARTS SECTION (SHOWN AUTOMATICALLY BELOW MAIN)    -->
+    <!-- ===================================================================== -->
+    <section id="relatedPartsSection" class="hidden pt-4 space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-2 px-3.5 py-2.5 rounded-2xl bg-gradient-to-r from-indigo-50 via-slate-50 to-amber-50 border border-indigo-200 shadow-sm">
+        <div class="flex items-center gap-2 flex-wrap">
+          <span class="text-lg">🔗</span>
+          <h2 id="relatedPartsTitle" class="text-sm sm:text-base font-extrabold text-slate-900" data-i18n="relatedTitle">Related / Companion Parts</h2>
+          <span id="relatedPartsReasonBadge" class="px-2.5 py-0.5 rounded-full bg-indigo-100 text-indigo-800 border border-indigo-200 text-[11px] font-bold"></span>
+        </div>
+        <span id="relatedPartsCountBadge" class="px-2.5 py-0.5 rounded-full bg-slate-900 text-white text-xs font-extrabold">0</span>
+      </div>
+      <div id="relatedPartsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5 sm:gap-4"></div>
     </section>
 
     <footer class="pt-6 pb-4 text-center text-xs text-slate-500 space-y-1">
@@ -559,20 +577,20 @@
         🎙️
       </div>
       <div class="space-y-1">
-        <h3 id="voiceModalTitle" class="text-lg font-extrabold text-slate-900">Listening... Speak Part Name</h3>
+        <h3 id="voiceModalTitle" class="text-lg font-extrabold text-slate-900">Listening... Speak Bike &amp; Part</h3>
         <p id="voiceModalSubtitle" class="text-sm text-slate-600">
-          Speak in Hindi, English, or Local Garage language — e.g. "सुपर चेन सेट दिखाओ" or "ताला चाबी सेट"
+          Speak naturally in Hindi or English — auto-types in clean English! e.g. "Super Splendor chain set" or "HF Deluxe clutch plate"
         </p>
       </div>
 
       <div class="bg-slate-50 rounded-2xl p-3 border border-slate-200 space-y-2">
-        <p class="text-[11px] font-bold uppercase tracking-wider text-slate-500" data-i18n="tryVoiceExamples">Or tap to test Hybrid Gemini AI:</p>
+        <p class="text-[11px] font-bold uppercase tracking-wider text-slate-500" data-i18n="tryVoiceExamples">Or tap to test Pro Garage AI:</p>
         <div class="flex flex-wrap justify-center gap-1.5">
-          <button type="button" onclick="simulateVoicePhrase('इंजन का सफेद धुआं रोकने वाली वाल्व की रबर')" class="px-2.5 py-1.5 rounded-full bg-violet-50 border border-violet-300 hover:border-violet-500 text-xs font-bold text-violet-900">✨ "धुआं रोकने वाली रबर"</button>
-          <button type="button" onclick="simulateVoicePhrase('चेन को जोड़ने वाला लॉक')" class="px-2.5 py-1.5 rounded-full bg-violet-50 border border-violet-300 hover:border-violet-500 text-xs font-bold text-violet-900">✨ "चेन जोड़ने वाला लॉक"</button>
-          <button type="button" onclick="simulateVoicePhrase('इंजन के साइड कवर की पैकिंग')" class="px-2.5 py-1.5 rounded-full bg-violet-50 border border-violet-300 hover:border-violet-500 text-xs font-bold text-violet-900">✨ "कवर की पैकिंग"</button>
-          <button type="button" onclick="simulateVoicePhrase('सुपर स्प्लेंडर चेन सेट दिखाओ')" class="px-2.5 py-1.5 rounded-full bg-white border border-slate-300 hover:border-brand-500 text-xs font-bold text-slate-800">"सुपर चेन सेट"</button>
-          <button type="button" onclick="simulateVoicePhrase('ताला चाबी सेट')" class="px-2.5 py-1.5 rounded-full bg-white border border-slate-300 hover:border-brand-500 text-xs font-bold text-slate-800">"ताला चाबी सेट"</button>
+          <button type="button" onclick="simulateVoicePhrase('Super Splendor chain set')" class="px-2.5 py-1.5 rounded-full bg-white border border-slate-300 hover:border-brand-500 text-xs font-bold text-slate-800">"Super Splendor chain set"</button>
+          <button type="button" onclick="simulateVoicePhrase('HF Deluxe clutch plate')" class="px-2.5 py-1.5 rounded-full bg-white border border-slate-300 hover:border-brand-500 text-xs font-bold text-slate-800">"HF Deluxe clutch plate"</button>
+          <button type="button" onclick="simulateVoicePhrase('Activa brake leather')" class="px-2.5 py-1.5 rounded-full bg-white border border-slate-300 hover:border-brand-500 text-xs font-bold text-slate-800">"Activa brake leather"</button>
+          <button type="button" onclick="simulateVoicePhrase('bike safed dhua de rahi hai')" class="px-2.5 py-1.5 rounded-full bg-violet-50 border border-violet-300 hover:border-violet-500 text-xs font-bold text-violet-900">✨ "bike safed dhua de rahi hai"</button>
+          <button type="button" onclick="simulateVoicePhrase('timing gulli')" class="px-2.5 py-1.5 rounded-full bg-white border border-slate-300 hover:border-brand-500 text-xs font-bold text-slate-800">"timing gulli"</button>
         </div>
       </div>
 
@@ -609,7 +627,7 @@
   <script src="data.js" onerror="/* Standalone preview mode uses built-in sample parts */"></script>
 
   <!-- ======================================================================= -->
-  <!-- APPLICATION JAVASCRIPT ENGINE (v4.2 FINAL — ZERO FILTER BUGS)           -->
+  <!-- APPLICATION JAVASCRIPT ENGINE (v5.0 PRO GARAGE AI + ZERO FILTER BUGS)   -->
   <!-- ======================================================================= -->
   <script>
     const SHOP_CONFIG = {
@@ -621,6 +639,7 @@
     };
 
     const PAGE_SIZE = 36;
+    const MAX_RELATED_PARTS = 12;
 
     // Built-in offline-safe SVG placeholder (0ms, works even with zero internet)
     function makeOfflinePlaceholder(brand, partNo) {
@@ -631,56 +650,56 @@
       return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
     }
 
-    // Built-in Vehicle Knowledge Base (Hero + Honda + TVS)
+    // Built-in Vehicle Knowledge Base (Hero + Honda + TVS) — Most-Specific First!
     const VEHICLE_KB = [
-      { re: /\bsplendor\s*\+\s*xtec\b|\bsplendor\s*plus\s*xtec\b|\bspl\s*\+?\s*xtec\b/i, model: "Splendor+ Xtec", brand: "Hero", type: "Bike", ccs: ["100cc"], norms: ["BS6"], years: [2022, 2026] },
-      { re: /\bsuper\s*splendor\s*xtec\b|\bsup\.?\s*splendor\s*xtec\b/i, model: "Super Splendor Xtec", brand: "Hero", type: "Bike", ccs: ["125cc"], norms: ["BS6"], years: [2023, 2026] },
-      { re: /\bsuper\s*splendor\b|\bsup\.?\s*splendor\b|\bsuper\s*spl\b|\bsup\s*spl\b/i, model: "Super Splendor", brand: "Hero", type: "Bike", ccs: ["125cc"], norms: ["BS3", "BS4", "BS6"], years: [2005, 2026] },
-      { re: /\bsplendor\s*ismart\b|\bismart\s*110\b/i, model: "Splendor iSmart", brand: "Hero", type: "Bike", ccs: ["110cc"], norms: ["BS4", "BS6"], years: [2016, 2023] },
-      { re: /\bsplendor\s*pro\b|\bspl\s*pro\b/i, model: "Splendor Pro", brand: "Hero", type: "Bike", ccs: ["100cc"], norms: ["BS3", "BS4"], years: [2010, 2018] },
-      { re: /\bsplendor\s*nxg\b/i, model: "Splendor NXG", brand: "Hero", type: "Bike", ccs: ["100cc"], norms: ["BS3", "BS4"], years: [2007, 2015] },
-      { re: /\bsplendor\s*\+|\bsplendor\s*plus\b|\bsplendor\b|\bspl\+\b/i, model: "Splendor+", brand: "Hero", type: "Bike", ccs: ["100cc"], norms: ["BS3", "BS4", "BS6"], years: [2005, 2026] },
-      { re: /\bhf\s*100\b/i, model: "HF 100", brand: "Hero", type: "Bike", ccs: ["100cc"], norms: ["BS6"], years: [2021, 2026] },
-      { re: /\bhf\s*deluxe\b|\bcd\s*deluxe\b|\bhf\s*dlx\b|\bcd\s*dlx\b/i, model: "HF Deluxe", brand: "Hero", type: "Bike", ccs: ["100cc"], norms: ["BS3", "BS4", "BS6"], years: [2006, 2026] },
-      { re: /\bhf\s*dawn\b|\bcd\s*dawn\b|\bcd\s*100\b/i, model: "HF Dawn / CD 100", brand: "Hero", type: "Bike", ccs: ["100cc"], norms: ["BS3", "BS4"], years: [2005, 2019] },
-      { re: /\bpassion\s*\+|\bpassion\s*plus\b/i, model: "Passion+", brand: "Hero", type: "Bike", ccs: ["100cc"], norms: ["BS3", "BS4", "BS6"], years: [2006, 2026] },
-      { re: /\bpassion\s*xtec\b/i, model: "Passion Xtec", brand: "Hero", type: "Bike", ccs: ["110cc"], norms: ["BS6"], years: [2022, 2026] },
-      { re: /\bpassion\s*xpro\b|\bpassion\s*x\s*pro\b/i, model: "Passion XPro", brand: "Hero", type: "Bike", ccs: ["110cc"], norms: ["BS3", "BS4"], years: [2012, 2019] },
-      { re: /\bpassion\s*pro\b|\bpassion\b/i, model: "Passion Pro", brand: "Hero", type: "Bike", ccs: ["100cc", "110cc"], norms: ["BS3", "BS4", "BS6"], years: [2008, 2024] },
-      { re: /\bglamour\s*xtec\b/i, model: "Glamour Xtec", brand: "Hero", type: "Bike", ccs: ["125cc"], norms: ["BS6"], years: [2021, 2026] },
-      { re: /\bglamour\b/i, model: "Glamour", brand: "Hero", type: "Bike", ccs: ["125cc"], norms: ["BS3", "BS4", "BS6"], years: [2006, 2026] },
-      { re: /\bxtreme\s*125\w*\b/i, model: "Xtreme 125R", brand: "Hero", type: "Bike", ccs: ["125cc"], norms: ["BS6"], years: [2024, 2026] },
-      { re: /\bxtreme\s*160\w*\b/i, model: "Xtreme 160R", brand: "Hero", type: "Bike", ccs: ["160cc"], norms: ["BS6"], years: [2020, 2026] },
-      { re: /\bxtreme\s*200\w*\b|\bxtreme\s*250\w*\b/i, model: "Xtreme 200 / 250", brand: "Hero", type: "Bike", ccs: ["200cc+"], norms: ["BS4", "BS6"], years: [2018, 2026] },
-      { re: /\bxtreme\b|\bcbz\b/i, model: "Xtreme 150 / CBZ", brand: "Hero", type: "Bike", ccs: ["150cc"], norms: ["BS3", "BS4"], years: [2007, 2019] },
-      { re: /\bxpulse\b/i, model: "XPulse 200 / 210", brand: "Hero", type: "Bike", ccs: ["200cc+"], norms: ["BS4", "BS6"], years: [2019, 2026] },
-      { re: /\bachiever\b/i, model: "Achiever 150", brand: "Hero", type: "Bike", ccs: ["150cc"], norms: ["BS3", "BS4"], years: [2006, 2019] },
-      { re: /\bhunk\b/i, model: "Hunk 150", brand: "Hero", type: "Bike", ccs: ["150cc"], norms: ["BS3", "BS4"], years: [2007, 2018] },
-      { re: /\bignitor\b/i, model: "Ignitor 125", brand: "Hero", type: "Bike", ccs: ["125cc"], norms: ["BS3", "BS4"], years: [2012, 2018] },
-      { re: /\bimpulse\b/i, model: "Impulse 150", brand: "Hero", type: "Bike", ccs: ["150cc"], norms: ["BS3"], years: [2011, 2016] },
-      { re: /\bkarizma\s*xmr\b/i, model: "Karizma XMR 210", brand: "Hero", type: "Bike", ccs: ["200cc+"], norms: ["BS6"], years: [2023, 2026] },
-      { re: /\bkarizma\b/i, model: "Karizma", brand: "Hero", type: "Bike", ccs: ["200cc+"], norms: ["BS3", "BS4"], years: [2005, 2019] },
-      { re: /\bmavrick\b/i, model: "Mavrick 440", brand: "Hero", type: "Bike", ccs: ["200cc+"], norms: ["BS6"], years: [2024, 2026] },
-      { re: /\bpleasure\b/i, model: "Pleasure+", brand: "Hero", type: "Scooty", ccs: ["110cc"], norms: ["BS3", "BS4", "BS6"], years: [2006, 2026] },
-      { re: /\bmaestro\s*edge\s*125\b/i, model: "Maestro Edge 125", brand: "Hero", type: "Scooty", ccs: ["125cc"], norms: ["BS4", "BS6"], years: [2019, 2025] },
-      { re: /\bmaestro\b/i, model: "Maestro Edge 110", brand: "Hero", type: "Scooty", ccs: ["110cc"], norms: ["BS3", "BS4", "BS6"], years: [2012, 2025] },
-      { re: /\bdestini\b/i, model: "Destini 125", brand: "Hero", type: "Scooty", ccs: ["125cc"], norms: ["BS4", "BS6"], years: [2018, 2026] },
-      { re: /\bduet\b/i, model: "Duet 110", brand: "Hero", type: "Scooty", ccs: ["110cc"], norms: ["BS3", "BS4"], years: [2015, 2019] },
-      { re: /\bxoom\s*125\b|\bxoom\s*160\b/i, model: "Xoom 125 / 160", brand: "Hero", type: "Scooty", ccs: ["125cc", "160cc"], norms: ["BS6"], years: [2024, 2026] },
-      { re: /\bxoom\b/i, model: "Xoom 110", brand: "Hero", type: "Scooty", ccs: ["110cc"], norms: ["BS6"], years: [2023, 2026] },
-      { re: /\bvida\b/i, model: "Vida EV", brand: "Hero", type: "Scooty", ccs: ["110cc"], norms: ["BS6"], years: [2023, 2026] },
-      { re: /\bactiva\s*125\b/i, model: "Activa 125", brand: "Honda", type: "Scooty", ccs: ["125cc"], norms: ["BS4", "BS6"], years: [2014, 2026] },
-      { re: /\bactiva\s*6g\b/i, model: "Activa 6G", brand: "Honda", type: "Scooty", ccs: ["110cc"], norms: ["BS6"], years: [2020, 2026] },
-      { re: /\bactiva\b/i, model: "Activa", brand: "Honda", type: "Scooty", ccs: ["110cc"], norms: ["BS3", "BS4", "BS6"], years: [2009, 2026] },
-      { re: /\bdio\b/i, model: "Dio", brand: "Honda", type: "Scooty", ccs: ["110cc"], norms: ["BS4", "BS6"], years: [2012, 2026] },
-      { re: /\bsp\s*125\b/i, model: "SP 125", brand: "Honda", type: "Bike", ccs: ["125cc"], norms: ["BS6"], years: [2020, 2026] },
-      { re: /\bshine\b/i, model: "CB Shine 125", brand: "Honda", type: "Bike", ccs: ["125cc"], norms: ["BS3", "BS4", "BS6"], years: [2008, 2026] },
-      { re: /\bunicorn\b/i, model: "Unicorn 160", brand: "Honda", type: "Bike", ccs: ["150cc", "160cc"], norms: ["BS3", "BS4", "BS6"], years: [2008, 2026] },
-      { re: /\bjupiter\s*125\b/i, model: "Jupiter 125", brand: "TVS", type: "Scooty", ccs: ["125cc"], norms: ["BS6"], years: [2021, 2026] },
-      { re: /\bjupiter\b/i, model: "Jupiter", brand: "TVS", type: "Scooty", ccs: ["110cc"], norms: ["BS3", "BS4", "BS6"], years: [2013, 2026] },
-      { re: /\bntorq\b/i, model: "NTorq 125", brand: "TVS", type: "Scooty", ccs: ["125cc"], norms: ["BS4", "BS6"], years: [2018, 2026] },
-      { re: /\braider\b/i, model: "Raider 125", brand: "TVS", type: "Bike", ccs: ["125cc"], norms: ["BS6"], years: [2021, 2026] },
-      { re: /\bapache\b/i, model: "Apache RTR 160", brand: "TVS", type: "Bike", ccs: ["160cc"], norms: ["BS3", "BS4", "BS6"], years: [2010, 2026] }
+      { re: /\bsplendor\s*\+\s*xtec\b|\bsplendor\s*plus\s*xtec\b|\bspl\s*\+?\s*xtec\b/i, model: "Splendor+ Xtec", family: ["Splendor+ Xtec", "Splendor+"], brand: "Hero", type: "Bike", ccs: ["100cc"], norms: ["BS6"], years: [2022, 2026] },
+      { re: /\bsuper\s*splendor\s*xtec\b|\bsup\.?\s*splendor\s*xtec\b/i, model: "Super Splendor Xtec", family: ["Super Splendor Xtec", "Super Splendor"], brand: "Hero", type: "Bike", ccs: ["125cc"], norms: ["BS6"], years: [2023, 2026] },
+      { re: /\bsuper\s*splendor\b|\bsup\.?\s*splendor\b|\bsuper\s*spl\b|\bsup\s*spl\b/i, model: "Super Splendor", family: ["Super Splendor", "Super Splendor Xtec"], brand: "Hero", type: "Bike", ccs: ["125cc"], norms: ["BS3", "BS4", "BS6"], years: [2005, 2026] },
+      { re: /\bsplendor\s*ismart\b|\bismart\s*110\b|\bismart\b/i, model: "Splendor iSmart", family: ["Splendor iSmart"], brand: "Hero", type: "Bike", ccs: ["110cc"], norms: ["BS4", "BS6"], years: [2016, 2023] },
+      { re: /\bsplendor\s*pro\b|\bspl\s*pro\b/i, model: "Splendor Pro", family: ["Splendor Pro", "Splendor+"], brand: "Hero", type: "Bike", ccs: ["100cc"], norms: ["BS3", "BS4"], years: [2010, 2018] },
+      { re: /\bsplendor\s*nxg\b/i, model: "Splendor NXG", family: ["Splendor NXG", "Splendor+"], brand: "Hero", type: "Bike", ccs: ["100cc"], norms: ["BS3", "BS4"], years: [2007, 2015] },
+      { re: /\bsplendor\s*\+|\bsplendor\s*plus\b|\bsplendor\b|\bspl\s*\+|\bspl\s*plus\b/i, model: "Splendor+", family: ["Splendor+", "Splendor+ Xtec", "Splendor Pro", "Splendor NXG", "Splendor iSmart"], brand: "Hero", type: "Bike", ccs: ["100cc"], norms: ["BS3", "BS4", "BS6"], years: [2005, 2026] },
+      { re: /\bhf\s*100\b/i, model: "HF 100", family: ["HF 100", "HF Deluxe"], brand: "Hero", type: "Bike", ccs: ["100cc"], norms: ["BS6"], years: [2021, 2026] },
+      { re: /\bhf\s*deluxe\b|\bcd\s*deluxe\b|\bhf\s*dlx\b|\bcd\s*dlx\b|\bdeluxe\b|\bdlx\b/i, model: "HF Deluxe", family: ["HF Deluxe", "HF 100"], brand: "Hero", type: "Bike", ccs: ["100cc"], norms: ["BS3", "BS4", "BS6"], years: [2006, 2026] },
+      { re: /\bhf\s*dawn\b|\bcd\s*dawn\b|\bcd\s*100\b|\bcd\s*ss\b/i, model: "HF Dawn / CD 100", family: ["HF Dawn / CD 100", "HF Deluxe"], brand: "Hero", type: "Bike", ccs: ["100cc"], norms: ["BS3", "BS4"], years: [2005, 2019] },
+      { re: /\bpassion\s*\+|\bpassion\s*plus\b/i, model: "Passion+", family: ["Passion+", "Passion Pro"], brand: "Hero", type: "Bike", ccs: ["100cc"], norms: ["BS3", "BS4", "BS6"], years: [2006, 2026] },
+      { re: /\bpassion\s*xtec\b/i, model: "Passion Xtec", family: ["Passion Xtec", "Passion Pro"], brand: "Hero", type: "Bike", ccs: ["110cc"], norms: ["BS6"], years: [2022, 2026] },
+      { re: /\bpassion\s*xpro\b|\bpassion\s*x\s*pro\b/i, model: "Passion XPro", family: ["Passion XPro", "Passion Pro"], brand: "Hero", type: "Bike", ccs: ["110cc"], norms: ["BS3", "BS4"], years: [2012, 2019] },
+      { re: /\bpassion\s*pro\b|\bpassion\b/i, model: "Passion Pro", family: ["Passion Pro", "Passion+", "Passion XPro", "Passion Xtec"], brand: "Hero", type: "Bike", ccs: ["100cc", "110cc"], norms: ["BS3", "BS4", "BS6"], years: [2008, 2024] },
+      { re: /\bglamour\s*xtec\b/i, model: "Glamour Xtec", family: ["Glamour Xtec", "Glamour"], brand: "Hero", type: "Bike", ccs: ["125cc"], norms: ["BS6"], years: [2021, 2026] },
+      { re: /\bglamour\b/i, model: "Glamour", family: ["Glamour", "Glamour Xtec"], brand: "Hero", type: "Bike", ccs: ["125cc"], norms: ["BS3", "BS4", "BS6"], years: [2006, 2026] },
+      { re: /\bxtreme\s*125\w*\b/i, model: "Xtreme 125R", family: ["Xtreme 125R"], brand: "Hero", type: "Bike", ccs: ["125cc"], norms: ["BS6"], years: [2024, 2026] },
+      { re: /\bxtreme\s*160\w*\b/i, model: "Xtreme 160R", family: ["Xtreme 160R"], brand: "Hero", type: "Bike", ccs: ["160cc"], norms: ["BS6"], years: [2020, 2026] },
+      { re: /\bxtreme\s*200\w*\b|\bxtreme\s*250\w*\b/i, model: "Xtreme 200 / 250", family: ["Xtreme 200 / 250"], brand: "Hero", type: "Bike", ccs: ["200cc+"], norms: ["BS4", "BS6"], years: [2018, 2026] },
+      { re: /\bxtreme\b|\bcbz\b/i, model: "Xtreme 150 / CBZ", family: ["Xtreme 150 / CBZ", "Xtreme 125R", "Xtreme 160R", "Xtreme 200 / 250"], brand: "Hero", type: "Bike", ccs: ["150cc"], norms: ["BS3", "BS4"], years: [2007, 2019] },
+      { re: /\bxpulse\b/i, model: "XPulse 200 / 210", family: ["XPulse 200 / 210"], brand: "Hero", type: "Bike", ccs: ["200cc+"], norms: ["BS4", "BS6"], years: [2019, 2026] },
+      { re: /\bachiever\b/i, model: "Achiever 150", family: ["Achiever 150"], brand: "Hero", type: "Bike", ccs: ["150cc"], norms: ["BS3", "BS4"], years: [2006, 2019] },
+      { re: /\bhunk\b/i, model: "Hunk 150", family: ["Hunk 150"], brand: "Hero", type: "Bike", ccs: ["150cc"], norms: ["BS3", "BS4"], years: [2007, 2018] },
+      { re: /\bignitor\b/i, model: "Ignitor 125", family: ["Ignitor 125"], brand: "Hero", type: "Bike", ccs: ["125cc"], norms: ["BS3", "BS4"], years: [2012, 2018] },
+      { re: /\bimpulse\b/i, model: "Impulse 150", family: ["Impulse 150"], brand: "Hero", type: "Bike", ccs: ["150cc"], norms: ["BS3"], years: [2011, 2016] },
+      { re: /\bkarizma\s*xmr\b/i, model: "Karizma XMR 210", family: ["Karizma XMR 210", "Karizma"], brand: "Hero", type: "Bike", ccs: ["200cc+"], norms: ["BS6"], years: [2023, 2026] },
+      { re: /\bkarizma\b/i, model: "Karizma", family: ["Karizma", "Karizma XMR 210"], brand: "Hero", type: "Bike", ccs: ["200cc+"], norms: ["BS3", "BS4"], years: [2005, 2019] },
+      { re: /\bmavrick\b/i, model: "Mavrick 440", family: ["Mavrick 440"], brand: "Hero", type: "Bike", ccs: ["200cc+"], norms: ["BS6"], years: [2024, 2026] },
+      { re: /\bpleasure\b/i, model: "Pleasure+", family: ["Pleasure+"], brand: "Hero", type: "Scooty", ccs: ["110cc"], norms: ["BS3", "BS4", "BS6"], years: [2006, 2026] },
+      { re: /\bmaestro\s*edge\s*125\b|\bmaestro\s*125\b/i, model: "Maestro Edge 125", family: ["Maestro Edge 125", "Maestro Edge 110"], brand: "Hero", type: "Scooty", ccs: ["125cc"], norms: ["BS4", "BS6"], years: [2019, 2025] },
+      { re: /\bmaestro\b/i, model: "Maestro Edge 110", family: ["Maestro Edge 110", "Maestro Edge 125"], brand: "Hero", type: "Scooty", ccs: ["110cc"], norms: ["BS3", "BS4", "BS6"], years: [2012, 2025] },
+      { re: /\bdestini\b/i, model: "Destini 125", family: ["Destini 125"], brand: "Hero", type: "Scooty", ccs: ["125cc"], norms: ["BS4", "BS6"], years: [2018, 2026] },
+      { re: /\bduet\b/i, model: "Duet 110", family: ["Duet 110"], brand: "Hero", type: "Scooty", ccs: ["110cc"], norms: ["BS3", "BS4"], years: [2015, 2019] },
+      { re: /\bxoom\s*125\b|\bxoom\s*160\b/i, model: "Xoom 125 / 160", family: ["Xoom 125 / 160", "Xoom 110"], brand: "Hero", type: "Scooty", ccs: ["125cc", "160cc"], norms: ["BS6"], years: [2024, 2026] },
+      { re: /\bxoom\b/i, model: "Xoom 110", family: ["Xoom 110", "Xoom 125 / 160"], brand: "Hero", type: "Scooty", ccs: ["110cc"], norms: ["BS6"], years: [2023, 2026] },
+      { re: /\bvida\b/i, model: "Vida EV", family: ["Vida EV"], brand: "Hero", type: "Scooty", ccs: ["110cc"], norms: ["BS6"], years: [2023, 2026] },
+      { re: /\bactiva\s*125\b/i, model: "Activa 125", family: ["Activa 125", "Activa"], brand: "Honda", type: "Scooty", ccs: ["125cc"], norms: ["BS4", "BS6"], years: [2014, 2026] },
+      { re: /\bactiva\s*6g\b/i, model: "Activa 6G", family: ["Activa 6G", "Activa"], brand: "Honda", type: "Scooty", ccs: ["110cc"], norms: ["BS6"], years: [2020, 2026] },
+      { re: /\bactiva\b/i, model: "Activa", family: ["Activa", "Activa 6G", "Activa 125"], brand: "Honda", type: "Scooty", ccs: ["110cc"], norms: ["BS3", "BS4", "BS6"], years: [2009, 2026] },
+      { re: /\bdio\b/i, model: "Dio", family: ["Dio"], brand: "Honda", type: "Scooty", ccs: ["110cc"], norms: ["BS4", "BS6"], years: [2012, 2026] },
+      { re: /\bsp\s*125\b/i, model: "SP 125", family: ["SP 125", "CB Shine 125"], brand: "Honda", type: "Bike", ccs: ["125cc"], norms: ["BS6"], years: [2020, 2026] },
+      { re: /\bshine\b/i, model: "CB Shine 125", family: ["CB Shine 125", "SP 125"], brand: "Honda", type: "Bike", ccs: ["125cc"], norms: ["BS3", "BS4", "BS6"], years: [2008, 2026] },
+      { re: /\bunicorn\b/i, model: "Unicorn 160", family: ["Unicorn 160"], brand: "Honda", type: "Bike", ccs: ["150cc", "160cc"], norms: ["BS3", "BS4", "BS6"], years: [2008, 2026] },
+      { re: /\bjupiter\s*125\b/i, model: "Jupiter 125", family: ["Jupiter 125", "Jupiter"], brand: "TVS", type: "Scooty", ccs: ["125cc"], norms: ["BS6"], years: [2021, 2026] },
+      { re: /\bjupiter\b/i, model: "Jupiter", family: ["Jupiter", "Jupiter 125"], brand: "TVS", type: "Scooty", ccs: ["110cc"], norms: ["BS3", "BS4", "BS6"], years: [2013, 2026] },
+      { re: /\bntorq\b/i, model: "NTorq 125", family: ["NTorq 125"], brand: "TVS", type: "Scooty", ccs: ["125cc"], norms: ["BS4", "BS6"], years: [2018, 2026] },
+      { re: /\braider\b/i, model: "Raider 125", family: ["Raider 125"], brand: "TVS", type: "Bike", ccs: ["125cc"], norms: ["BS6"], years: [2021, 2026] },
+      { re: /\bapache\b/i, model: "Apache RTR 160", family: ["Apache RTR 160"], brand: "TVS", type: "Bike", ccs: ["160cc"], norms: ["BS3", "BS4", "BS6"], years: [2010, 2026] }
     ];
 
     const SAMPLE_10_PARTS = [
@@ -914,78 +933,295 @@
       return s.replace(/""/g, '"').replace(/\s*,\s*/g, ", ").replace(/\s+/g, " ").trim();
     }
 
+    // Expanded Churu / Rajasthan Garage Tag Auto-Generator for every part in data.js
     function autoGenerateGarageTags(part) {
       const n = (part.nameEn || "").toUpperCase();
       const tags = new Set(part.garageTags || []);
+      const add = (arr) => arr.forEach(t => tags.add(t));
+
       if (n.includes("CHAIN") && (n.includes("SPROCKET") || n.includes("KIT"))) {
-        ["chain set", "chen set", "garari set", "chain garari", "pocket set", "chain kit"].forEach(t => tags.add(t));
+        add(["chain set", "chen set", "garari set", "chain garari", "pocket set", "chain pocket", "chain kit"]);
+      }
+      if (n.includes("SPROCKET") && (n.includes("DRIVE") || n.includes("FR") || n.includes("14T"))) {
+        add(["chhoti garari", "choti garari", "front sprocket", "aage ki garari", "engine garari"]);
+      }
+      if (n.includes("SPROCKET") && (n.includes("DRIVEN") || n.includes("FINAL") || n.includes("RR") || n.includes("42T") || n.includes("43T"))) {
+        add(["badi garari", "rear sprocket", "piche ki garari", "wheel garari"]);
+      }
+      if (n.includes("SLIDER") && n.includes("CHAIN")) {
+        add(["chain slider", "chain rubber", "chain pad", "chimta rubber"]);
       }
       if (n.includes("JOINT") && n.includes("CHAIN")) {
-        ["chain lock", "chain joint", "chen lock", "chain kadi"].forEach(t => tags.add(t));
+        add(["chain lock", "chain joint", "chen lock", "chain kadi", "joint link"]);
       }
       if (n.includes("ADJUSTER") && n.includes("CHAIN")) {
-        ["chain patti", "chain adjuster", "chain tight patti"].forEach(t => tags.add(t));
+        add(["chain patti", "chain adjuster", "chain tight patti"]);
       }
-      if (n.includes("LOCK") && n.includes("KEY")) {
-        ["lock set", "chabi set", "tala chabi", "ignition lock", "handle lock"].forEach(t => tags.add(t));
+      if (n.includes("CASE") && n.includes("CHAIN")) {
+        add(["chain cover", "chen cover", "chain box", "chain guard"]);
       }
-      if (n.includes("PISTON")) {
-        ["piston kit", "piston set", "ring piston", "bore piston"].forEach(t => tags.add(t));
+      if ((n.includes("LOCK") && n.includes("KEY")) || n.includes("KEY SET") || n.includes("SWITCH COMB")) {
+        add(["lock set", "chabi set", "tala chabi", "ignition lock", "handle lock"]);
+      }
+      if (n.includes("KEY") && n.includes("BLANK")) {
+        add(["kachi chabi", "blank key", "duplicate key"]);
+      }
+      if (n.includes("PISTON") && n.includes("RING")) {
+        add(["piston ring", "ring set", "engine ring"]);
+      } else if (n.includes("PISTON")) {
+        add(["piston kit", "piston set", "ring piston", "bore piston"]);
+      }
+      if (n.includes("CYLINDER") && (n.includes("COMP") || n.includes("KIT") || n.includes("BLOCK"))) {
+        add(["cylinder kit", "block kit", "bore kit", "engine block"]);
+      }
+      if (n.includes("HEAD") && n.includes("CYLINDER")) {
+        add(["cylinder head", "engine head", "head block"]);
+      }
+      if (n.includes("CRANK") || n.includes("CONNECTING")) {
+        add(["crank", "krenk", "crankshaft", "connecting rod", "con rod", "crank kit"]);
+      }
+      if (n.includes("CAMSHAFT") || (n.includes("CAM") && n.includes("SHAFT"))) {
+        add(["cam shaft", "came shaft", "cam"]);
       }
       if (n.includes("COWL") || n.includes("VISOR")) {
-        ["visor", "waijar", "headlight visor", "front mask"].forEach(t => tags.add(t));
+        add(["visor", "waijar", "dome", "headlight visor", "front mask", "mukhauta"]);
+      }
+      if (n.includes("STAY") && (n.includes("COWL") || n.includes("HEAD") || n.includes("VISOR") || n.includes("FR"))) {
+        add(["headlight haddi", "haddi", "visor stay", "visor patti", "headlight stay"]);
+      }
+      if (n.includes("HEADLIGHT") || (n.includes("LIGHT") && n.includes("HEAD"))) {
+        add(["headlight", "head light", "front light", "headlight glass", "doom"]);
+      }
+      if (n.includes("SOCKET") && n.includes("HEAD")) {
+        add(["headlight holder", "bulb holder", "holder"]);
+      }
+      if (n.includes("COVER") && n.includes("SIDE")) {
+        add(["side panel", "side box", "side cover", "battery cover", "tool box"]);
+      }
+      if (n.includes("TAIL") && (n.includes("COWL") || n.includes("COVER") || n.includes("PANEL"))) {
+        add(["tail panel", "seat cowl", "piche ka panel"]);
+      }
+      if (n.includes("FENDER")) {
+        add(["mudguard", "madgard", "patra", "front mudguard", "rear mudguard"]);
+      }
+      if (n.includes("FLAP") || n.includes("MUD GUARD")) {
+        add(["langot", "mud flap", "rubber flap"]);
       }
       if ((n.includes("CLUTCH") || n.includes("CULTCH")) && n.includes("PLATE")) {
-        ["kalach plate", "clutch set", "friction plate", "clutch disc"].forEach(t => tags.add(t));
+        add(["kalach plate", "clutch plate", "clutch set", "friction plate", "clutch disc"]);
+      }
+      if ((n.includes("CLUTCH") || n.includes("CULTCH")) && (n.includes("CENTER") || n.includes("CENTRE") || n.includes("HUB"))) {
+        add(["clutch center", "clutch hub", "kalach hub"]);
+      }
+      if ((n.includes("CLUTCH") || n.includes("CULTCH")) && (n.includes("OUTER") || n.includes("HOUSING"))) {
+        add(["clutch katora", "katora", "clutch housing"]);
       }
       if ((n.includes("CLUTCH") || n.includes("CULTCH")) && n.includes("SPRING")) {
-        ["kalach spring", "clutch spring", "lever spring"].forEach(t => tags.add(t));
+        add(["kalach spring", "clutch spring", "lever spring"]);
       }
-      if (n.includes("BRAKE") && (n.includes("SHOE") || n.includes("PAD"))) {
-        ["brake leather", "brek ledar", "brake liner", "brake set"].forEach(t => tags.add(t));
+      if ((n.includes("CLUTCH") || n.includes("CULTCH")) && (n.includes("STARTING") || n.includes("ONE WAY"))) {
+        add(["one way", "one way clutch", "self bearing", "self clutch", "bendix"]);
+      }
+      if ((n.includes("CLUTCH") || n.includes("CULTCH")) && n.includes("LIFTER")) {
+        add(["clutch lifter", "clutch patti", "lifter plate"]);
+      }
+      if (n.includes("CLUTCH") && n.includes("SHOE")) {
+        add(["clutch shoe", "scooty clutch", "kalach shoe"]);
+      }
+      if (n.includes("BRAKE") && (n.includes("SHOE") || n.includes("LINING"))) {
+        add(["brake shoe", "brake leather", "brek ledar", "brake liner", "brake set"]);
+      }
+      if (n.includes("BRAKE") && n.includes("CAM")) {
+        add(["brake cam", "brake patti", "cam brake"]);
+      }
+      if (n.includes("BRAKE") && n.includes("ROD")) {
+        add(["brake rod", "rear brake rod", "brake sariya"]);
+      }
+      if (n.includes("BRAKE") && n.includes("PEDAL")) {
+        add(["brake pedal", "pair brake", "rear brake pedal"]);
+      }
+      if (n.includes("PAD") && (n.includes("DISC") || n.includes("BRAKE") || n.includes("CALIPER") || n.includes("FR"))) {
+        add(["disc pad", "disk pad", "brake pad"]);
+      }
+      if (n.includes("MASTER") || n.includes("CALIPER")) {
+        add(["disc pump", "master cylinder", "major kit", "caliper kit"]);
       }
       if (n.includes("AIR") && (n.includes("CLEANER") || n.includes("FILTER"))) {
-        ["air filter", "hawa filter", "filter jaali"].forEach(t => tags.add(t));
+        add(["air filter", "hawa filter", "filter jaali", "filter element"]);
       }
       if (n.includes("VALVE") && n.includes("SEAL")) {
-        ["valve rubber", "valv rabar", "head oil seal", "smoke seal"].forEach(t => tags.add(t));
+        add(["valve seal", "valve rubber", "valv rabar", "head oil seal", "smoke seal", "dhua seal"]);
       }
-      if (n.includes("VALVE") && n.includes("KIT")) {
-        ["valve set", "valv set", "head valve"].forEach(t => tags.add(t));
+      if (n.includes("VALVE") && n.includes("GUIDE")) {
+        add(["valve guide", "valv guide"]);
+      }
+      if (n.includes("VALVE") && (n.includes("KIT") || n.includes("IN.") || n.includes("EX.") || n.includes("INLET") || n.includes("EXHAUST"))) {
+        add(["valve kit", "valve set", "valv set", "head valve"]);
       }
       if (n.includes("OIL") && n.includes("SEAL")) {
-        ["oil seal", "seal", "leakage seal", "oil rabar"].forEach(t => tags.add(t));
+        add(["oil seal", "seal", "leakage seal", "oil rabar"]);
+      }
+      if (n.includes("OIL") && n.includes("PUMP")) {
+        add(["oil pump", "oil pump garari", "tel pump"]);
+      }
+      if (n.includes("GAUGE") && n.includes("OIL")) {
+        add(["oil gauge", "dipstick", "oil cap", "oil dandi"]);
+      }
+      if (n.includes("FORK") && (n.includes("SEAL") || n.includes("DUST"))) {
+        add(["fork seal", "shocker seal", "soker seal", "front fork oil seal"]);
+      }
+      if (n.includes("FORK") && (n.includes("PIPE") || n.includes("TUBE"))) {
+        add(["fork pipe", "fork rod", "shocker rod"]);
+      }
+      if (n.includes("STEM") && n.includes("STEER")) {
+        add(["handle tee", "t stem", "fork tee", "steering stem"]);
+      }
+      if (n.includes("PIPE") && n.includes("HANDLE")) {
+        add(["handle bar", "handle pipe", "handle"]);
+      }
+      if (n.includes("SWING") || n.includes("REAR FORK") || (n.includes("ARM") && n.includes("REAR"))) {
+        add(["chimta", "swing arm", "rear chimta"]);
+      }
+      if (n.includes("ROCKER") || n.includes("TAPPET")) {
+        add(["chidiya", "head chidiya", "rocker arm", "tappet", "tapit", "chimta"]);
       }
       if (n.includes("O-RING") || n.includes("ORING")) {
-        ["o ring", "rubber ring", "rabar ring", "packing ring"].forEach(t => tags.add(t));
+        add(["o ring", "rubber ring", "rabar ring", "packing ring"]);
       }
       if (n.includes("TENS") || n.includes("PUSH ROD")) {
-        ["gulli", "timing gulli", "tensioner rubber", "choti gulli"].forEach(t => tags.add(t));
+        add(["gulli", "timing gulli", "tensioner rubber", "choti gulli", "timing tensioner"]);
+      }
+      if (n.includes("CAM") && n.includes("CHAIN")) {
+        add(["timing chain", "came chain", "cam chain", "timing kit"]);
+      }
+      if ((n.includes("ROLLER") || n.includes("GUIDE") || n.includes("SPROCKET")) && n.includes("CAM")) {
+        add(["timing roller", "timing guide", "timing garari", "badi roller", "chhoti roller", "timing kit"]);
+      }
+      if (n.includes("KICK") && (n.includes("SPINDLE") || n.includes("SHAFT"))) {
+        add(["kick shaft", "kik shaft", "kick spindle"]);
+      }
+      if (n.includes("KICK") && (n.includes("ARM") || n.includes("PEDAL") || n.includes("LEVER"))) {
+        add(["kick lever", "kik lever", "kick pedal", "kick"]);
+      }
+      if (n.includes("KICK") && n.includes("SPRING")) {
+        add(["kick spring", "kik spring"]);
+      }
+      if (n.includes("KICK") && (n.includes("PINION") || n.includes("RATCHET") || n.includes("GEAR"))) {
+        add(["kick ratchet", "kick pinion", "kick garari"]);
+      }
+      if (n.includes("GEARSHIFT") || (n.includes("GEAR") && (n.includes("SPINDLE") || n.includes("SHAFT") || n.includes("DRUM") || n.includes("FORK")))) {
+        add(["gear shaft", "gear spindle", "gear drum", "gear fork", "gear selector"]);
+      }
+      if (n.includes("GEAR") && (n.includes("PEDAL") || n.includes("CHANGE") || n.includes("LEVER"))) {
+        add(["gear lever", "gear pedal", "giyar lever"]);
+      }
+      if (n.includes("SPEEDOMETER") && (n.includes("GEAR") || n.includes("PINION") || n.includes("BOX"))) {
+        add(["meter garari", "meter worm", "meter pinion", "speedometer garari"]);
+      }
+      if (n.includes("SPEEDOMETER") && (n.includes("LENS") || n.includes("GLASS") || n.includes("CASE"))) {
+        add(["meter glass", "meter cover", "speedometer glass"]);
       }
       if (n.includes("DOWEL") && n.includes("PIN")) {
-        ["dowel pin", "dovel pin", "daul pin", "head pin", "block pin"].forEach(t => tags.add(t));
+        add(["dowel pin", "dovel pin", "daul pin", "head pin", "block pin"]);
       }
       if (n.includes("ROLLER") && n.includes("WEIGHT")) {
-        ["goli", "goli set", "clutch goli", "scooty goli"].forEach(t => tags.add(t));
+        add(["goli", "goli set", "roller goli", "clutch goli", "scooty goli"]);
+      }
+      if (n.includes("BELT") && n.includes("DRIVE")) {
+        add(["v belt", "scooty belt", "clutch belt", "drive belt"]);
       }
       if (n.includes("GASKET") || n.includes("GSKT")) {
-        ["packing", "paiking", "head packing", "cover packing"].forEach(t => tags.add(t));
+        add(["packing", "paiking", "head packing", "cover packing", "gasket"]);
       }
-      if (n.includes("ROCKER")) {
-        ["chidiya", "head chidiya", "rocker arm"].forEach(t => tags.add(t));
+      if (n.includes("CONE") || (n.includes("RACE") && n.includes("STEER")) || n.includes("BALL STEEL")) {
+        add(["katori", "cone set", "handle katori", "ball racer", "handle set", "goli katori"]);
       }
-      if (n.includes("CONE") || (n.includes("RACE") && n.includes("STEER"))) {
-        ["katori", "handle katori", "ball racer", "handle set"].forEach(t => tags.add(t));
+      if (n.includes("DAMPER") || (n.includes("RUBBER") && n.includes("WHEEL"))) {
+        add(["gutka", "gatta", "coupling rubber", "wheel rubber", "drum rubber"]);
       }
-      if (n.includes("DAMPER")) {
-        ["gatta", "wheel rubber", "drum rubber"].forEach(t => tags.add(t));
+      if (n.includes("RECTIFIER") || n.includes("REGULATOR")) {
+        add(["cutout", "rr unit", "charger", "battery charger"]);
       }
-      if (n.includes("NUT") && n.includes("HEX")) {
-        ["nut", "nat", "hex nut", "bolt nut"].forEach(t => tags.add(t));
+      if (n.includes("CDI") || n.includes("ECU")) {
+        add(["cdi", "cdi unit", "ecu", "current box"]);
       }
-      if (n.includes("TYRE") || n.includes("80/100") || n.includes("90/90") || n.includes("2.75-")) {
-        ["tyre", "tayar", "tire"].forEach(t => tags.add(t));
+      if (n.includes("PULSE") || n.includes("PULSER") || n.includes("PICK UP")) {
+        add(["pickup coil", "pulser coil", "sensor coil"]);
       }
+      if (n.includes("SPARK") && n.includes("PLUG")) {
+        add(["spark plug", "plug"]);
+      }
+      if (n.includes("SUPPRESSOR") || (n.includes("CAP") && n.includes("PLUG"))) {
+        add(["plug cap", "spark plug cap", "plug adapter"]);
+      }
+      if (n.includes("IGNITION") && n.includes("COIL")) {
+        add(["bottle coil", "ht coil", "current coil", "ignition coil"]);
+      }
+      if (n.includes("STATOR") || (n.includes("COIL") && n.includes("LIGHT"))) {
+        add(["coil plate", "magnet coil", "stator coil", "lighting coil", "current coil", "armature"]);
+      }
+      if (n.includes("MOTOR") && n.includes("START")) {
+        add(["self motor", "starter motor"]);
+      }
+      if (n.includes("RELAY") && n.includes("START")) {
+        add(["self relay", "starter relay", "self cutout"]);
+      }
+      if (n.includes("RELAY") && (n.includes("WINKER") || n.includes("FLASHER"))) {
+        add(["flasher", "indicator relay", "winker relay"]);
+      }
+      if (n.includes("HARNESS") && n.includes("WIRE")) {
+        add(["wiring", "main wiring", "wiring harness", "wire set"]);
+      }
+      if (n.includes("BRUSH") && (n.includes("START") || n.includes("MOTOR") || n.includes("CARBON"))) {
+        add(["self carbon", "carbon brush", "starter carbon"]);
+      }
+      if (n.includes("SWITCH") && n.includes("STOP")) {
+        add(["brake switch", "stop switch", "brake light switch"]);
+      }
+      if (n.includes("SWITCH") && (n.includes("WINKER") || n.includes("DIMMER") || n.includes("HORN") || n.includes("LIGHT") || n.includes("START"))) {
+        add(["handle switch", "left switch", "right switch", "self switch", "horn switch", "dimmer switch"]);
+      }
+      if (n.includes("CABLE") && n.includes("CLUTCH")) add(["clutch wire", "kalach wire", "clutch cable", "taar"]);
+      if (n.includes("CABLE") && n.includes("THROTTLE")) add(["race wire", "accelerator wire", "throttle cable", "taar"]);
+      if (n.includes("CABLE") && n.includes("BRAKE")) add(["brake wire", "brek wire", "brake cable", "taar"]);
+      if (n.includes("CABLE") && n.includes("SPEED")) add(["meter wire", "meter cable", "speedometer cable"]);
+      if (n.includes("CABLE") && n.includes("CHOKE")) add(["choke wire", "choke cable"]);
+      if (n.includes("LEVER") && (n.includes("HANDLE") || n.includes("CLUTCH") || n.includes("BRAKE"))) {
+        add(["clutch lever", "brake lever", "kalach lever", "brek lever"]);
+      }
+      if (n.includes("MIRROR")) add(["sheesha", "shisha", "side mirror"]);
+      if (n.includes("WINKER") || n.includes("INDICATOR")) add(["indicator", "side light", "blinker"]);
+      if (n.includes("TAIL") && (n.includes("LIGHT") || n.includes("LAMP"))) add(["back light", "tail light"]);
+      if (n.includes("CUSHION") || n.includes("ABSORBER") || n.includes("SHOCK")) add(["shocker", "soker", "rear shocker"]);
+      if (n.includes("MUFFLER") || n.includes("EXHAUST")) add(["silencer", "exhaust", "silencer patti", "silencer guard"]);
+      if (n.includes("FUEL") && n.includes("COCK")) add(["petrol tap", "petrol t", "fuel tap"]);
+      if (n.includes("FUEL") && (n.includes("CAP") || n.includes("FILLER"))) add(["tanki dhakkan", "petrol cap", "fuel cap"]);
+      if (n.includes("FUEL") && n.includes("UNIT")) add(["petrol gauge", "fuel unit", "tanki unit", "petrol sensor"]);
+      if (n.includes("FUEL") && n.includes("TUBE")) add(["petrol pipe", "fuel pipe"]);
+      if (n.includes("CARBURETOR") || n.includes("THROTTLE") || n.includes("FLOAT") || n.includes("JET")) {
+        add(["carburetor", "carburator", "slide", "float pin", "jet"]);
+      }
+      if (n.includes("INJECTOR") || (n.includes("PUMP") && n.includes("FUEL"))) {
+        add(["fuel pump", "injector", "fi pump", "bs6 pump"]);
+      }
+      if (n.includes("SENSOR")) add(["sensor", "o2 sensor", "oxygen sensor", "bs6 sensor"]);
+      if (n.includes("STEP") && (n.includes("RUBBER") || n.includes("BAR") || n.includes("PILLION") || n.includes("MAIN"))) {
+        add(["footrest", "paaydan", "footrest rubber", "rider rubber", "pillion footrest"]);
+      }
+      if (n.includes("STAND") && n.includes("MAIN")) add(["main stand", "center stand", "double stand"]);
+      if (n.includes("STAND") && n.includes("SIDE")) add(["side stand"]);
+      if (n.includes("GUARD") && n.includes("SAREE")) add(["saree guard", "sari guard", "jali"]);
+      if (n.includes("BUMPER") || (n.includes("GUARD") && n.includes("ENGINE"))) add(["leg guard", "crash guard"]);
+      if (n.includes("SPOKE")) add(["spokes", "tilli", "tili"]);
+      if (n.includes("RIM") || (n.includes("WHEEL") && n.includes("SUB"))) add(["rim", "alloy wheel", "chakka"]);
+      if (n.includes("HUB") || n.includes("FLANGE")) add(["drum", "wheel hub", "flange"]);
+      if (n.includes("HORN")) add(["horn", "horan"]);
+      if (n.includes("GRIP")) add(["muthiya", "handle grip", "rubber grip"]);
+      if (n.includes("BEARING")) add(["bearing", "bering"]);
+      if (n.includes("AXLE")) add(["axle", "excel", "dhura"]);
+      if (n.includes("NUT") && n.includes("HEX")) add(["nut", "nat", "hex nut", "bolt nut"]);
+      if (n.includes("TYRE") || n.includes("80/100") || n.includes("90/90") || n.includes("2.75-")) add(["tyre", "tayar", "tire"]);
+
       return [...tags];
     }
 
@@ -1133,7 +1369,7 @@
         mechanicList: "Mechanic List",
         share: "Share",
         speakBtn: "Speak",
-        searchPlaceholder: "Type/Speak anything: chain set, lock set, brek ledar, packing, 11394AAF4099S...",
+        searchPlaceholder: "Type or Speak: Splendor clutch plate, HF Deluxe chain set, chimta, katori, 20K710S...",
         quickChips: "Quick:",
         recentLabel: "Recent:",
         fCompany: "Company",
@@ -1173,6 +1409,8 @@
         noResultsSub: "Try clearing filters, or ask directly on Divyam Enterprises WhatsApp — we will check counter stock for you!",
         askMissingWa: "Ask This Part on WhatsApp",
         showAllParts: "Show All Parts",
+        relatedTitle: "Related / Companion Parts",
+        relatedReasonPrefix: "Often needed with:",
         footerNote: "100% Genuine Spare Parts Digital E-Catalogue (Hero • TVS • Honda) • Official Company MRP",
         navSpeak: "Speak",
         navFilters: "Filters",
@@ -1184,13 +1422,13 @@
         clearList: "Clear All",
         sendListWa: "Send List on WhatsApp",
         emptyParchi: "Your Mechanic List (पर्ची) is empty. Tap '+ Add to List' on any part to build an order.",
-        tryVoiceExamples: "Or tap to test Hybrid Gemini AI:",
+        tryVoiceExamples: "Or tap to test Pro Garage AI:",
         closeBtn: "Close",
         clear: "Clear",
         partsFound: "Parts Found",
         inStockSummary: "in stock right now",
         askAiBtn: "Ask Gemini AI",
-        aiThinking: "Real Gemini AI is understanding your mechanic query...",
+        aiThinking: "Gemini AI is understanding your mechanic query...",
         aiBadgePrefix: "Gemini AI understood:",
         aiNoMatchNote: "Gemini AI understood your query, but no matching part is currently in this filtered list.",
         installApp: "Install App",
@@ -1204,7 +1442,7 @@
         mechanicList: "मैकेनिक पर्ची",
         share: "शेयर",
         speakBtn: "बोलें",
-        searchPlaceholder: "कुछ भी लिखें या बोलें: chain set, ताला चाबी, ब्रेक लेदर, पैकिंग, 11394AAF4099S...",
+        searchPlaceholder: "लिखें या बोलें: Splendor clutch plate, HF Deluxe chain set, चिमटा, कटोरी, 20K710S...",
         quickChips: "जल्दी खोजें:",
         recentLabel: "पिछली सर्च:",
         fCompany: "कंपनी चुनें",
@@ -1244,6 +1482,8 @@
         noResultsSub: "फिल्टर हटाकर देखें, या सीधे Divyam Enterprises WhatsApp पर पूछें — हम काउंटर पर चेक करके बता देंगे!",
         askMissingWa: "यह पार्ट WhatsApp पर पूछें",
         showAllParts: "सभी पार्ट्स दिखाएँ",
+        relatedTitle: "साथ लगने वाले (Related) पार्ट्स",
+        relatedReasonPrefix: "इसके साथ ज़रूरी:",
         footerNote: "100% जेनुइन स्पेयर पार्ट्स डिजिटल ई-कैटलॉग (Hero • TVS • Honda) • ऑफिशियल कंपनी MRP",
         navSpeak: "बोलें",
         navFilters: "फिल्टर",
@@ -1255,13 +1495,13 @@
         clearList: "सब हटाएँ",
         sendListWa: "पूरी पर्ची WhatsApp पर भेजें",
         emptyParchi: "आपकी मैकेनिक पर्ची खाली है। किसी भी पार्ट पर '+ पर्ची में जोड़ें' दबाकर लिस्ट बनाएँ।",
-        tryVoiceExamples: "या नीचे दबाकर Hybrid Gemini AI टेस्ट करें:",
+        tryVoiceExamples: "या नीचे दबाकर Pro Garage AI टेस्ट करें:",
         closeBtn: "बंद करें",
         clear: "साफ करें",
         partsFound: "पार्ट्स मिले",
         inStockSummary: "अभी स्टॉक में हैं",
         askAiBtn: "Gemini AI से ढूँढें",
-        aiThinking: "Real Gemini AI आपकी बात समझकर सही पार्ट ढूँढ रहा है...",
+        aiThinking: "Gemini AI आपकी बात समझकर सही पार्ट ढूँढ रहा है...",
         aiBadgePrefix: "Gemini AI ने समझा:",
         aiNoMatchNote: "Gemini AI ने आपका पार्ट समझ लिया, लेकिन अभी के फिल्टर/स्टॉक लिस्ट में यह पार्ट नहीं मिला।",
         installApp: "ऐप इंस्टॉल",
@@ -1272,99 +1512,560 @@
     };
 
     // =========================================================================
-    // SMART FUZZY + PHONETIC GARAGE AI v2 ENGINE (0ms LOCAL MATCHING)
+    // DEVANAGARI -> CLEAN ENGLISH CONVERTER (FOR ENGLISH VOICE MIC + INPUT)
+    // =========================================================================
+    const DEVANAGARI_GARAGE_MAP = [
+      ["सुपर स्प्लेंडर", "super splendor"],
+      ["स्प्लेंडर प्लस", "splendor plus"],
+      ["स्प्लेंडर प्रो", "splendor pro"],
+      ["स्प्लेंडर", "splendor"],
+      ["एचएफ डीलक्स", "hf deluxe"],
+      ["एच एफ डीलक्स", "hf deluxe"],
+      ["सीडी डीलक्स", "hf deluxe"],
+      ["डीलक्स", "hf deluxe"],
+      ["पैशन प्रो", "passion pro"],
+      ["पैशन प्लस", "passion plus"],
+      ["पैशन", "passion"],
+      ["ग्लैमर", "glamour"],
+      ["एक्सट्रीम", "xtreme"],
+      ["एक्सपल्स", "xpulse"],
+      ["करिश्मा", "karizma"],
+      ["हंक", "hunk"],
+      ["प्लेज़र", "pleasure"],
+      ["प्लेजर", "pleasure"],
+      ["मेस्ट्रो", "maestro"],
+      ["डेस्टिनी", "destini"],
+      ["जूम", "xoom"],
+      ["एक्टिवा", "activa"],
+      ["शाइन", "shine"],
+      ["यूनिकॉर्न", "unicorn"],
+      ["जुपिटर", "jupiter"],
+      ["अपाचे", "apache"],
+      ["एनटॉर्क", "ntorq"],
+      ["रेडर", "raider"],
+      ["चेन स्प्रॉकेट किट", "chain sprocket kit"],
+      ["चेन सेट", "chain set"],
+      ["चैन सेट", "chain set"],
+      ["गरारी सेट", "garari set"],
+      ["चेन गरारी", "chain set"],
+      ["चेन लॉक", "chain lock"],
+      ["चेन जॉइंट", "chain lock"],
+      ["चेन कवर", "chain cover"],
+      ["ताला चाबी सेट", "lock set"],
+      ["ताला चाबी", "lock set"],
+      ["लॉक सेट", "lock set"],
+      ["चाबी सेट", "lock set"],
+      ["क्लच प्लेट", "clutch plate"],
+      ["कलच प्लेट", "clutch plate"],
+      ["क्लच सेट", "clutch plate"],
+      ["क्लच स्प्रिंग", "clutch spring"],
+      ["कलच स्प्रिंग", "clutch spring"],
+      ["क्लच कटोरा", "clutch housing"],
+      ["क्लच वायर", "clutch cable"],
+      ["ब्रेक शू", "brake shoe"],
+      ["ब्रेक लेदर", "brake shoe"],
+      ["ब्रेक पैड", "disc pad"],
+      ["डिस्क पैड", "disc pad"],
+      ["ब्रेक वायर", "brake cable"],
+      ["एयर फिल्टर", "air filter"],
+      ["हवा फिल्टर", "air filter"],
+      ["ऑयल फिल्टर", "oil filter"],
+      ["वाल्व सील", "valve seal"],
+      ["वाल्व रबर", "valve seal"],
+      ["वाल्व किट", "valve kit"],
+      ["वाल्व सेट", "valve kit"],
+      ["ऑयल सील", "oil seal"],
+      ["आयल सील", "oil seal"],
+      ["फोक सील", "fork seal"],
+      ["फोर्क सील", "fork seal"],
+      ["शॉकर सील", "fork seal"],
+      ["टाइमिंग गुल्ली", "timing gulli"],
+      ["टाइमिंग चेन", "timing chain"],
+      ["टाइमिंग रोलर", "timing roller"],
+      ["छोटी गरारी", "chhoti garari"],
+      ["बड़ी गरारी", "badi garari"],
+      ["वन वे क्लच", "one way clutch"],
+      ["सेल्फ बेरिंग", "self bearing"],
+      ["सेल्फ मोटर", "self motor"],
+      ["कॉइल प्लेट", "coil plate"],
+      ["पिकअप कॉइल", "pickup coil"],
+      ["मीटर गरारी", "meter garari"],
+      ["मीटर ग्लास", "meter glass"],
+      ["हैंडल टी", "handle tee"],
+      ["हेडलाइट हड्डी", "headlight haddi"],
+      ["टंकी ढक्कन", "tanki dhakkan"],
+      ["पेट्रोल टी", "petrol tap"],
+      ["साइड पैनल", "side panel"],
+      ["साइड बॉक्स", "side box"],
+      ["किक शाफ्ट", "kick shaft"],
+      ["गियर शाफ्ट", "gear shaft"],
+      ["गियर लीवर", "gear lever"],
+      ["क्रैंक", "crank"],
+      ["कनेक्टिंग रॉड", "connecting rod"],
+      ["ऑयल पंप", "oil pump"],
+      ["पायदान", "footrest"],
+      ["फुटरेस्ट रबर", "footrest rubber"],
+      ["लेग गार्ड", "leg guard"],
+      ["साड़ी गार्ड", "saree guard"],
+      ["प्लग कैप", "plug cap"],
+      ["वायरिंग", "wiring"],
+      ["तिल्ली", "spokes"],
+      ["पिस्टन किट", "piston kit"],
+      ["पिस्टन रिंग", "piston ring"],
+      ["सिलेंडर किट", "cylinder kit"],
+      ["ब्लॉक किट", "cylinder kit"],
+      ["डॉवेल पिन", "dowel pin"],
+      ["रोलर गोली", "roller weight"],
+      ["गोली सेट", "roller weight"],
+      ["कोन सेट", "cone set"],
+      ["हैंडल कटोरी", "cone set"],
+      ["स्पार्क प्लग", "spark plug"],
+      ["हेडलाइट", "headlight"],
+      ["बैक लाइट", "tail light"],
+      ["इंडिकेटर", "indicator"],
+      ["साइड स्टैंड", "side stand"],
+      ["मेन स्टैंड", "main stand"],
+      ["फुटरेस्ट", "footrest"],
+      ["कार्बोरेटर", "carburetor"],
+      ["साइलेंसर", "silencer"],
+      ["मडगार्ड", "mudguard"],
+      ["वाइज़र", "visor"],
+      ["वाइजर", "visor"],
+      ["चिमटा", "chimta"],
+      ["कटोरी", "katori"],
+      ["गुटका", "gutka"],
+      ["गट्टा", "gutka"],
+      ["लंगोट", "langot"],
+      ["चिड़िया", "chidiya"],
+      ["टैपिट", "tappet"],
+      ["पैकिंग", "packing"],
+      ["गुल्ली", "gulli"],
+      ["गोली", "goli"],
+      ["डोम", "visor"],
+      ["पतरा", "mudguard"],
+      ["कटआउट", "cutout"],
+      ["चार्जर", "rectifier"],
+      ["चेन", "chain"],
+      ["चैन", "chain"],
+      ["गरारी", "sprocket"],
+      ["क्लच", "clutch"],
+      ["कलच", "clutch"],
+      ["प्लेट", "plate"],
+      ["ब्रेक", "brake"],
+      ["लेदर", "shoe"],
+      ["पिस्टन", "piston"],
+      ["रिंग", "ring"],
+      ["वाल्व", "valve"],
+      ["स्प्रिंग", "spring"],
+      ["पिन", "pin"],
+      ["रबर", "rubber"],
+      ["सील", "seal"],
+      ["नट", "nut"],
+      ["बोल्ट", "bolt"],
+      ["शॉकर", "shocker"],
+      ["किक", "kick"],
+      ["गियर", "gear"],
+      ["बेरिंग", "bearing"],
+      ["बियरिंग", "bearing"],
+      ["एक्सेल", "axle"],
+      ["बैटरी", "battery"],
+      ["हॉर्न", "horn"],
+      ["शीशा", "mirror"],
+      ["टायर", "tyre"],
+      ["केबल", "cable"],
+      ["वायर", "wire"],
+      ["तार", "wire"],
+      ["बेल्ट", "belt"],
+      ["धुआं", "dhua"],
+      ["धुआँ", "dhua"],
+      ["सफेद", "safed"],
+      ["आवाज", "awaz"],
+      ["आवाज़", "awaz"],
+      ["माइलेज", "mileage"],
+      ["स्लिप", "slip"],
+      ["लीक", "leak"],
+      ["स्टार्ट", "start"],
+      ["सेल्फ", "self"],
+      ["बंद", "band"],
+      ["कम", "kam"],
+      ["नहीं", "nahi"],
+      ["दिखाओ", ""],
+      ["दिखाइए", ""],
+      ["चाहिए", ""],
+      ["बताओ", ""],
+      ["देना", ""],
+      ["वाला", ""],
+      ["वाली", ""],
+      ["वाले", ""],
+      ["का", " "],
+      ["की", " "],
+      ["के", " "],
+      ["को", " "]
+    ];
+
+    const DEV_VOWELS = {
+      "अ": "a", "आ": "aa", "इ": "i", "ई": "ee", "उ": "u", "ऊ": "oo",
+      "ऋ": "ri", "ए": "e", "ऐ": "ai", "ओ": "o", "औ": "au", "ऑ": "o"
+    };
+    const DEV_MATRAS = {
+      "ा": "a", "ि": "i", "ी": "ee", "ु": "u", "ू": "oo", "ृ": "ri",
+      "े": "e", "ै": "ai", "ो": "o", "ौ": "au", "ॉ": "o", "ॅ": "e"
+    };
+    const DEV_CONSONANTS = {
+      "क": "k", "ख": "kh", "ग": "g", "घ": "gh", "ङ": "n",
+      "च": "ch", "छ": "chh", "ज": "j", "झ": "jh", "ञ": "n",
+      "ट": "t", "ठ": "th", "ड": "d", "ढ": "dh", "ण": "n",
+      "त": "t", "थ": "th", "द": "d", "ध": "dh", "न": "n",
+      "प": "p", "फ": "ph", "ब": "b", "भ": "bh", "म": "m",
+      "य": "y", "र": "r", "ल": "l", "व": "v", "श": "sh",
+      "ष": "sh", "स": "s", "ह": "h", "ळ": "l",
+      "क़": "q", "ख़": "kh", "ग़": "g", "ज़": "z", "ड़": "r", "ढ़": "rh", "फ़": "f"
+    };
+    const DEV_DIGITS = { "०": "0", "१": "1", "२": "2", "३": "3", "४": "4", "५": "5", "६": "6", "७": "7", "८": "8", "९": "9" };
+
+    function transliterateRemainingDevanagari(str) {
+      if (!/[\u0900-\u097F]/.test(str)) return str;
+      let out = "";
+      for (let i = 0; i < str.length; i++) {
+        const ch = str[i];
+        const next = str[i + 1] || "";
+        if (DEV_DIGITS[ch]) {
+          out += DEV_DIGITS[ch];
+        } else if (DEV_VOWELS[ch]) {
+          out += DEV_VOWELS[ch];
+        } else if (DEV_CONSONANTS[ch]) {
+          out += DEV_CONSONANTS[ch];
+          if (next === "्") {
+            i += 1; // Halant: suppress inherent 'a'
+          } else if (DEV_MATRAS[next]) {
+            out += DEV_MATRAS[next];
+            i += 1;
+          } else if (next && /[\u0900-\u097F]/.test(next) && !DEV_DIGITS[next]) {
+            out += "a";
+          }
+        } else if (DEV_MATRAS[ch]) {
+          out += DEV_MATRAS[ch];
+        } else if (ch === "ं" || ch === "ँ") {
+          out += "n";
+        } else if (ch === "ः") {
+          out += "h";
+        } else if (ch === "़" || ch === "्") {
+          // skip standalone nukta / halant
+        } else {
+          out += ch;
+        }
+      }
+      return out;
+    }
+
+    function devanagariToEnglishQuery(rawText, stripVoiceFillers = false) {
+      let s = String(rawText || "").trim();
+      if (!s) return "";
+
+      if (/[\u0900-\u097F]/.test(s)) {
+        for (const [hi, en] of DEVANAGARI_GARAGE_MAP) {
+          if (s.includes(hi)) {
+            s = s.split(hi).join(" " + en + " ");
+          }
+        }
+        s = transliterateRemainingDevanagari(s);
+      }
+
+      if (stripVoiceFillers) {
+        s = s
+          .replace(/\b(dikhao|dikha\s*do|dikhaiye|batao|chahiye|chaiye|dena|bhai|please|plz|price|rate|kitne\s*ka\s*hai|ka\s*rate)\b/gi, " ")
+          .replace(/\b(ka|ki|ke|ko|wala|wali|wale)\b/gi, " ");
+      }
+
+      return s.replace(/\s+/g, " ").trim();
+    }
+
+    // =========================================================================
+    // PRO GARAGE AI v5.0: BIKE+PART SPLITTER + CHURU DICTIONARY + RELATED GRAPH
     // =========================================================================
     const GARAGE_STOPWORDS = new Set([
       "ka", "ki", "ke", "ko", "me", "mein", "se", "par", "pe", "wala", "wali", "wale",
       "dikhao", "dikha", "chahiye", "chaiye", "dena", "de", "do", "batao", "hai", "hain",
       "ho", "to", "for", "of", "the", "and", "in", "on", "with", "original", "genuine",
       "part", "parts", "spare", "item", "bike", "scooty", "gaadi", "gadi", "motorcycle",
-      "का", "की", "के", "को", "में", "से", "पर", "वाला", "वाली", "वाले", "दिखाओ",
-      "चाहिए", "देना", "दो", "बताओ", "है", "हैं", "गाड़ी", "बाइक", "स्कूटी", "ओरिजिनल"
+      "bhai", "please", "plz", "rate", "price", "kitna", "kitne", "rahi", "raha", "rahe",
+      "aa", "aata", "aati", "gaya", "gayi", "hota", "hoti"
     ]);
 
+    // Words too generic on their own to qualify as an AI/related part match
+    const GENERIC_OEM_WORDS = new Set([
+      "kit", "set", "assy", "comp", "unit", "sub", "lh", "rh", "fr", "rr", "front",
+      "rear", "left", "right", "upper", "lower", "inner", "outer", "std", "spl",
+      "hero", "honda", "tvs", "genuine", "part", "parts", "type", "new", "old", "a", "b", "c"
+    ]);
+
+    const SYMPTOM_RULES = [
+      {
+        re: /\b(dhua|dhuan|smoke|safed\s*dhua|white\s*smoke|oil\s*kha|oil\s*jal)\b/i,
+        keywords: ["seal valve stem", "ring set piston", "piston", "valve"],
+        noteHi: "सफेद धुआं / ऑयल खपत → Valve Seal, Piston Ring, Piston",
+        noteEn: "Engine Smoke / Oil Burning → Valve Seal, Piston Ring, Piston"
+      },
+      {
+        re: /\b(kick\s*slip|kik\s*slip|pickup\s*kam|pikup\s*kam|clutch\s*slip|bhag\s*nahi)\b/i,
+        keywords: ["plate clutch", "clutch", "spring clutch"],
+        noteHi: "किक स्लिप / पिकअप कम → Clutch Plate, Clutch Spring",
+        noteEn: "Kick Slip / Low Pickup → Clutch Plate, Clutch Spring"
+      },
+      {
+        re: /\b(mileage\s*kam|average\s*kam|petrol\s*jyada|petrol\s*jada)\b/i,
+        keywords: ["air cleaner", "spark plug", "plate clutch", "carburetor"],
+        noteHi: "माइलेज कम → Air Filter, Spark Plug, Clutch Plate",
+        noteEn: "Low Mileage → Air Filter, Spark Plug, Clutch Plate"
+      },
+      {
+        re: /\b(chain\s*awaz|chen\s*awaz|chain\s*dhili|chain\s*utarti|piche\s*awaz)\b/i,
+        keywords: ["chain sprocket kit", "damper", "joint drive chain"],
+        noteHi: "चेन आवाज़ / ढीली → Chain Sprocket Kit, Coupling Rubber",
+        noteEn: "Chain Noise / Loose → Chain Sprocket Kit, Damper"
+      },
+      {
+        re: /\b(brake\s*awaz|brek\s*awaz|brake\s*nahi|brake\s*dhila|brake\s*jam)\b/i,
+        keywords: ["brake shoe", "pad", "cable brake"],
+        noteHi: "ब्रेक आवाज़ / ढीले → Brake Shoe, Disc Pad, Brake Cable",
+        noteEn: "Brake Noise / Weak → Brake Shoe, Disc Pad, Brake Cable"
+      },
+      {
+        re: /\b(handle\s*jam|handle\s*tight|handle\s*kat|steering\s*awaz)\b/i,
+        keywords: ["race steering", "cone", "ball steel"],
+        noteHi: "हैंडल जाम / खट-खट → Cone Set / Steering Race",
+        noteEn: "Handle Tight / Click → Cone Set / Steering Race"
+      },
+      {
+        re: /\b(self\s*nahi|self\s*start\s*nahi|starter\s*nahi|battery\s*charge\s*nahi)\b/i,
+        keywords: ["relay starter", "brush", "rectifier", "spark plug"],
+        noteHi: "सेल्फ / चार्जिंग दिक्कत → Self Relay, Carbon Brush, Rectifier",
+        noteEn: "Self / Charging Issue → Starter Relay, Carbon Brush, Rectifier"
+      },
+      {
+        re: /\b(oil\s*leak|tel\s*leak|oil\s*tapak|gasket\s*leak|shocker\s*leak)\b/i,
+        keywords: ["oil seal", "gasket", "o-ring"],
+        noteHi: "ऑयल लीकेज → Oil Seal, Gasket (Packing), O-Ring",
+        noteEn: "Oil Leakage → Oil Seal, Gasket, O-Ring"
+      }
+    ];
+
     const PHRASE_REPLACEMENTS = [
-      { re: /\b(chain\s*set|chen\s*set|chan\s*set|garari\s*set|chain\s*garari|pocket\s*set|chain\s*pocket)\b/gi, replace: "chain sprocket kit", note: "Chain Set → Chain Sprocket Kit" },
-      { re: /(चेन\s*सेट|चैन\s*सेट|गरारी\s*सेट|चेन\s*गरारी|पॉकेट\s*सेट)/gi, replace: "chain sprocket kit", note: "चेन/गरारी सेट → Chain Sprocket Kit" },
-      { re: /\b(chain\s*lock|chen\s*lock|chain\s*kadi|joint\s*link)\b/gi, replace: "joint drive chain", note: "Chain Lock → Joint Drive Chain" },
-      { re: /(चेन\s*लॉक|चेन\s*जॉइंट|चेन\s*कड़ी)/gi, replace: "joint drive chain", note: "चेन लॉक → Joint Drive Chain" },
-      { re: /\b(lock\s*set|chabi\s*set|tala\s*chabi|ignition\s*lock|handle\s*lock)\b/gi, replace: "locks keys", note: "Lock/Chabi Set → Kit Locks & Keys" },
-      { re: /(ताला\s*चाबी|लॉक\s*सेट|चाबी\s*सेट)/gi, replace: "locks keys", note: "ताला चाबी → Kit Locks & Keys" },
-      { re: /\b(brake\s*leather|brek\s*ledar|brack\s*ledar|brake\s*liner|leather\s*set|brake\s*set)\b/gi, replace: "brake shoe", note: "Brake Leather → Brake Shoe" },
-      { re: /(ब्रेक\s*लेदर|ब्रेक\s*शू|ब्रेक\s*लाइनर)/gi, replace: "brake shoe", note: "ब्रेक लेदर → Brake Shoe" },
-      { re: /\b(hawa\s*filter|hava\s*filter|air\s*filter|filter\s*jaali|paper\s*filter)\b/gi, replace: "air cleaner", note: "Hawa/Air Filter → Air Cleaner" },
-      { re: /(हवा\s*फिल्टर|एयर\s*फिल्टर|फिल्टर\s*जाली)/gi, replace: "air cleaner", note: "हवा फिल्टर → Air Cleaner" },
-      { re: /\b(valve\s*rubber|valv\s*rabar|valb\s*rabar|valve\s*seal|head\s*oil\s*seal|smoke\s*seal)\b/gi, replace: "valve stem seal", note: "Valve Rubber → Valve Stem Seal" },
-      { re: /(वाल्व\s*रबर|वाल्व\s*सील)/gi, replace: "valve stem seal", note: "वाल्व रबर → Valve Stem Seal" },
-      { re: /\b(timing\s*gulli|choti\s*gulli|tensioner\s*rubber|push\s*rod\s*rubber)\b/gi, replace: "tensioner push rod", note: "Timing Gulli → Head Tensioner Push Rod" },
-      { re: /(टाइमिंग\s*गुल्ली|टेंशनर\s*गुल्ली|छोटी\s*गुल्ली)/gi, replace: "tensioner push rod", note: "गुल्ली → Head Tensioner Push Rod" },
-      { re: /\b(kalach\s*plate|kalach\s*plet|klch\s*plate|clutch\s*plate|clutch\s*set|friction\s*plate)\b/gi, replace: "plate clutch", note: "Kalach Plate → Plate Clutch" },
-      { re: /(कलच\s*प्लेट|क्लच\s*प्लेट|क्लच\s*सेट)/gi, replace: "plate clutch", note: "कलच प्लेट → Plate Clutch" },
-      { re: /\b(kalach\s*spring|clutch\s*spring|lever\s*spring|clutch\s*patti\s*spring)\b/gi, replace: "spring clutch lever", note: "Kalach Spring → Spring Clutch Lever" },
-      { re: /(कलच\s*स्प्रिंग|क्लच\s*स्प्रिंग)/gi, replace: "spring clutch lever", note: "क्लच स्प्रिंग → Spring Clutch Lever" },
+      { re: /\b(chain\s*set|chen\s*set|chan\s*set|garari\s*set|chain\s*garari|pocket\s*set|chain\s*pocket|spocket\s*set|sproket\s*set)\b/gi, replace: "chain sprocket", note: "Chain/Garari Set → Chain Sprocket Kit" },
+      { re: /\b(chhoti\s*garari|choti\s*garari|front\s*sprocket|aage\s*ki\s*garari|engine\s*garari)\b/gi, replace: "sprocket drive", note: "Chhoti Garari → Front Drive Sprocket" },
+      { re: /\b(badi\s*garari|rear\s*sprocket|piche\s*ki\s*garari|wheel\s*garari)\b/gi, replace: "sprocket final driven", note: "Badi Garari → Rear Driven Sprocket" },
+      { re: /\b(chain\s*slider|chain\s*rubber|chain\s*pad|chimta\s*rubber)\b/gi, replace: "slider chain", note: "Chain Slider/Rubber → Slider Chain" },
+      { re: /\b(chain\s*lock|chen\s*lock|chain\s*kadi|joint\s*link)\b/gi, replace: "joint chain", note: "Chain Lock → Joint Drive Chain" },
+      { re: /\b(chain\s*cover|chen\s*cover|chain\s*box|chain\s*guard)\b/gi, replace: "case chain", note: "Chain Cover → Case Drive Chain" },
+      { re: /\b(chain\s*patti|chain\s*tight\s*patti)\b/gi, replace: "adjuster chain", note: "Chain Patti → Chain Adjuster" },
+      { re: /\b(lock\s*set|chabi\s*set|tala\s*chabi|ignition\s*lock|handle\s*lock)\b/gi, replace: "lock key", note: "Lock/Chabi Set → Locks & Keys" },
+      { re: /\b(kachi\s*chabi|blank\s*key|duplicate\s*key)\b/gi, replace: "key blank", note: "Kachi Chabi → Key Blank" },
+      { re: /\b(brake\s*leather|brek\s*ledar|brack\s*ledar|brake\s*liner|leather\s*set|brake\s*set|brek\s*shu|brake\s*shoo)\b/gi, replace: "brake shoe", note: "Brake Leather → Brake Shoe" },
+      { re: /\b(disc\s*pad|disk\s*pad|brake\s*pad)\b/gi, replace: "pad brake", note: "Disc Pad → Brake Pad Set" },
+      { re: /\b(disc\s*pump|major\s*kit|caliper\s*kit)\b/gi, replace: "master caliper", note: "Disc Pump / Major Kit → Master Cylinder / Caliper" },
+      { re: /\b(brake\s*switch|stop\s*switch)\b/gi, replace: "switch stop", note: "Brake Switch → Stop Switch" },
+      { re: /\b(brake\s*sariya|rear\s*brake\s*rod)\b/gi, replace: "rod brake", note: "Brake Sariya → Rear Brake Rod" },
+      { re: /\b(hawa\s*filter|hava\s*filter|air\s*filter|filter\s*jaali|paper\s*filter)\b/gi, replace: "air cleaner", note: "Air/Hawa Filter → Air Cleaner" },
+      { re: /\b(valve\s*rubber|valv\s*rabar|valb\s*rabar|valve\s*seal|head\s*oil\s*seal|smoke\s*seal)\b/gi, replace: "valve seal", note: "Valve Rubber → Seal Valve Stem" },
+      { re: /\b(valve\s*set|valv\s*set|valv\s*kit|head\s*valve)\b/gi, replace: "valve", note: "Valve Set → Valve Kit" },
+      { re: /\b(timing\s*gulli|choti\s*gulli|tensioner\s*rubber|push\s*rod\s*rubber|gulli)\b/gi, replace: "tensioner", note: "Timing Gulli → Head Tensioner Push Rod" },
+      { re: /\b(timing\s*chain|timming\s*chain|came\s*chain|cam\s*chain|timing\s*kit)\b/gi, replace: "chain cam", note: "Timing / Cam Chain → Chain Cam" },
+      { re: /\b(timing\s*roller|timing\s*guide|timing\s*garari|badi\s*roller|chhoti\s*roller)\b/gi, replace: "roller guide cam", note: "Timing Roller/Guide → Cam Chain Roller / Guide" },
+      { re: /\b(one\s*way\s*clutch|one\s*way|self\s*bearing|self\s*clutch|bendix)\b/gi, replace: "clutch starting", note: "One-Way / Self Bearing → Starting Clutch" },
+      { re: /\b(self\s*motor|starter\s*motor)\b/gi, replace: "motor starter", note: "Self Motor → Starter Motor" },
+      { re: /\b(kalach\s*plate|kalach\s*plet|klch\s*plate|cluch\s*plate|clutch\s*plate|clutch\s*set|friction\s*plate)\b/gi, replace: "plate clutch", note: "Kalach Plate → Plate Clutch" },
+      { re: /\b(clutch\s*katora|kalach\s*katora|katora)\b/gi, replace: "outer clutch", note: "Clutch Katora → Outer Clutch Housing" },
+      { re: /\b(clutch\s*center|clutch\s*centre|kalach\s*center)\b/gi, replace: "center clutch", note: "Clutch Center → Center Clutch" },
+      { re: /\b(kalach\s*spring|clutch\s*spring|lever\s*spring|clutch\s*patti\s*spring)\b/gi, replace: "spring clutch", note: "Clutch Spring → Spring Clutch Lever" },
+      { re: /\b(clutch\s*wire|kalach\s*wire|kalach\s*taar)\b/gi, replace: "cable clutch", note: "Clutch Wire → Cable Clutch" },
+      { re: /\b(race\s*wire|accelerator\s*wire|excelerator\s*wire)\b/gi, replace: "cable throttle", note: "Race Wire → Cable Throttle" },
+      { re: /\b(brake\s*wire|brek\s*wire)\b/gi, replace: "cable brake", note: "Brake Wire → Cable Brake" },
+      { re: /\b(meter\s*wire|speed\s*wire|speedometer\s*wire)\b/gi, replace: "cable speedometer", note: "Meter Wire → Speedometer Cable" },
+      { re: /\b(meter\s*garari|meter\s*worm|meter\s*pinion|speedometer\s*garari)\b/gi, replace: "gear speedometer", note: "Meter Garari → Speedometer Gear / Pinion" },
+      { re: /\b(meter\s*glass|meter\s*cover|speedometer\s*glass)\b/gi, replace: "speedometer lens", note: "Meter Glass → Speedometer Lens / Case" },
+      { re: /\b(choke\s*wire)\b/gi, replace: "cable choke", note: "Choke Wire → Cable Choke" },
       { re: /\b(dowel\s*pin|dovel\s*pin|daul\s*pin|head\s*pin|block\s*pin)\b/gi, replace: "pin dowel", note: "Dowel Pin → Pin Dowel" },
-      { re: /(डॉवेल\s*पिन|डॉल\s*पिन|हेड\s*पिन)/gi, replace: "pin dowel", note: "डॉवेल पिन → Pin Dowel" },
       { re: /\b(roller\s*goli|clutch\s*goli|variator\s*goli|scooty\s*goli|goli\s*set|weight\s*goli)\b/gi, replace: "roller weight", note: "Goli Set → Roller Weight" },
-      { re: /(रोलर\s*गोली|क्लच\s*गोली|गोली\s*सेट)/gi, replace: "roller weight", note: "गोली सेट → Roller Weight" },
+      { re: /\b(v\s*belt|scooty\s*belt|clutch\s*belt)\b/gi, replace: "belt drive", note: "Scooty Belt → Drive Belt" },
+      { re: /\b(cone\s*set|handle\s*katori|katori\s*set|ball\s*racer|goli\s*katori|katori)\b/gi, replace: "steering", note: "Katori / Cone Set → Steering Race / Cone" },
+      { re: /\b(handle\s*tee|t\s*stem|fork\s*tee|steering\s*stem)\b/gi, replace: "stem steering", note: "Handle Tee → Steering Stem" },
+      { re: /\b(handle\s*bar|handle\s*pipe)\b/gi, replace: "pipe steering handle", note: "Handle Bar → Steering Handle Pipe" },
+      { re: /\b(chimta|rear\s*chimta)\b/gi, replace: "chimta", note: "Chimta → Swing Arm / Rocker Arm" },
+      { re: /\b(chidiya|head\s*chidiya|tappet|tapit)\b/gi, replace: "rocker", note: "Chidiya / Tappet → Rocker Arm / Tappet" },
+      { re: /\b(gutka|gatta|coupling\s*rubber|wheel\s*rubber|drum\s*rubber)\b/gi, replace: "damper", note: "Gutka / Gatta → Wheel Damper Rubber" },
+      { re: /\b(langot|mud\s*flap)\b/gi, replace: "flap", note: "Langot → Mud Flap / Fender" },
+      { re: /\b(mudguard|madgard|patra)\b/gi, replace: "fender", note: "Mudguard/Patra → Fender" },
+      { re: /\b(dome|doom|mukhauta|waijar|visor)\b/gi, replace: "visor", note: "Dome/Visor → Front Cowl / Visor" },
+      { re: /\b(headlight\s*haddi|haddi|visor\s*stay|visor\s*patti|headlight\s*stay)\b/gi, replace: "stay cowl", note: "Haddi / Visor Stay → Front Cowl Stay" },
+      { re: /\b(headlight\s*holder|bulb\s*holder)\b/gi, replace: "socket headlight", note: "Bulb Holder → Headlight Socket" },
+      { re: /\b(side\s*panel|side\s*box|side\s*cover|tool\s*box)\b/gi, replace: "cover side", note: "Side Panel/Box → Side Cover" },
+      { re: /\b(tail\s*panel|seat\s*cowl|piche\s*ka\s*panel)\b/gi, replace: "cowl rear", note: "Tail Panel → Rear Cowl" },
+      { re: /\b(cutout|rr\s*unit|battery\s*charger)\b/gi, replace: "rectifier", note: "Cutout/RR → Rectifier Regulator" },
+      { re: /\b(bottle\s*coil|ht\s*coil|current\s*coil)\b/gi, replace: "coil ignition", note: "Bottle Coil → Ignition Coil" },
+      { re: /\b(coil\s*plate|magnet\s*coil|lighting\s*coil|stator\s*coil|armature)\b/gi, replace: "stator", note: "Coil Plate / Magnet → Stator Comp" },
+      { re: /\b(pickup\s*coil|pick\s*up\s*coil|pulser\s*coil)\b/gi, replace: "pulse generator", note: "Pickup Coil → Pulse Generator" },
+      { re: /\b(plug\s*cap|spark\s*plug\s*cap|plug\s*adapter)\b/gi, replace: "suppressor", note: "Plug Cap → Noise Suppressor Cap" },
+      { re: /\b(self\s*relay|starter\s*relay)\b/gi, replace: "relay starter", note: "Self Relay → Starter Relay" },
+      { re: /\b(indicator\s*relay|winker\s*relay|flasher)\b/gi, replace: "relay winker", note: "Flasher → Winker Relay" },
+      { re: /\b(self\s*carbon|carbon\s*brush)\b/gi, replace: "brush starter", note: "Self Carbon → Starter Brush" },
+      { re: /\b(main\s*wiring|wiring\s*harness|wiring|wire\s*set)\b/gi, replace: "harness wire", note: "Wiring → Wire Harness" },
+      { re: /\b(fork\s*seal|shocker\s*seal|soker\s*seal)\b/gi, replace: "seal fork", note: "Fork/Shocker Seal → Front Fork Oil Seal" },
+      { re: /\b(fork\s*pipe|fork\s*rod|shocker\s*rod)\b/gi, replace: "fork pipe", note: "Fork Pipe → Front Fork Pipe" },
+      { re: /\b(piston\s*ring|ring\s*set)\b/gi, replace: "ring piston", note: "Ring Set → Piston Ring Set" },
+      { re: /\b(block\s*kit|bore\s*kit|cylinder\s*kit)\b/gi, replace: "cylinder", note: "Block/Bore Kit → Cylinder Kit" },
+      { re: /\b(connecting\s*rod|con\s*rod|crank\s*shaft|crank|krenk)\b/gi, replace: "crank connecting", note: "Crank / Connecting Rod" },
+      { re: /\b(cam\s*shaft|came\s*shaft)\b/gi, replace: "camshaft", note: "Cam Shaft → Camshaft" },
+      { re: /\b(oil\s*pump\s*garari|oil\s*pump|tel\s*pump)\b/gi, replace: "pump oil", note: "Oil Pump → Oil Pump / Gear" },
+      { re: /\b(oil\s*gauge|dipstick|oil\s*dandi)\b/gi, replace: "gauge oil", note: "Oil Gauge / Dipstick → Oil Level Gauge" },
+      { re: /\b(kick\s*shaft|kik\s*shaft|kick\s*spindle)\b/gi, replace: "spindle kick", note: "Kick Shaft → Kick Starter Spindle" },
+      { re: /\b(kick\s*lever|kik\s*lever|kick\s*pedal)\b/gi, replace: "arm kick", note: "Kick Lever → Kick Starter Arm" },
+      { re: /\b(kick\s*ratchet|kick\s*pinion|kick\s*garari)\b/gi, replace: "pinion kick", note: "Kick Pinion / Ratchet" },
+      { re: /\b(gear\s*shaft|gear\s*spindle)\b/gi, replace: "spindle gearshift", note: "Gear Shaft → Gearshift Spindle" },
+      { re: /\b(gear\s*lever|gear\s*pedal|giyar\s*lever)\b/gi, replace: "pedal gear", note: "Gear Lever → Gear Change Pedal" },
+      { re: /\b(petrol\s*tap|petrol\s*t|fuel\s*tap)\b/gi, replace: "cock fuel", note: "Petrol Tap → Fuel Cock" },
+      { re: /\b(tanki\s*dhakkan|petrol\s*cap|fuel\s*cap)\b/gi, replace: "cap fuel", note: "Tanki Dhakkan → Fuel Filler Cap" },
+      { re: /\b(petrol\s*gauge|tanki\s*unit|fuel\s*unit|petrol\s*sensor)\b/gi, replace: "fuel unit", note: "Petrol Gauge → Fuel Unit" },
+      { re: /\b(petrol\s*pipe|fuel\s*pipe)\b/gi, replace: "tube fuel", note: "Petrol Pipe → Fuel Tube" },
+      { re: /\b(footrest\s*rubber|rider\s*rubber|paaydan|footrest)\b/gi, replace: "step", note: "Footrest / Paaydan → Step / Rubber" },
+      { re: /\b(center\s*stand|double\s*stand|main\s*stand)\b/gi, replace: "stand main", note: "Center/Double Stand → Main Stand" },
+      { re: /\b(saree\s*guard|sari\s*guard)\b/gi, replace: "guard saree", note: "Saree Guard" },
+      { re: /\b(leg\s*guard|crash\s*guard)\b/gi, replace: "bumper guard", note: "Leg Guard → Bumper / Engine Guard" },
       { re: /\b(oil\s*seal|leakage\s*seal|oil\s*rabar)\b/gi, replace: "oil seal", note: "Oil Seal" },
-      { re: /(ऑयल\s*सील|आयल\s*सील)/gi, replace: "oil seal", note: "ऑयल सील → Oil Seal" },
       { re: /\b(o\s*ring|oring|rubber\s*ring|rabar\s*ring)\b/gi, replace: "o-ring", note: "O-Ring" },
-      { re: /(ओ\s*रिंग|रबर\s*रिंग)/gi, replace: "o-ring", note: "ओ-रिंग → O-Ring" },
-      { re: /\b(super\s*splendor|supar\s*splendor|sup\.?\s*splendor|super\s*spl)\b/gi, replace: "super splendor", note: "Super Splendor" },
-      { re: /(सुपर\s*स्प्लेंडर|सुपर)/gi, replace: "super splendor", note: "सुपर → Super Splendor" },
-      { re: /(स्प्लेंडर)/gi, replace: "splendor", note: "स्प्लेंडर → Splendor" },
-      { re: /(ग्लैमर)/gi, replace: "glamour", note: "ग्लैमर → Glamour" },
-      { re: /(डीलक्स)/gi, replace: "deluxe", note: "डीलक्स → HF Deluxe" },
-      { re: /(पैशन)/gi, replace: "passion", note: "पैशन → Passion" },
-      { re: /(एक्टिवा)/gi, replace: "activa", note: "एक्टिवा → Activa" },
-      { re: /(जुपिटर)/gi, replace: "jupiter", note: "जुपिटर → Jupiter" },
-      { re: /(प्लेज़र)/gi, replace: "pleasure", note: "प्लेज़र → Pleasure" },
-      { re: /(चेन|चैन)/gi, replace: "chain", note: "" },
-      { re: /(गरारी)/gi, replace: "sprocket", note: "" },
-      { re: /(क्लच|कलच)/gi, replace: "clutch", note: "" },
-      { re: /(प्लेट)/gi, replace: "plate", note: "" },
-      { re: /(ब्रेक)/gi, replace: "brake", note: "" },
-      { re: /(लेदर)/gi, replace: "shoe", note: "" },
-      { re: /(पैकिंग)/gi, replace: "gskt", note: "" },
-      { re: /(गोली|गुल्ली)/gi, replace: "goli", note: "" },
-      { re: /(नट)/gi, replace: "nut", note: "" },
-      { re: /(स्प्रिंग)/gi, replace: "spring", note: "" },
-      { re: /(पिन)/gi, replace: "pin", note: "" },
-      { re: /(रबर|सील)/gi, replace: "seal", note: "" }
+      { re: /\b(full\s*packing|half\s*packing|packing|paiking)\b/gi, replace: "gasket", note: "Packing → Gasket" },
+      { re: /\b(side\s*light|blinker)\b/gi, replace: "winker", note: "Side Light → Indicator / Winker" },
+      { re: /\b(back\s*light)\b/gi, replace: "taillight", note: "Back Light → Taillight" },
+      { re: /\b(silencer)\b/gi, replace: "muffler", note: "Silencer → Muffler" },
+      { re: /\b(sheesha|shisha)\b/gi, replace: "mirror", note: "Sheesha → Mirror" },
+      { re: /\b(muthiya)\b/gi, replace: "grip", note: "Muthiya → Handle Grip" },
+      { re: /\b(tilli|tili|spokes)\b/gi, replace: "spoke", note: "Tilli → Spoke Set" }
     ];
 
     const SYNONYM_GROUPS = [
       ["set", "kit", "assy", "pack"],
-      ["chain", "chen", "chan", "sprocket", "garari", "pocket"],
+      ["chain", "chen", "chan", "sprocket", "spocket", "garari", "pocket"],
+      ["cam", "came", "timing", "timming"],
       ["lock", "locks", "key", "keys", "chabi", "tala"],
-      ["clutch", "cultch", "kalach", "klch", "klach"],
+      ["clutch", "cultch", "kalach", "klch", "klach", "cluch"],
       ["plate", "plet", "disc", "friction"],
       ["brake", "brek", "brack", "brak"],
-      ["shoe", "leather", "ledar", "liner", "pad"],
+      ["shoe", "shoo", "shu", "leather", "ledar", "liner"],
+      ["pad", "disk", "disc"],
       ["air", "hawa", "hava"],
-      ["filter", "filtar", "cleaner", "element"],
-      ["valve", "valv", "valb", "wall"],
+      ["filter", "filtar", "cleaner", "element", "jali", "jaali"],
+      ["valve", "valv", "valb"],
       ["seal", "sil", "rubber", "rabar", "raber", "stem"],
-      ["gulli", "goli", "roller", "weight", "tensioner", "tens", "push", "rod"],
+      ["gulli", "tensioner", "tens", "push", "rod"],
+      ["goli", "roller", "weight", "variator"],
       ["dowel", "dovel", "daul", "pin"],
       ["spring", "ispring", "lever", "liver"],
       ["nut", "nat", "hex", "bolt"],
       ["gasket", "gskt", "packing", "paiking"],
-      ["cowl", "visor", "waijar", "mask"],
-      ["rocker", "chidiya", "arm"],
-      ["cone", "katori", "steering", "racer"],
-      ["damper", "gatta", "bush"],
+      ["cowl", "visor", "waijar", "mask", "dome", "doom"],
+      ["fender", "mudguard", "madgard", "patra", "flap", "langot"],
+      ["swing", "chimta", "rocker", "chidiya", "tappet", "tapit"],
+      ["cone", "katori", "steering", "racer", "race"],
+      ["damper", "gutka", "gatta", "bush"],
       ["cable", "wire", "taar", "tar"],
-      ["shocker", "soker", "shock", "cushion"],
+      ["shocker", "soker", "shock", "cushion", "absorber", "fork"],
+      ["rectifier", "regulator", "cutout", "charger"],
+      ["stator", "armature", "magnet"],
+      ["harness", "wiring"],
+      ["crank", "krenk", "crankshaft", "connecting"],
+      ["kick", "kik"],
+      ["gear", "giyar"],
+      ["footrest", "paaydan", "step"],
+      ["spoke", "spokes", "tilli", "tili"],
+      ["horn", "horan"],
+      ["winker", "indicator", "blinker", "flasher"],
+      ["muffler", "silencer", "exhaust"],
+      ["mirror", "sheesha", "shisha"],
+      ["bearing", "bering"],
+      ["axle", "excel", "dhura"],
+      ["piston", "pistan", "ring", "cylinder", "block", "bore"],
       ["tyre", "tire", "tayar"],
-      ["splendor", "splender", "splndr", "spl"],
-      ["super", "supar", "sup"],
-      ["glamour", "glamor", "glamer"],
-      ["deluxe", "dilux", "dlx"],
-      ["passion", "pasion"],
-      ["activa", "aktiva"],
-      ["jupiter", "jupter", "jupitar"],
       ["o-ring", "oring", "ring"]
+    ];
+
+    // Related / Companion Parts Knowledge Graph (Top Main Part -> Below Related Parts!)
+    const RELATED_PART_GROUPS = [
+      {
+        id: "chain_drive",
+        labelEn: "Chain Sprocket / Drive",
+        labelHi: "चेन स्प्रॉकेट / ड्राइव",
+        triggers: ["chain sprocket", "sprocket", "garari", "chain set", "drive chain", "joint drive chain", "adjuster chain"],
+        companions: ["joint", "damper", "adjuster", "chain", "sprocket", "bearing", "axle", "case", "oil seal", "nut", "collar"]
+      },
+      {
+        id: "clutch",
+        labelEn: "Clutch System",
+        labelHi: "क्लच सिस्टम",
+        triggers: ["plate clutch", "clutch", "cultch", "kalach", "spring clutch", "center clutch", "outer comp clutch"],
+        companions: ["clutch", "cultch", "gasket", "gskt", "spring", "cable clutch", "bearing", "oil seal", "pin dowel", "o-ring", "nut"]
+      },
+      {
+        id: "piston_engine",
+        labelEn: "Piston / Cylinder / Head",
+        labelHi: "पिस्टन / सिलेंडर / हेड",
+        triggers: ["piston", "ring set", "cylinder", "block", "valve", "seal valve stem", "rocker", "tappet", "cam"],
+        companions: ["valve", "seal valve", "ring", "piston", "cylinder", "gasket", "gskt", "pin dowel", "tensioner", "push rod", "rocker", "o-ring", "spark plug", "oil seal", "chain cam"]
+      },
+      {
+        id: "timing",
+        labelEn: "Timing Chain / Tensioner",
+        labelHi: "टाइमिंग चेन / टेंशनर",
+        triggers: ["tensioner", "push rod", "gulli", "chain cam", "timing"],
+        companions: ["chain cam", "tensioner", "guide", "roller", "gasket", "gskt", "o-ring", "oil seal", "pin dowel", "seal valve"]
+      },
+      {
+        id: "brake",
+        labelEn: "Brake System",
+        labelHi: "ब्रेक सिस्टम",
+        triggers: ["brake", "shoe", "pad", "disc", "caliper"],
+        companions: ["brake", "shoe", "pad", "cable brake", "spring", "lever", "cam", "bearing", "switch", "axle"]
+      },
+      {
+        id: "service_air",
+        labelEn: "Service & Mileage",
+        labelHi: "सर्विस और माइलेज",
+        triggers: ["air cleaner", "air filter", "spark plug", "oil filter", "carburetor"],
+        companions: ["air cleaner", "spark plug", "oil filter", "brake shoe", "plate clutch", "o-ring", "gasket", "cable"]
+      },
+      {
+        id: "steering_fork",
+        labelEn: "Handle & Front Fork",
+        labelHi: "हैंडल और फ्रंट फोर्क",
+        triggers: ["steering", "cone", "katori", "fork", "shocker", "cushion", "swing"],
+        companions: ["race", "cone", "ball", "fork", "seal", "dust", "pipe", "bush", "bearing", "cable", "grip"]
+      },
+      {
+        id: "lock_body",
+        labelEn: "Lock / Visor / Body",
+        labelHi: "लॉक / वाइज़र / बॉडी",
+        triggers: ["lock", "key", "cowl", "visor", "fender", "winker", "mirror", "headlight", "taillight"],
+        companions: ["lock", "key", "cowl", "visor", "fender", "winker", "bulb", "holder", "mirror", "stay", "screw", "nut"]
+      },
+      {
+        id: "gasket_seal",
+        labelEn: "Gaskets, Seals & Pins",
+        labelHi: "पैकिंग, सील और पिन",
+        triggers: ["gasket", "gskt", "packing", "oil seal", "o-ring", "dowel"],
+        companions: ["gasket", "gskt", "oil seal", "o-ring", "pin dowel", "seal valve", "washer"]
+      },
+      {
+        id: "scooty_cvt",
+        labelEn: "Scooty CVT / Variator",
+        labelHi: "स्कूटी क्लच / वेरिएटर",
+        triggers: ["roller weight", "variator", "belt drive", "clutch shoe", "goli"],
+        companions: ["roller", "belt", "clutch", "air cleaner", "brake shoe", "oil seal", "o-ring", "spark plug"]
+      },
+      {
+        id: "electrical",
+        labelEn: "Electrical & Self Start",
+        labelHi: "इलेक्ट्रिकल और सेल्फ",
+        triggers: ["rectifier", "regulator", "relay", "stator", "ignition", "cdi", "brush", "starter", "horn"],
+        companions: ["rectifier", "relay", "spark plug", "coil", "stator", "brush", "bulb", "switch", "winker"]
+      }
     ];
 
     const WORD_TO_SYNONYMS = new Map();
@@ -1428,6 +2129,12 @@
           clean: String(o).toLowerCase().replace(/[^a-z0-9]/g, "")
         }));
 
+        const partNamePool = [
+          part.nameEn || "",
+          part.nameHi || "",
+          ...(part.garageTags || [])
+        ].join(" ").toLowerCase();
+
         const rawParts = [
           part.partNo || "",
           ...(part.oldPartNos || []),
@@ -1449,6 +2156,12 @@
             .split(/\s+/)
             .filter((t) => t.length >= 2)
         )];
+        const nameTokens = [...new Set(
+          partNamePool
+            .replace(/[.,/\\()_+:\-]+/g, " ")
+            .split(/\s+/)
+            .filter((t) => t.length >= 2)
+        )];
         const phonetics = [...new Set(
           tokens.map((t) => phoneticKey(t)).filter((p) => p.length >= 2)
         )];
@@ -1456,18 +2169,168 @@
         PART_SEARCH_INDEX.set(part.partNo, {
           partNoClean,
           oldCleanList,
+          partNamePool,
           rawText,
           tokens,
+          nameTokens,
           phonetics
         });
       });
     }
 
-    function analyzeSearchQuery(rawQuery) {
+    function fixVehicleTyposForExtraction(text) {
+      return String(text || "")
+        .replace(/\b(splender|splndr|splndor|splendar)\b/gi, "splendor")
+        .replace(/\bsupar\b/gi, "super")
+        .replace(/\b(delux|dilux|dilax)\b/gi, "deluxe")
+        .replace(/\b(pasion|pashan)\b/gi, "passion")
+        .replace(/\b(glamor|glamer|glemor)\b/gi, "glamour")
+        .replace(/\b(aktiva|ectiva)\b/gi, "activa")
+        .replace(/\b(jupter|jupitar)\b/gi, "jupiter")
+        .replace(/\b(plezer|plejar)\b/gi, "pleasure")
+        .replace(/\bdestiny\b/gi, "destini")
+        .replace(/\b(maistro|mestro)\b/gi, "maestro")
+        .replace(/\b(extrime|xtrim)\b/gi, "xtreme")
+        .replace(/\b(apachi|apachee)\b/gi, "apache");
+    }
+
+    // Smart Bike + Year + BS + Brand Splitter (keeps Part Query 100% clean!)
+    function extractVehicleContextFromQuery(rawQuery) {
+      const original = String(rawQuery || "").trim();
+      const emptyCtx = {
+        hasVehicle: false,
+        vehicleLabel: "",
+        exactModel: "",
+        modelFamily: [],
+        brand: "",
+        bs: "",
+        year: null,
+        partQuery: original
+      };
+      if (!original || isLikelyPartNumber(original)) return emptyCtx;
+
+      let working = fixVehicleTyposForExtraction(devanagariToEnglishQuery(original, false));
+      let exactModel = "";
+      let modelFamily = [];
+      let vehicleLabel = "";
+      let brand = "";
+      let bs = "";
+      let year = null;
+
+      // 1. Extract BS norm if spoken/typed (BS3 / BS4 / BS6)
+      const bsMatch = working.match(/\b(bs[\s\-]*(?:3|4|6|iii|iv|vi)|obd[\s\-]*2)\b/i);
+      if (bsMatch) {
+        const rawBs = bsMatch[0].toUpperCase().replace(/[^A-Z0-9]/g, "");
+        if (rawBs.includes("6") || rawBs.includes("VI") || rawBs.includes("OBD")) bs = "BS6";
+        else if (rawBs.includes("4") || rawBs.includes("IV")) bs = "BS4";
+        else if (rawBs.includes("3") || rawBs.includes("III")) bs = "BS3";
+        working = working.replace(bsMatch[0], " ");
+      }
+
+      // 2. Extract 4-digit Year if spoken/typed (2005-2026)
+      const yearMatch = working.match(/\b(200[5-9]|201\d|202[0-6])\b/);
+      if (yearMatch) {
+        year = parseInt(yearMatch[1], 10);
+        working = working.replace(yearMatch[0], " ");
+      }
+
+      // 3. Extract Vehicle Model from VEHICLE_KB (most specific first)
+      for (const kb of VEHICLE_KB) {
+        const m = working.match(kb.re);
+        if (m) {
+          exactModel = kb.model;
+          modelFamily = Array.isArray(kb.family) && kb.family.length > 0 ? kb.family : [kb.model];
+          vehicleLabel = kb.model;
+          brand = kb.brand;
+          working = working.replace(kb.re, " ");
+          break;
+        }
+      }
+
+      // 4. Extract Brand word (Hero / Honda / TVS)
+      const brandMatch = working.match(/\b(hero|honda|tvs)\b/i);
+      if (brandMatch) {
+        const b = brandMatch[1].toLowerCase();
+        if (!brand) brand = b === "tvs" ? "TVS" : (b === "honda" ? "Honda" : "Hero");
+        working = working.replace(/\b(hero|honda|tvs)\b/gi, " ");
+      }
+
+      // Remove standalone leftover bike-modifier words like "plus" or "125cc" if a bike was already matched
+      if (exactModel) {
+        working = working.replace(/\b(plus|100cc|110cc|125cc|150cc|160cc|200cc)\b/gi, " ");
+      }
+
+      const partQuery = working.replace(/[.,/\\()_+:\?!]+/g, " ").replace(/\s+/g, " ").trim();
+      const hasVehicle = !!(exactModel || brand || bs || year);
+
+      return {
+        hasVehicle,
+        vehicleLabel,
+        exactModel,
+        modelFamily,
+        brand,
+        bs,
+        year,
+        partQuery
+      };
+    }
+
+    function evaluatePartAgainstQueryVehicle(part, vCtx) {
+      if (!vCtx || !vCtx.hasVehicle) return { match: true, exactModelHit: false, universalFallback: false };
+
+      let brandOk = !vCtx.brand || part.brand === vCtx.brand;
+      let bsOk = !vCtx.bs || (part.norms || []).includes(vCtx.bs);
+      let yearOk = !vCtx.year || partMatchesYearStrict(part, vCtx.year);
+      let modelOk = true;
+      let exactModelHit = false;
+
+      if (vCtx.modelFamily && vCtx.modelFamily.length > 0) {
+        const pModels = part.models || [];
+        const subJoined = (part.subModels || []).join(" ").toLowerCase();
+        const nameLower = (part.nameEn || "").toLowerCase();
+        const exactLow = (vCtx.exactModel || "").toLowerCase().replace("+", "");
+
+        exactModelHit = pModels.includes(vCtx.exactModel) || (exactLow.length >= 4 && nameLower.includes(exactLow));
+        modelOk = exactModelHit
+          || pModels.some(m => vCtx.modelFamily.includes(m))
+          || (exactLow.length >= 4 && subJoined.includes(exactLow));
+      }
+
+      if (brandOk && modelOk && bsOk && yearOk) {
+        return { match: true, exactModelHit, universalFallback: false };
+      }
+
+      // Allow universal parts of the same brand when searching a specific bike
+      if (state.includeUniversal && part.universal && brandOk) {
+        return { match: true, exactModelHit: false, universalFallback: true };
+      }
+
+      return { match: false, exactModelHit: false, universalFallback: false };
+    }
+
+    function analyzeSearchQuery(rawQuery, ignoreVehicle = false) {
       const original = String(rawQuery || "").trim();
       const rawClean = original.toLowerCase().replace(/[^a-z0-9]/g, "");
-      let working = original.toLowerCase();
+      const englishBase = devanagariToEnglishQuery(original, false);
+
+      // Detect symptom / problem intent first (e.g., "bike safed dhua de rahi hai")
+      let isSymptom = false;
+      const symptomKeywords = [];
       const notes = [];
+      for (const rule of SYMPTOM_RULES) {
+        if (rule.re.test(englishBase)) {
+          isSymptom = true;
+          rule.keywords.forEach(k => { if (!symptomKeywords.includes(k)) symptomKeywords.push(k); });
+          notes.push(state.lang === "hi" ? rule.noteHi : rule.noteEn);
+        }
+      }
+
+      // Extract Bike/Year/BS/Brand separately from Part Name
+      const vehicleCtx = ignoreVehicle
+        ? { hasVehicle: false, vehicleLabel: "", exactModel: "", modelFamily: [], brand: "", bs: "", year: null, partQuery: englishBase }
+        : extractVehicleContextFromQuery(englishBase);
+
+      let working = (vehicleCtx.partQuery || "").toLowerCase();
 
       for (const rule of PHRASE_REPLACEMENTS) {
         if (rule.re.test(working)) {
@@ -1490,10 +2353,23 @@
         if (synSet) synSet.forEach((s) => alts.add(s));
         const altList = [...alts];
         const phons = [...new Set(altList.map((a) => phoneticKey(a)).filter((p) => p.length >= 2))];
-        return { token: tok, alts: altList, phonetics: phons };
+        return { token: tok, isGeneric: GENERIC_OEM_WORDS.has(tok), alts: altList, phonetics: phons };
       });
 
-      return { original, rawClean, groups, notes };
+      // Keep track of whether there is at least one specific (non-generic) part keyword
+      const specificGroups = groups.filter(g => !g.isGeneric);
+
+      return {
+        original,
+        englishBase,
+        rawClean,
+        vehicleCtx,
+        isSymptom,
+        symptomKeywords,
+        groups,
+        specificGroups,
+        notes
+      };
     }
 
     function scorePartAgainstQuery(part, queryInfo) {
@@ -1502,27 +2378,55 @@
         return { matched: false, fullMatch: false, matchedGroups: 0, totalGroups: 0, score: 0, fuzzyHit: false, oldAliasHit: false, matchedOldNo: "" };
       }
 
+      // 1. Exact or partial Part Number / Old Part Number match (highest priority)
       if (queryInfo.rawClean.length >= 4) {
         if (idx.partNoClean === queryInfo.rawClean) {
-          return { matched: true, fullMatch: true, matchedGroups: 1, totalGroups: 1, score: 500, fuzzyHit: false, oldAliasHit: false, matchedOldNo: "" };
+          return { matched: true, fullMatch: true, matchedGroups: 1, totalGroups: 1, score: 1000, fuzzyHit: false, oldAliasHit: false, matchedOldNo: "" };
         }
         if (idx.partNoClean.includes(queryInfo.rawClean)) {
-          return { matched: true, fullMatch: true, matchedGroups: 1, totalGroups: 1, score: 380, fuzzyHit: false, oldAliasHit: false, matchedOldNo: "" };
+          return { matched: true, fullMatch: true, matchedGroups: 1, totalGroups: 1, score: 700, fuzzyHit: false, oldAliasHit: false, matchedOldNo: "" };
         }
         for (const oldObj of idx.oldCleanList) {
           if (oldObj.clean && (oldObj.clean === queryInfo.rawClean || oldObj.clean.includes(queryInfo.rawClean) || queryInfo.rawClean.includes(oldObj.clean))) {
-            return { matched: true, fullMatch: true, matchedGroups: 1, totalGroups: 1, score: 450, fuzzyHit: false, oldAliasHit: true, matchedOldNo: oldObj.raw };
+            return { matched: true, fullMatch: true, matchedGroups: 1, totalGroups: 1, score: 850, fuzzyHit: false, oldAliasHit: true, matchedOldNo: oldObj.raw };
           }
         }
       }
 
+      // 2. Symptom query instant local matching (0ms before Gemini responds)
+      if (queryInfo.isSymptom && queryInfo.symptomKeywords.length > 0) {
+        let symScore = 0;
+        const nameEnLow = (part.nameEn || "").toLowerCase();
+        for (let i = 0; i < queryInfo.symptomKeywords.length; i++) {
+          const kw = queryInfo.symptomKeywords[i];
+          if (nameEnLow.includes(kw)) symScore = Math.max(symScore, 140 - i * 15);
+          else if (idx.partNamePool.includes(kw)) symScore = Math.max(symScore, 110 - i * 15);
+        }
+        if (symScore > 0) {
+          if (part.inStock) symScore += 15;
+          return { matched: true, fullMatch: true, matchedGroups: 1, totalGroups: 1, score: symScore, fuzzyHit: false, oldAliasHit: false, matchedOldNo: "" };
+        }
+      }
+
       const groups = queryInfo.groups || [];
+
+      // 3. Vehicle-Only query (e.g. user spoke/typed just "Super Splendor" or "HF Deluxe 2020")
       if (groups.length === 0) {
+        if (queryInfo.vehicleCtx && queryInfo.vehicleCtx.hasVehicle) {
+          const vehEval = evaluatePartAgainstQueryVehicle(part, queryInfo.vehicleCtx);
+          if (vehEval.match) {
+            const s = (vehEval.exactModelHit ? 220 : (vehEval.universalFallback ? 90 : 160)) + (part.inStock ? 20 : 0);
+            return { matched: true, fullMatch: true, matchedGroups: 1, totalGroups: 1, score: s, fuzzyHit: false, oldAliasHit: false, matchedOldNo: "" };
+          }
+          return { matched: false, fullMatch: false, matchedGroups: 0, totalGroups: 1, score: 0, fuzzyHit: false, oldAliasHit: false, matchedOldNo: "" };
+        }
         const directHit = queryInfo.original && idx.rawText.includes(queryInfo.original.toLowerCase());
         return { matched: directHit, fullMatch: directHit, matchedGroups: directHit ? 1 : 0, totalGroups: 1, score: directHit ? 100 : 0, fuzzyHit: false, oldAliasHit: false, matchedOldNo: "" };
       }
 
+      // 4. Part Keywords Matching (with strong boost for Part Name + Garage Tags over random submodel text)
       let matchedGroups = 0;
+      let specificMatched = 0;
       let score = 0;
       let fuzzyHit = false;
       const nameEnLow = (part.nameEn || "").toLowerCase();
@@ -1532,9 +2436,11 @@
 
         for (const alt of grp.alts) {
           if (nameEnLow.includes(alt)) {
-            groupScore = Math.max(groupScore, alt === grp.token ? 65 : 55);
+            groupScore = Math.max(groupScore, alt === grp.token ? 95 : 80);
+          } else if (idx.partNamePool.includes(alt)) {
+            groupScore = Math.max(groupScore, alt === grp.token ? 78 : 66);
           } else if (idx.rawText.includes(alt)) {
-            groupScore = Math.max(groupScore, alt === grp.token ? 50 : 42);
+            groupScore = Math.max(groupScore, alt === grp.token ? 45 : 36);
           }
         }
 
@@ -1542,7 +2448,7 @@
           for (const qp of grp.phonetics) {
             if (qp.length < 3) continue;
             if (idx.phonetics.some((pp) => pp === qp || (qp.length >= 4 && (pp.startsWith(qp) || qp.startsWith(pp))))) {
-              groupScore = 36;
+              groupScore = 38;
               fuzzyHit = true;
               break;
             }
@@ -1551,11 +2457,11 @@
 
         if (groupScore === 0 && grp.token.length >= 4 && /^[a-z0-9]+$/.test(grp.token)) {
           const maxEd = grp.token.length >= 6 ? 2 : 1;
-          for (const pt of idx.tokens) {
+          for (const pt of idx.nameTokens.length > 0 ? idx.nameTokens : idx.tokens) {
             if (pt.length < 4 || !/^[a-z0-9]+$/.test(pt)) continue;
             const d = editDistance(grp.token, pt, maxEd);
             if (d <= maxEd) {
-              groupScore = d === 1 ? 30 : 22;
+              groupScore = d === 1 ? 34 : 24;
               fuzzyHit = true;
               break;
             }
@@ -1564,13 +2470,21 @@
 
         if (groupScore > 0) {
           matchedGroups += 1;
-          score += groupScore;
+          if (!grp.isGeneric) specificMatched += 1;
+          // Generic words like "set" or "kit" add small bonus, never dominate ranking
+          score += grp.isGeneric ? Math.round(groupScore * 0.3) : groupScore;
         }
       }
 
-      const fullMatch = matchedGroups === groups.length;
-      if (fullMatch) score += 40;
-      if (part.inStock) score += 5;
+      // Anti-Bhondu Rule: If query had specific part words (e.g., "clutch", "valve"), NEVER match on generic words ("kit"/"set") alone!
+      if (queryInfo.specificGroups.length > 0 && specificMatched === 0) {
+        return { matched: false, fullMatch: false, matchedGroups: 0, totalGroups: groups.length, score: 0, fuzzyHit: false, oldAliasHit: false, matchedOldNo: "" };
+      }
+
+      const fullMatch = matchedGroups === groups.length || (queryInfo.specificGroups.length > 0 && specificMatched === queryInfo.specificGroups.length);
+      if (fullMatch) score += 70;
+      if (part.inStock) score += 20;
+      if (!part.universal) score += 10;
 
       return {
         matched: matchedGroups > 0,
@@ -1585,11 +2499,92 @@
     }
 
     // =========================================================================
+    // RELATED / COMPANION PARTS ENGINE (0ms LOCAL GRAPH + GEMINI RELATED)
+    // =========================================================================
+    function findRelatedParts(mainResults, evaluatedBase, queryInfo, activeAiData) {
+      if (!queryInfo || !queryInfo.original) return { items: [], reasonLabel: "" };
+
+      const mainPartNos = new Set(mainResults.map(r => r.part.partNo));
+      const companionTokens = new Set();
+      let reasonLabel = "";
+
+      // 1. Identify active part family from top 3 main results + query text
+      const seedTexts = [
+        queryInfo.englishBase || "",
+        (queryInfo.groups || []).map(g => g.token).join(" "),
+        ...mainResults.slice(0, 3).map(r => `${r.part.nameEn || ""} ${(r.part.garageTags || []).join(" ")}`)
+      ].join(" ").toLowerCase();
+
+      const matchedGroupLabels = [];
+      for (const grp of RELATED_PART_GROUPS) {
+        if (grp.triggers.some(tr => seedTexts.includes(tr))) {
+          grp.companions.forEach(c => companionTokens.add(c));
+          matchedGroupLabels.push(state.lang === "hi" ? grp.labelHi : grp.labelEn);
+        }
+      }
+
+      // 2. Also merge Gemini AI's relatedKeywords (if worker returned them)
+      if (activeAiData && Array.isArray(activeAiData.relatedKeywords)) {
+        activeAiData.relatedKeywords.forEach(rk => {
+          const clean = String(rk || "").trim().toLowerCase();
+          if (clean.length >= 3 && !GENERIC_OEM_WORDS.has(clean)) companionTokens.add(clean);
+        });
+      }
+
+      if (companionTokens.size === 0) return { items: [], reasonLabel: "" };
+      reasonLabel = matchedGroupLabels.slice(0, 2).join(" • ") || (mainResults[0]?.part?.nameEn || queryInfo.original);
+
+      const vCtx = queryInfo.vehicleCtx;
+      const topMainModels = new Set();
+      mainResults.slice(0, 3).forEach(r => (r.part.models || []).forEach(m => topMainModels.add(m)));
+
+      const candidates = [];
+      for (const item of evaluatedBase) {
+        const part = item.part;
+        if (mainPartNos.has(part.partNo)) continue;
+
+        const idx = PART_SEARCH_INDEX.get(part.partNo);
+        if (!idx) continue;
+
+        // If user searched a specific bike, keep related parts relevant to that bike (or universal for that brand)
+        let vehBoost = 0;
+        if (vCtx && vCtx.hasVehicle) {
+          const vEval = evaluatePartAgainstQueryVehicle(part, vCtx);
+          if (!vEval.match) continue;
+          vehBoost = vEval.exactModelHit ? 50 : (vEval.universalFallback ? 15 : 35);
+        } else if (topMainModels.size > 0) {
+          const sharesModel = (part.models || []).some(m => topMainModels.has(m));
+          if (sharesModel) vehBoost = 35;
+          else if (part.universal) vehBoost = 15;
+        }
+
+        let relScore = 0;
+        for (const comp of companionTokens) {
+          if (idx.partNamePool.includes(comp)) {
+            relScore += comp.includes(" ") ? 55 : 35;
+          }
+        }
+
+        if (relScore > 0) {
+          relScore += vehBoost + (part.inStock ? 25 : 0);
+          candidates.push({ part, score: relScore, oldAliasHit: false });
+        }
+      }
+
+      candidates.sort((a, b) => b.score - a.score);
+      return {
+        items: candidates.slice(0, MAX_RELATED_PARTS),
+        reasonLabel
+      };
+    }
+
+    // =========================================================================
     // APPLICATION STATE & HYBRID GEMINI AI
     // =========================================================================
     const state = {
       lang: localStorage.getItem("divyam_lang") || "en",
       search: "",
+      ignoreDetectedVehicle: false,
       company: "",
       vehicleType: "",
       bs: "",
@@ -1611,7 +2606,7 @@
       aiError: ""
     };
 
-    const AI_CACHE_STORAGE_KEY = "divyam_gemini_ai_cache_v1";
+    const AI_CACHE_STORAGE_KEY = "divyam_gemini_ai_cache_v2";
     let aiMemoryCache = {};
     try {
       aiMemoryCache = JSON.parse(sessionStorage.getItem(AI_CACHE_STORAGE_KEY) || "{}");
@@ -1623,7 +2618,9 @@
     let toastTimer = null;
     let aiDebounceTimer = null;
     let aiAbortController = null;
+    let aiRequestSeq = 0;
     let lastRenderedResults = [];
+    let lastRelatedResults = [];
     let deferredPwaPrompt = null;
 
     function isLikelyPartNumber(str) {
@@ -1631,22 +2628,45 @@
       return cleaned.length >= 5 && /\d/.test(cleaned) && /^[a-z0-9]+$/i.test(cleaned) && (cleaned.match(/\d/g) || []).length >= 3;
     }
 
-    function getCatalogSamplePartNames() {
+    // Smart Catalog Sampler: sends diverse & context-relevant shop part names (not just first 80!)
+    function getSmartCatalogSamplePartNames(queryText) {
+      const vCtx = extractVehicleContextFromQuery(queryText);
       const unique = [];
       const seen = new Set();
-      for (const p of ALL_PARTS) {
-        const label = p.nameEn ? `${p.nameEn}${p.brand ? " [" + p.brand + "]" : ""}` : "";
-        if (label && !seen.has(label)) {
-          seen.add(label);
-          unique.push(label);
-          if (unique.length >= 80) break;
+
+      const addFromList = (list, limit) => {
+        for (const p of list) {
+          const cleanName = (p.nameEn || "").trim();
+          if (!cleanName || seen.has(cleanName)) continue;
+          seen.add(cleanName);
+          unique.push(cleanName);
+          if (unique.length >= limit) break;
+        }
+      };
+
+      // Priority 1: Parts matching detected brand/vehicle (up to 45)
+      if (vCtx.hasVehicle) {
+        const relevant = ALL_PARTS.filter(p => evaluatePartAgainstQueryVehicle(p, vCtx).match);
+        addFromList(relevant, 45);
+      }
+
+      // Priority 2: Diverse stride across full inventory so large 1000+ part shops stay covered (up to 80)
+      const step = Math.max(1, Math.floor(ALL_PARTS.length / 80));
+      for (let i = 0; i < ALL_PARTS.length && unique.length < 80; i += step) {
+        const cleanName = (ALL_PARTS[i].nameEn || "").trim();
+        if (cleanName && !seen.has(cleanName)) {
+          seen.add(cleanName);
+          unique.push(cleanName);
         }
       }
+      if (unique.length < 80) addFromList(ALL_PARTS, 80);
+
       return unique;
     }
 
     function cancelPendingAiCall() {
       clearTimeout(aiDebounceTimer);
+      aiRequestSeq += 1;
       if (aiAbortController) {
         try { aiAbortController.abort(); } catch (e) {}
         aiAbortController = null;
@@ -1661,7 +2681,7 @@
       if (!forceManual && isLikelyPartNumber(q)) return;
 
       const cacheKey = q.toLowerCase();
-      if (aiMemoryCache[cacheKey]) {
+      if (!forceManual && aiMemoryCache[cacheKey]) {
         state.aiLoading = false;
         state.aiQueryKey = cacheKey;
         state.aiResult = aiMemoryCache[cacheKey];
@@ -1671,6 +2691,7 @@
       }
 
       cancelPendingAiCall();
+      const mySeq = aiRequestSeq;
       state.aiLoading = true;
       state.aiQueryKey = cacheKey;
       state.aiResult = null;
@@ -1679,7 +2700,7 @@
 
       const controller = new AbortController();
       aiAbortController = controller;
-      const timeoutId = setTimeout(() => controller.abort(), 14000);
+      const timeoutId = setTimeout(() => controller.abort(), 9500);
 
       try {
         const resp = await fetch(workerUrl, {
@@ -1688,19 +2709,19 @@
           signal: controller.signal,
           body: JSON.stringify({
             query: q,
-            sampleParts: getCatalogSamplePartNames()
+            sampleParts: getSmartCatalogSamplePartNames(q)
           })
         });
 
         const data = await resp.json().catch(() => ({}));
-        if (controller.signal.aborted) return;
+        if (controller.signal.aborted || mySeq !== aiRequestSeq) return;
         if (state.search.trim().toLowerCase() !== cacheKey) return;
 
         if (resp.ok && data && data.ok && Array.isArray(data.keywords) && data.keywords.length > 0) {
           aiMemoryCache[cacheKey] = data;
           try {
             const keys = Object.keys(aiMemoryCache);
-            if (keys.length > 40) delete aiMemoryCache[keys[0]];
+            if (keys.length > 50) delete aiMemoryCache[keys[0]];
             sessionStorage.setItem(AI_CACHE_STORAGE_KEY, JSON.stringify(aiMemoryCache));
           } catch (e) {}
           state.aiResult = data;
@@ -1710,7 +2731,7 @@
           state.aiError = data?.error || `HTTP ${resp.status}`;
         }
       } catch (err) {
-        if (err && err.name === "AbortError") return;
+        if ((err && err.name === "AbortError") || mySeq !== aiRequestSeq) return;
         if (state.search.trim().toLowerCase() !== cacheKey) return;
         state.aiResult = null;
         state.aiError = err?.message || "Network error";
@@ -1735,6 +2756,7 @@
       triggerHybridGeminiAI(q, true);
     }
 
+    // Strict Anti-Bhondu AI Scorer (ignores generic words like KIT/SET/ASSY alone!)
     function scorePartAgainstAiResult(part, aiData) {
       const idx = PART_SEARCH_INDEX.get(part.partNo);
       if (!idx || !aiData) return { matched: false, score: 0 };
@@ -1750,32 +2772,35 @@
         const priorityBoost = Math.max(1, 6 - i);
 
         if (nameEnLower.includes(kw)) {
-          score += 90 + priorityBoost * 8;
+          score += 110 + priorityBoost * 10;
           keywordHits += 1;
-        } else if (idx.rawText.includes(kw)) {
-          score += 60 + priorityBoost * 5;
+        } else if (idx.partNamePool.includes(kw)) {
+          score += 85 + priorityBoost * 6;
           keywordHits += 1;
         } else {
-          const toks = kw.replace(/[.,/\\()\-_+]+/g, " ").split(/\s+/).filter(w => w.length >= 2 && !GARAGE_STOPWORDS.has(w));
-          if (toks.length > 0) {
+          const allToks = kw.replace(/[.,/\\()\-_+]+/g, " ").split(/\s+/).filter(w => w.length >= 2 && !GARAGE_STOPWORDS.has(w));
+          const specificToks = allToks.filter(w => !GENERIC_OEM_WORDS.has(w));
+          const evalToks = specificToks.length > 0 ? specificToks : allToks;
+
+          if (evalToks.length > 0) {
             let tokMatches = 0;
-            for (const tok of toks) {
+            for (const tok of evalToks) {
               const synSet = WORD_TO_SYNONYMS.get(tok);
               const alts = synSet ? [tok, ...synSet] : [tok];
               if (alts.some(a => nameEnLower.includes(a))) {
                 tokMatches += 1.25;
-              } else if (alts.some(a => idx.rawText.includes(a))) {
+              } else if (alts.some(a => idx.partNamePool.includes(a))) {
                 tokMatches += 1;
               } else {
                 const tp = phoneticKey(tok);
                 if (tp.length >= 4 && idx.phonetics.some(p => p === tp || editDistance(tp, p, 1) <= 1)) {
-                  tokMatches += 0.7;
+                  tokMatches += 0.65;
                 }
               }
             }
-            const ratio = tokMatches / toks.length;
-            if (ratio >= 0.5) {
-              score += Math.round(ratio * (55 + priorityBoost * 4));
+            const ratio = tokMatches / evalToks.length;
+            if (ratio >= 0.65) {
+              score += Math.round(ratio * (65 + priorityBoost * 4));
               keywordHits += 1;
             }
           }
@@ -1788,28 +2813,34 @@
       if (aiVeh.length >= 3) {
         const vehToks = aiVeh.split(/\s+/).filter(w => w.length >= 2);
         const vehPool = [part.nameEn || "", ...(part.models || []), ...(part.subModels || [])].join(" ").toLowerCase();
-        if (vehPool.includes(aiVeh)) score += 55;
-        else if (vehToks.some(vt => vehPool.includes(vt))) score += 30;
+        if (vehPool.includes(aiVeh)) score += 70;
+        else if (vehToks.some(vt => vehPool.includes(vt))) score += 35;
       }
 
       const aiBrand = String(aiData.brand || "").trim().toLowerCase();
-      if (aiBrand && (part.brand || "").toLowerCase() === aiBrand) score += 18;
-      if (part.inStock) score += 3;
-      return { matched: score >= 35, score };
+      if (aiBrand && (part.brand || "").toLowerCase() === aiBrand) score += 20;
+      if (part.inStock) score += 12;
+
+      return { matched: score >= 55, score };
     }
 
-    function scheduleAutoGeminiIfNeeded(query, localFullCount, localTotalCount, isVoice = false) {
+    function scheduleAutoGeminiIfNeeded(query, localStrongCount, localTotalCount, isSymptom = false, isVoice = false) {
       const q = (query || "").trim();
       clearTimeout(aiDebounceTimer);
-      if (q.length < 3 || isLikelyPartNumber(q)) return;
+      if (q.length < 3 || isLikelyPartNumber(q) || navigator.onLine === false) return;
 
       const cacheKey = q.toLowerCase();
       if (state.aiQueryKey === cacheKey && (state.aiLoading || state.aiResult || state.aiError)) return;
 
-      const shouldAutoAsk = localTotalCount === 0 || (localFullCount === 0 && (isVoice || q.split(/\s+/).length >= 2));
+      // Smart Trigger: Do NOT interrupt fast, exact local matches unless it's a symptom or 0 matches!
+      const shouldAutoAsk =
+        localTotalCount === 0 ||
+        (isSymptom && localStrongCount === 0) ||
+        (localStrongCount === 0 && (isVoice || q.split(/\s+/).length >= 3));
+
       if (!shouldAutoAsk) return;
 
-      const delayMs = isVoice ? 50 : 750;
+      const delayMs = isVoice ? 80 : 650;
       aiDebounceTimer = setTimeout(() => {
         if (state.search.trim().toLowerCase() === cacheKey) {
           triggerHybridGeminiAI(q, false);
@@ -1854,7 +2885,6 @@
         return { pass: true, exactMatch: true };
       }
 
-      // Universal fallback ONLY if toggle is ON, part matches vehicleType (or has no specific type), AND belongs to selected model's brand
       if (state.includeUniversal && part.universal) {
         if (state.vehicleType && (part.vehicleTypes || []).length > 0 && !(part.vehicleTypes || []).includes(state.vehicleType)) {
           return { pass: false, exactMatch: false };
@@ -1872,7 +2902,6 @@
     }
 
     function pruneConflictingFilters(changedKey) {
-      // Whatever the user just clicked stays 100% locked; only conflicting downstream filters clear automatically!
       const checkAndClear = (keyToTest, lockedKeys) => {
         if (!state[keyToTest]) return;
         const spec = { inStockOnly: state.inStockOnly };
@@ -1936,7 +2965,6 @@
         sel.appendChild(opt);
       });
 
-      // Preserve user's explicit choice with (0) if In Stock Only temporarily hides it
       if (currentVal && !foundSelected) {
         const keepOpt = document.createElement("option");
         keepOpt.value = currentVal;
@@ -1949,21 +2977,18 @@
     function syncAndPopulateAllFilters() {
       const stockSpec = { inStockOnly: state.inStockOnly };
 
-      // 1. Company — always shows all companies (user is NEVER trapped)
       const compPool = ALL_PARTS.filter(p => partMatchesFacetSpec(p, stockSpec));
       const companyMap = new Map();
       compPool.forEach(p => companyMap.set(p.brand, (companyMap.get(p.brand) || 0) + 1));
       const companies = [...companyMap.keys()].sort().map(v => ({ value: v, count: companyMap.get(v) }));
       populateSelectWithCounts("filterCompany", companies, state.company, t("allCompanies"));
 
-      // 2. Bike / Scooty — filtered only by Company (switch Bike <-> Scooty anytime in 1 click)
       const vtPool = ALL_PARTS.filter(p => partMatchesFacetSpec(p, { ...stockSpec, company: state.company }));
       const vtCounts = ["Bike", "Scooty"]
         .map(v => ({ value: v, count: vtPool.filter(p => (p.vehicleTypes || []).includes(v)).length }))
         .filter(x => x.count > 0);
       populateSelectWithCounts("filterVehicleType", vtCounts, state.vehicleType, t("allTypes"));
 
-      // 3. Vehicle Model — respects Company, Bike/Scooty, BS, CC (ignoring self so user can switch Model directly!)
       const modelPool = ALL_PARTS.filter(p => partMatchesFacetSpec(p, {
         ...stockSpec,
         company: state.company,
@@ -1976,7 +3001,6 @@
       const modelCounts = [...modelMap.keys()].sort().map(v => ({ value: v, count: modelMap.get(v) }));
       populateSelectWithCounts("filterModel", modelCounts, state.model, t("allModels"));
 
-      // 4. BS Model — respects Company, Bike/Scooty, Model, CC (so picking Model narrows BS accurately!)
       const bsPool = ALL_PARTS.filter(p => partMatchesFacetSpec(p, {
         ...stockSpec,
         company: state.company,
@@ -1989,7 +3013,6 @@
         .filter(x => x.count > 0);
       populateSelectWithCounts("filterBS", bsCounts, state.bs, t("allBS"));
 
-      // 5. Engine CC — respects Company, Bike/Scooty, Model, BS
       const ccPool = ALL_PARTS.filter(p => partMatchesFacetSpec(p, {
         ...stockSpec,
         company: state.company,
@@ -2003,7 +3026,6 @@
         .filter(x => x.count > 0);
       populateSelectWithCounts("filterCC", ccCounts, state.cc, t("allCC"));
 
-      // 6. Mfg. Year — respects Company, Bike/Scooty, Model, BS, CC
       const yearPool = ALL_PARTS.filter(p => partMatchesFacetSpec(p, {
         ...stockSpec,
         company: state.company,
@@ -2025,7 +3047,6 @@
       const yearCounts = [...yearMap.keys()].sort((a, b) => b - a).map(y => ({ value: String(y), count: yearMap.get(y) }));
       populateSelectWithCounts("filterYear", yearCounts, state.year, t("allYears"));
 
-      // 7. Engine / Body Category — respects ALL active vehicle filters + universal toggle
       const savedCat = state.category;
       state.category = "";
       const catBasePool = ALL_PARTS.filter(p => evaluatePartAgainstActiveFilters(p).pass);
@@ -2035,7 +3056,6 @@
         .filter(x => x.count > 0);
       populateSelectWithCounts("filterCategory", catCounts, state.category, t("allCategories"));
 
-      // Mobile hidden filter badge count
       const hiddenActive = [state.bs, state.cc, state.year, state.category].filter(Boolean).length;
       const badge = document.getElementById("hiddenFilterCountBadge");
       if (badge) {
@@ -2103,6 +3123,12 @@
       return !!(state.company || state.vehicleType || state.bs || state.cc || state.model || state.year || state.category || state.inStockOnly);
     }
 
+    function dismissDetectedVehicle() {
+      state.ignoreDetectedVehicle = true;
+      state.visibleLimit = PAGE_SIZE;
+      renderCatalogue(false);
+    }
+
     function clearVehicleFiltersKeepSearch() {
       state.company = "";
       state.vehicleType = "";
@@ -2111,6 +3137,7 @@
       state.model = "";
       state.year = "";
       state.category = "";
+      state.ignoreDetectedVehicle = true;
       state.visibleLimit = PAGE_SIZE;
       if (state.inStockOnly) toggleInStockOnly();
       syncAndPopulateAllFilters();
@@ -2121,6 +3148,7 @@
     function resetAllFilters() {
       cancelPendingAiCall();
       state.search = "";
+      state.ignoreDetectedVehicle = false;
       state.aiQueryKey = "";
       state.aiResult = null;
       state.aiError = "";
@@ -2147,6 +3175,7 @@
     function clearSearchInput() {
       cancelPendingAiCall();
       state.search = "";
+      state.ignoreDetectedVehicle = false;
       state.aiQueryKey = "";
       state.aiResult = null;
       state.aiError = "";
@@ -2161,6 +3190,7 @@
     function applyQuickSearch(term) {
       cancelPendingAiCall();
       state.search = term;
+      state.ignoreDetectedVehicle = false;
       state.visibleLimit = PAGE_SIZE;
       const key = term.trim().toLowerCase();
       state.aiResult = aiMemoryCache[key] || null;
@@ -2192,6 +3222,7 @@
       const searchInput = document.getElementById("searchInput");
       searchInput.addEventListener("input", (e) => {
         state.search = e.target.value;
+        state.ignoreDetectedVehicle = false;
         state.visibleLimit = PAGE_SIZE;
         document.getElementById("clearSearchBtn").classList.toggle("hidden", !state.search.trim());
         const key = state.search.trim().toLowerCase();
@@ -2209,10 +3240,13 @@
           const q = state.search.trim();
           addRecentSearch(q);
           searchInput.blur();
-          const queryInfo = analyzeSearchQuery(q);
+          const queryInfo = analyzeSearchQuery(q, state.ignoreDetectedVehicle);
           const filteredParts = ALL_PARTS.filter(p => evaluatePartAgainstActiveFilters(p).pass);
-          const fullHits = filteredParts.filter(p => scorePartAgainstQuery(p, queryInfo).fullMatch).length;
-          if (fullHits === 0 && !isLikelyPartNumber(q)) {
+          const fullHits = filteredParts.filter(p => {
+            const vOk = !queryInfo.vehicleCtx.hasVehicle || evaluatePartAgainstQueryVehicle(p, queryInfo.vehicleCtx).match;
+            return vOk && scorePartAgainstQuery(p, queryInfo).fullMatch;
+          }).length;
+          if ((fullHits === 0 || queryInfo.isSymptom) && !isLikelyPartNumber(q)) {
             triggerHybridGeminiAI(q, false);
           }
         }
@@ -2264,7 +3298,6 @@
       window.addEventListener("online", updateOnlineStatus);
       window.addEventListener("offline", updateOnlineStatus);
 
-      // Register Service Worker ONLY on HTTPS or localhost (never errors on local file://)
       const canUseSw =
         "serviceWorker" in navigator &&
         (window.location.protocol === "https:" ||
@@ -2280,7 +3313,6 @@
         return;
       }
 
-      // Android / Desktop Chrome & Edge native install prompt
       window.addEventListener("beforeinstallprompt", (e) => {
         e.preventDefault();
         deferredPwaPrompt = e;
@@ -2293,7 +3325,6 @@
         showToast("🎉 " + t("appInstalledToast"));
       });
 
-      // iPhone Safari fallback button (shows clean 1-line Add to Home Screen guide)
       if (isIosSafariBrowser() && window.location.protocol === "https:") {
         showPwaInstallButton(true);
       }
@@ -2350,7 +3381,48 @@
     }
 
     // =========================================================================
-    // RENDER CATALOGUE + PAGINATION + CROSS-VEHICLE RECOVERY
+    // SMART CONTEXT PILLS RENDERER (BIKE + YEAR + BS + PART SEPARATION UI)
+    // =========================================================================
+    function renderSmartQueryPills(queryInfo) {
+      const bar = document.getElementById("smartQueryPillsBar");
+      if (!bar) return;
+
+      const vCtx = queryInfo.vehicleCtx;
+      if (!queryInfo.original || !vCtx || !vCtx.hasVehicle) {
+        bar.classList.add("hidden");
+        bar.classList.remove("flex");
+        bar.innerHTML = "";
+        return;
+      }
+
+      const pills = [];
+      const bikeSummary = [vCtx.vehicleLabel || vCtx.brand, vCtx.bs, vCtx.year].filter(Boolean).join(" • ");
+      if (bikeSummary) {
+        pills.push(`
+          <button type="button" onclick="dismissDetectedVehicle()" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-50 hover:bg-emerald-100 text-emerald-900 border border-emerald-300 font-bold transition" title="Tap to search all bikes">
+            <span>🏍️</span>
+            <span>${escapeHTML(bikeSummary)}</span>
+            <span class="text-emerald-700 font-extrabold">×</span>
+          </button>
+        `);
+      }
+
+      if (vCtx.partQuery) {
+        pills.push(`
+          <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-slate-100 text-slate-800 border border-slate-200 font-bold">
+            <span>🔧</span>
+            <span>${escapeHTML(vCtx.partQuery)}</span>
+          </span>
+        `);
+      }
+
+      bar.innerHTML = pills.join("");
+      bar.classList.remove("hidden");
+      bar.classList.add("flex");
+    }
+
+    // =========================================================================
+    // RENDER CATALOGUE + 3-TIER RANKING + RELATED PARTS + RECOVERY
     // =========================================================================
     function renderCatalogue(isVoiceTrigger = false) {
       const evaluatedBase = ALL_PARTS
@@ -2360,7 +3432,9 @@
       const trimmedSearch = state.search.trim();
       const hasSearch = !!trimmedSearch;
       const queryKey = trimmedSearch.toLowerCase();
-      const queryInfo = analyzeSearchQuery(state.search);
+      const queryInfo = analyzeSearchQuery(state.search, state.ignoreDetectedVehicle);
+
+      renderSmartQueryPills(queryInfo);
 
       const activeAiData = (hasSearch && state.aiQueryKey === queryKey && state.aiResult) ? state.aiResult : null;
       const isAiLoadingForQuery = hasSearch && state.aiQueryKey === queryKey && state.aiLoading;
@@ -2370,7 +3444,7 @@
       let usedFuzzyMatch = false;
       let usedGeminiAiResults = false;
       let finalResults = [];
-      let localFullCount = 0;
+      let localStrongCount = 0;
 
       if (!hasSearch) {
         finalResults = evaluatedBase
@@ -2382,32 +3456,68 @@
           }))
           .sort((a, b) => b.score - a.score);
       } else {
+        const vCtx = queryInfo.vehicleCtx;
+
         const scored = evaluatedBase.map(x => {
           const res = scorePartAgainstQuery(x.part, queryInfo);
           if (res.oldAliasHit) {
             oldAliasBannerNote = `Old Part No (${res.matchedOldNo}) → New Genuine Part: ${x.part.partNo}`;
           }
-          const exactBoost = x.exactMatch ? 25 : 0;
-          return { part: x.part, exactMatch: x.exactMatch, ...res, score: res.score + exactBoost };
+
+          let vehicleMatch = true;
+          let vehicleBoost = 0;
+          if (vCtx && vCtx.hasVehicle && !res.oldAliasHit && res.score < 700) {
+            const vEval = evaluatePartAgainstQueryVehicle(x.part, vCtx);
+            vehicleMatch = vEval.match;
+            if (vEval.exactModelHit) vehicleBoost = 160;
+            else if (vEval.match && !vEval.universalFallback) vehicleBoost = 100;
+            else if (vEval.universalFallback) vehicleBoost = 20;
+          }
+
+          const exactFilterBoost = x.exactMatch ? 25 : 0;
+          return {
+            part: x.part,
+            exactMatch: x.exactMatch,
+            vehicleMatch,
+            ...res,
+            score: res.score + vehicleBoost + exactFilterBoost
+          };
         });
 
-        const fullMatches = scored.filter(x => x.fullMatch);
-        localFullCount = fullMatches.length;
+        // Strict Bike+Part matches first; if bike matched nothing for that part, keep track cleanly
+        const vehicleFilteredPool = (vCtx && vCtx.hasVehicle)
+          ? scored.filter(x => x.vehicleMatch)
+          : scored;
+
+        const fullMatches = vehicleFilteredPool.filter(x => x.fullMatch);
+        localStrongCount = fullMatches.length;
 
         if (activeAiData) {
           const aiScored = evaluatedBase
             .map(x => {
               const aiRes = scorePartAgainstAiResult(x.part, activeAiData);
               const locRes = scored.find(s => s.part.partNo === x.part.partNo);
+
+              // Respect detected bike if user explicitly spoke a bike name
+              let vAllowed = true;
+              let vBoost = 0;
+              if (vCtx && vCtx.hasVehicle) {
+                const vEval = evaluatePartAgainstQueryVehicle(x.part, vCtx);
+                vAllowed = vEval.match;
+                vBoost = vEval.exactModelHit ? 80 : (vEval.match ? 40 : 0);
+              }
+
               const combined = (aiRes.matched ? aiRes.score : 0)
-                + (locRes && locRes.fullMatch ? locRes.score * 0.5 : 0)
+                + (locRes && locRes.fullMatch ? locRes.score * 0.55 : 0)
+                + vBoost
                 + (x.exactMatch ? 20 : 0);
+
               return {
                 part: x.part,
                 exactMatch: x.exactMatch,
                 oldAliasHit: !!(locRes && locRes.oldAliasHit),
                 fuzzyHit: !!(locRes && locRes.fuzzyHit),
-                matched: aiRes.matched || !!(locRes && locRes.fullMatch),
+                matched: vAllowed && (aiRes.matched || !!(locRes && locRes.fullMatch)),
                 score: combined
               };
             })
@@ -2424,7 +3534,7 @@
           if (fullMatches.length > 0) {
             finalResults = fullMatches.sort((a, b) => b.score - a.score);
           } else {
-            const partialMatches = scored.filter(x => x.matched && x.matchedGroups >= Math.max(1, Math.ceil(x.totalGroups * 0.5)));
+            const partialMatches = vehicleFilteredPool.filter(x => x.matched && x.matchedGroups >= Math.max(1, Math.ceil(x.totalGroups * 0.5)));
             if (partialMatches.length > 0) {
               usedPartialFallback = true;
               finalResults = partialMatches.sort((a, b) => b.score - a.score);
@@ -2434,12 +3544,19 @@
         }
 
         if (!activeAiData && !isAiLoadingForQuery && !oldAliasBannerNote) {
-          scheduleAutoGeminiIfNeeded(trimmedSearch, localFullCount, finalResults.length, isVoiceTrigger);
+          scheduleAutoGeminiIfNeeded(trimmedSearch, localStrongCount, finalResults.length, queryInfo.isSymptom, isVoiceTrigger);
         }
       }
 
       lastRenderedResults = finalResults;
 
+      // Compute Related / Companion Parts whenever search is active!
+      const relatedData = hasSearch
+        ? findRelatedParts(finalResults, evaluatedBase, queryInfo, activeAiData)
+        : { items: [], reasonLabel: "" };
+      lastRelatedResults = relatedData.items;
+
+      // Update AI Insight Bar (Clean & Non-Intrusive)
       const aiBar = document.getElementById("aiInsightBar");
       const aiIcon = document.getElementById("aiInsightIcon");
       const aiTxt = document.getElementById("aiInsightText");
@@ -2475,27 +3592,19 @@
         }
         askInlineBtn.classList.add("hidden");
         aiBar.classList.remove("hidden");
-      } else if (hasSearch && finalResults.length > 0 && (queryInfo.notes.length > 0 || usedFuzzyMatch || usedPartialFallback)) {
+      } else if (hasSearch && (queryInfo.notes.length > 0 || usedFuzzyMatch || usedPartialFallback)) {
         aiBar.classList.add("bg-indigo-50", "border-indigo-200", "text-indigo-950");
         aiIcon.textContent = "🤖";
         const partsNote = [];
-        if (queryInfo.notes.length > 0) partsNote.push(queryInfo.notes.slice(0, 3).join(" • "));
+        if (queryInfo.notes.length > 0) partsNote.push(queryInfo.notes.slice(0, 2).join(" • "));
         if (usedFuzzyMatch && queryInfo.notes.length === 0) {
-          partsNote.push(state.lang === "hi" ? "गलत स्पेलिंग/उच्चारण से सही पार्ट पकड़ा" : "Auto-corrected spelling / phonetic match");
+          partsNote.push(state.lang === "hi" ? "स्पेलिंग ऑटो-फिक्स करके सही पार्ट पकड़ा" : "Auto-corrected spelling / phonetic match");
         }
         if (usedPartialFallback) {
           partsNote.push(state.lang === "hi" ? "सबसे नज़दीकी मैच दिखाए गए हैं" : "Showing closest Local AI matches");
         }
-        aiTxt.textContent = (state.lang === "hi" ? "स्मार्ट गैरेज AI ने समझा: " : "Smart Garage AI understood: ") + partsNote.join(" | ");
-        askInlineBtn.classList.toggle("hidden", isLikelyPartNumber(trimmedSearch));
-        aiBar.classList.remove("hidden");
-      } else if (hasSearch && trimmedSearch.length >= 3 && !isLikelyPartNumber(trimmedSearch) && finalResults.length > 0) {
-        aiBar.classList.add("bg-indigo-50", "border-indigo-200", "text-indigo-950");
-        aiIcon.textContent = "✨";
-        aiTxt.textContent = state.lang === "hi"
-          ? "सही पार्ट नहीं दिखा? Real Gemini AI से देसी नाम समझवाएँ:"
-          : "Need smarter match? Let Real Gemini AI translate your garage phrase:";
-        askInlineBtn.classList.remove("hidden");
+        aiTxt.textContent = (state.lang === "hi" ? "स्मार्ट गैरेज AI: " : "Pro Garage AI: ") + partsNote.join(" | ");
+        askInlineBtn.classList.toggle("hidden", isLikelyPartNumber(trimmedSearch) || navigator.onLine === false);
         aiBar.classList.remove("hidden");
       } else {
         aiBar.classList.add("hidden");
@@ -2515,7 +3624,7 @@
       const hintBtn = document.getElementById("noResultsFilterHintBtn");
 
       if (noResAiBtn) {
-        noResAiBtn.classList.toggle("hidden", !hasSearch || isAiLoadingForQuery || isLikelyPartNumber(trimmedSearch));
+        noResAiBtn.classList.toggle("hidden", !hasSearch || isAiLoadingForQuery || isLikelyPartNumber(trimmedSearch) || navigator.onLine === false);
       }
 
       if (finalResults.length === 0) {
@@ -2523,25 +3632,29 @@
         loadMoreCont.classList.add("hidden");
         noRes.classList.remove("hidden");
 
-        if (hasSearch && hasAnyVehicleFilterActive()) {
-          const globalHits = ALL_PARTS.filter(p => scorePartAgainstQuery(p, queryInfo).matched).length;
+        const hasAnyVehicleConstraint = hasAnyVehicleFilterActive() || (queryInfo.vehicleCtx && queryInfo.vehicleCtx.hasVehicle);
+        if (hasSearch && hasAnyVehicleConstraint) {
+          const allVehQueryInfo = analyzeSearchQuery(state.search, true);
+          const globalHits = ALL_PARTS.filter(p => scorePartAgainstQuery(p, allVehQueryInfo).matched).length;
           if (globalHits > 0) {
             hintBox.classList.remove("hidden");
             hintBtn.textContent = state.lang === "hi"
               ? `🔍 अन्य गाड़ियों में ${globalHits} पार्ट मिले — गाड़ी फिल्टर हटाकर देखें`
-              : `🔍 ${globalHits} Match(es) Found in All Vehicles — Clear Filters & Show`;
+              : `🔍 ${globalHits} Match(es) Found in All Vehicles — Clear Vehicle Filter & Show`;
           } else {
             hintBox.classList.add("hidden");
           }
         } else {
           hintBox.classList.add("hidden");
         }
-        return;
+      } else {
+        noRes.classList.add("hidden");
+        hintBox.classList.add("hidden");
+        paintVisibleCards();
       }
 
-      noRes.classList.add("hidden");
-      hintBox.classList.add("hidden");
-      paintVisibleCards();
+      // Always render Related Parts section cleanly below (if any found during search)
+      paintRelatedCards(relatedData.reasonLabel);
     }
 
     function paintVisibleCards() {
@@ -2561,6 +3674,33 @@
       } else {
         loadMoreCont.classList.add("hidden");
       }
+    }
+
+    function paintRelatedCards(reasonLabel) {
+      const section = document.getElementById("relatedPartsSection");
+      const grid = document.getElementById("relatedPartsGrid");
+      const countBadge = document.getElementById("relatedPartsCountBadge");
+      const reasonBadge = document.getElementById("relatedPartsReasonBadge");
+
+      if (!section || !grid) return;
+
+      if (!lastRelatedResults || lastRelatedResults.length === 0) {
+        section.classList.add("hidden");
+        grid.innerHTML = "";
+        return;
+      }
+
+      if (countBadge) countBadge.textContent = lastRelatedResults.length;
+      if (reasonBadge && reasonLabel !== undefined) {
+        reasonBadge.textContent = `${t("relatedReasonPrefix")} ${reasonLabel}`;
+      }
+      grid.innerHTML = lastRelatedResults.map(({ part }) => buildPartCardHTML(part, false)).join("");
+      section.classList.remove("hidden");
+    }
+
+    function repaintAllCardGrids() {
+      if (lastRenderedResults.length > 0) paintVisibleCards();
+      if (lastRelatedResults.length > 0) paintRelatedCards();
     }
 
     function loadMoreParts() {
@@ -2742,11 +3882,11 @@
 
     function toggleModelsExpand(partNo) {
       state.expandedModels[partNo] = !state.expandedModels[partNo];
-      paintVisibleCards();
+      repaintAllCardGrids();
     }
 
     // =========================================================================
-    // MECHANIC PARCHI, WHATSAPP, VOICE, SAVED BIKE & HELPERS
+    // MECHANIC PARCHI, WHATSAPP, ENGLISH VOICE MIC, SAVED BIKE & HELPERS
     // =========================================================================
     function saveParchi() {
       localStorage.setItem("divyam_parchi", JSON.stringify(state.parchi));
@@ -2766,7 +3906,7 @@
       if (existing) existing.orderQty += 1;
       else state.parchi.push({ partNo: part.partNo, brand: part.brand, nameEn: part.nameEn, nameHi: part.nameHi, mrp: part.mrp || 0, orderQty: 1 });
       saveParchi();
-      paintVisibleCards();
+      repaintAllCardGrids();
       renderParchiDrawer();
       showToast(state.lang === "hi" ? "पर्ची में जुड़ गया!" : "Added to Mechanic List!");
     }
@@ -2777,14 +3917,14 @@
       state.parchi[idx].orderQty += delta;
       if (state.parchi[idx].orderQty <= 0) state.parchi.splice(idx, 1);
       saveParchi();
-      paintVisibleCards();
+      repaintAllCardGrids();
       renderParchiDrawer();
     }
 
     function clearParchiList() {
       state.parchi = [];
       saveParchi();
-      paintVisibleCards();
+      repaintAllCardGrids();
       renderParchiDrawer();
       showToast(state.lang === "hi" ? "पर्ची खाली कर दी गई" : "Mechanic List cleared");
     }
@@ -2884,6 +4024,7 @@
       openWhatsAppWithMessage("नमस्ते Divyam Enterprises (चूरू)! मुझे जेनुइन स्पेयर पार्ट्स के बारे में जानकारी चाहिए।");
     }
 
+    // ENGLISH-OUTPUT VOICE MIC (en-IN + Automatic Devanagari -> English Safety Layer)
     function startVoiceSearch() {
       const modal = document.getElementById("voiceModal");
       const title = document.getElementById("voiceModalTitle");
@@ -2896,24 +4037,28 @@
       if (!SpeechRec) {
         title.textContent = state.lang === "hi" ? "माइक इस प्रीव्यू में उपलब्ध नहीं है" : "Live Mic Not Supported Here";
         sub.textContent = state.lang === "hi"
-          ? "मोबाइल Chrome पर लाइव माइक चलेगा — अभी नीचे दिए गए उदाहरण दबाकर स्मार्ट AI टेस्ट करें!"
-          : "Live mic works on Mobile Chrome — tap any garage phrase below to test Smart AI right now!";
+          ? "मोबाइल Chrome पर लाइव माइक चलेगा — अभी नीचे दिए गए उदाहरण दबाकर Pro Garage AI टेस्ट करें!"
+          : "Live mic works on Mobile Chrome — tap any garage phrase below to test Pro Garage AI right now!";
         return;
       }
 
       try {
         recognition = new SpeechRec();
-        recognition.lang = "hi-IN";
+        // en-IN recognizes Indian accent (Splendor, HF Deluxe, chimta, katori, brake shoe) directly in English!
+        recognition.lang = "en-IN";
         recognition.interimResults = false;
         recognition.maxAlternatives = 1;
 
-        title.textContent = state.lang === "hi" ? "सुन रहा हूँ... पार्ट का नाम बोलें" : "Listening... Speak Part Name";
+        title.textContent = state.lang === "hi" ? "सुन रहा हूँ... गाड़ी और पार्ट का नाम बोलें" : "Listening... Speak Bike & Part";
         sub.textContent = state.lang === "hi"
-          ? 'हिंदी या देसी नाम बोलें — जैसे "सुपर चेन सेट" या "ताला चाबी सेट"'
-          : 'Speak in Hindi, English or Garage name — e.g. "सुपर चेन सेट"';
+          ? 'हिंदी या इंग्लिश में बोलें — अपने-आप साफ़ English में टाइप होगा! जैसे "Super Splendor chain set"'
+          : 'Speak naturally — auto-types in clean English! e.g. "Super Splendor chain set"';
         micBtn.classList.add("mic-listening");
 
-        recognition.onresult = (event) => simulateVoicePhrase(event.results[0][0].transcript);
+        recognition.onresult = (event) => {
+          const spoken = event?.results?.[0]?.[0]?.transcript || "";
+          simulateVoicePhrase(spoken);
+        };
         recognition.onerror = () => {
           title.textContent = state.lang === "hi" ? "माइक अनुमति नहीं मिली — नीचे से टेस्ट करें" : "Mic Permission Blocked — Tap a Demo Phrase";
           micBtn.classList.remove("mic-listening");
@@ -2934,17 +4079,24 @@
     function simulateVoicePhrase(phrase) {
       stopVoiceSearch();
       cancelPendingAiCall();
-      state.search = phrase;
+
+      // Always convert any Devanagari + strip filler words ("ka", "dikhao", "chahiye") into clean English
+      const cleanEnglish = devanagariToEnglishQuery(phrase, true) || String(phrase || "").trim();
+
+      state.search = cleanEnglish;
+      state.ignoreDetectedVehicle = false;
       state.visibleLimit = PAGE_SIZE;
-      const key = phrase.trim().toLowerCase();
+
+      const key = cleanEnglish.toLowerCase();
       state.aiResult = aiMemoryCache[key] || null;
       state.aiQueryKey = state.aiResult ? key : "";
       state.aiError = "";
-      document.getElementById("searchInput").value = phrase;
+
+      document.getElementById("searchInput").value = cleanEnglish;
       document.getElementById("clearSearchBtn").classList.remove("hidden");
-      addRecentSearch(phrase);
+      addRecentSearch(cleanEnglish);
       renderCatalogue(true);
-      showToast(`🎙️ "${phrase}"`);
+      showToast(`🎙️ "${cleanEnglish}"`);
       document.getElementById("resultsAnchor").scrollIntoView({ behavior: "smooth", block: "start" });
     }
 
